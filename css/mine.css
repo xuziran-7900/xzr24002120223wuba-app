@@ -18,9 +18,9 @@
 .xuziran_user_row { display: flex; align-items: center; gap: 12px; }
 .xuziran_avatar {
   width: 56px; height: 56px; border-radius: 50%;
-  background: #ffe0b2; display: flex; align-items: center; justify-content: center;
-  font-size: 30px;
+  overflow: hidden;
 }
+.xuziran_avatar img { width: 100%; height: 100%; object-fit: cover; }
 .xuziran_user_info { flex: 1; }
 .xuziran_user_name { font-size: 20px; font-weight: 700; color: #222; }
 .xuziran_user_stats { font-size: 13px; color: #999; margin-top: 4px; }
