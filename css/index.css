@@ -1,61 +1,41 @@
 /* ============================================
  * index.css · 徐子然 24002120223
- * 首页：橙色顶栏、白色主卡片、金刚区、部落条、信息流
+ * 首页：顶部城市tab、搜索框、金刚区、双列卡片信息流
  * ============================================ */
 
-/* 顶部橙色细条 */
-.xuziran_topbar_slim {
-  display: flex; align-items: center; gap: 10px;
-  padding: 12px 14px 16px;
-  background: linear-gradient(180deg, #ff7722 0%, #ff6600 100%);
-  position: sticky; top: 0; z-index: 100;
+/* 顶部区域 */
+.xuziran_home_header {
+  background: linear-gradient(180deg, #fff5e6 0%, #ffffff 100%);
+  padding: 14px 14px 12px;
 }
-.xuziran_topbar_slim .xuziran_city {
-  color: #fff; font-size: 15px; font-weight: 600;
-  display: flex; align-items: center; gap: 2px;
-  cursor: pointer; flex-shrink: 0;
+.xuziran_city_tabs { display: flex; align-items: center; gap: 20px; margin-bottom: 14px; }
+.xuziran_city_active {
+  font-size: 22px; font-weight: 700; color: #222;
+  display: flex; align-items: center; gap: 6px; cursor: pointer;
 }
-.xuziran_topbar_slim .xuziran_city svg { width: 12px; height: 12px; }
-.xuziran_hot_search {
-  flex: 1; display: flex; align-items: center; gap: 4px;
-  background: rgba(255,255,255,.2); border-radius: 14px;
-  padding: 5px 12px; color: #fff; font-size: 13px;
-  overflow: hidden; cursor: pointer;
+.xuziran_city_dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #ff6600; display: inline-block;
+  box-shadow: 0 2px 0 0 #ffd9b3;
 }
-.xuziran_hot_tag { font-weight: 700; }
-.xuziran_hot_text {
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.xuziran_avatar {
-  width: 28px; height: 28px; border-radius: 50%;
-  background: rgba(255,255,255,.3);
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; flex-shrink: 0;
-}
+.xuziran_header_tab { font-size: 16px; color: #333; cursor: pointer; }
 
-/* 白色主卡片 */
-.xuziran_main_card {
-  background: #fff; margin: -12px 10px 10px; border-radius: 12px;
-  padding: 12px; position: relative; z-index: 10;
-  box-shadow: 0 2px 10px rgba(0,0,0,.06);
+/* 搜索框 */
+.xuziran_home_search { display: flex; gap: 8px; align-items: center; }
+.xuziran_home_searchbox {
+  flex: 1; display: flex; align-items: center; gap: 8px;
+  height: 40px; padding: 0 14px;
+  background: #fff; border: 2px solid #ff6600; border-radius: 22px;
 }
-.xuziran_search_row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
-.xuziran_searchbox {
-  flex: 1; display: flex; align-items: center; gap: 6px;
-  height: 36px; padding: 0 12px;
-  background: #f4f5f7; border-radius: 18px;
-}
-.xuziran_searchbox svg { width: 16px; height: 16px; color: #999; }
-.xuziran_searchbox input { flex: 1; background: transparent; font-size: 14px; }
-.xuziran_sign_btn {
-  background: #ff3b30; color: #fff; font-size: 13px;
-  padding: 6px 14px; border-radius: 14px; flex-shrink: 0;
+.xuziran_home_searchbox input { flex: 1; background: transparent; font-size: 15px; }
+.xuziran_search_btn {
+  background: #ff6600; color: #fff; font-size: 15px; font-weight: 600;
+  padding: 0 20px; height: 40px; border-radius: 22px; flex-shrink: 0;
 }
 
 /* 搜索历史 */
 .xuziran_history {
-  background: #fff; padding: 10px 12px; border-bottom: 1px solid var(--xuziran-line);
-  margin: 0 10px 10px; border-radius: 8px;
+  background: #fff; padding: 10px 14px; border-bottom: 1px solid var(--xuziran-line);
 }
 .xuziran_history_title {
   display: flex; justify-content: space-between; align-items: center;
@@ -69,6 +49,8 @@
 
 /* 金刚区 */
 .xuziran_kingkong {
+  background: #fff; margin: 0 10px 10px; border-radius: 12px;
+  padding: 16px 4px 12px;
   display: flex; flex-wrap: wrap;
 }
 .xuziran_kingkong_item {
@@ -76,25 +58,41 @@
   padding: 8px 0; cursor: pointer;
 }
 .xuziran_kingkong_icon {
-  width: 44px; height: 44px; border-radius: 10px;
+  width: 48px; height: 48px; border-radius: 12px;
   display: flex; align-items: center; justify-content: center;
   color: #fff; margin-bottom: 6px;
 }
-.xuziran_kingkong_icon svg { width: 22px; height: 22px; }
-.xuziran_kingkong_name { font-size: 12px; color: #333; }
+.xuziran_kingkong_icon svg { width: 26px; height: 26px; }
+.xuziran_kingkong_name { font-size: 13px; color: #333; }
 
-/* 部落动态条 */
-.xuziran_buluo_bar {
-  background: #fff; margin: 0 10px 10px; border-radius: 8px;
-  padding: 10px 12px; display: flex; align-items: center; gap: 8px;
-  font-size: 13px; color: #333;
+/* 双列卡片信息流 */
+.xuziran_feed_grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  padding: 0 10px 20px;
 }
-.xuziran_buluo_icon { font-size: 16px; }
-.xuziran_buluo_text { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.xuziran_buluo_arrow { color: #ccc; font-size: 18px; }
-
-/* 部落标题 */
-.xuziran_buluo_tag {
-  display: inline-block; background: #ff6600; color: #fff;
-  font-size: 12px; padding: 1px 8px; border-radius: 3px; margin-right: 6px;
+.xuziran_post_card {
+  background: #fff; border-radius: 10px; overflow: hidden;
+  display: flex; flex-direction: column;
 }
+.xuziran_post_cover {
+  width: 100%; height: 160px; position: relative; overflow: hidden;
+}
+.xuziran_post_cover img { width: 100%; height: 100%; object-fit: cover; }
+.xuziran_post_tag {
+  position: absolute; left: 0; bottom: 0;
+  background: rgba(0,0,0,.6); color: #fff; font-size: 11px;
+  padding: 3px 8px; border-radius: 0 8px 0 0;
+}
+.xuziran_post_body { padding: 10px; flex: 1; display: flex; flex-direction: column; }
+.xuziran_post_title {
+  font-size: 14px; font-weight: 600; color: #222; margin-bottom: 6px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.xuziran_post_desc { font-size: 12px; color: #999; margin-bottom: 8px; flex: 1; }
+.xuziran_post_tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.xuziran_post_tags span {
+  font-size: 11px; color: #666; background: #f4f5f7;
+  padding: 2px 6px; border-radius: 3px;
+}
+.xuziran_post_price { color: #ff6600; font-weight: 700; font-size: 17px; }
+.xuziran_post_price::before { content: '¥'; font-size: 13px; }

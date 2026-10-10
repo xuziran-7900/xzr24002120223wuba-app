@@ -109,8 +109,8 @@ function xuziranToggleFav(id) {
 /* ---------- 底部 TabBar ---------- */
 function xuziranRenderTabbar(active, messageUnread) {
   const items = [
-    { key: 'index',    label: '首页',   icon: 'home',     href: 'index.html' },
-    { key: 'category', label: '发现',   icon: 'category', href: 'category.html' },
+    { key: 'index',    label: '推荐',   icon: 'home',     href: 'index.html' },
+    { key: 'category', label: '社区',   icon: 'category', href: 'category.html' },
     { key: 'publish',  label: '',       icon: 'publish',  href: 'publish.html', publish: true },
     { key: 'message',   label: '消息',   icon: 'message',  href: 'message.html', badge: messageUnread },
     { key: 'mine',      label: '我的',   icon: 'mine',     href: 'mine.html' }

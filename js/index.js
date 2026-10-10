@@ -1,6 +1,6 @@
 /* ============================================
  * index.js · 徐子然 24002120223
- * 首页：搜索历史、金刚区、信息流、城市选择、签到
+ * 首页：搜索历史、金刚区、双列卡片信息流、城市选择
  * ============================================ */
 (function () {
   const $ = (s) => document.querySelector(s);
@@ -11,11 +11,7 @@
   const cityPanel = xuziranInitCityPanel(c => { cityName.textContent = c; xuziranToast('已切换到 ' + c); });
   cityBtn.addEventListener('click', cityPanel.open);
 
-  /* ---------- 2. 签到按钮 ---------- */
-  $('#xuziran_sign_btn').addEventListener('click', () => xuziranToast('签到成功 +5积分'));
-  $('#xuziran_avatar_btn').addEventListener('click', () => location.href = 'mine.html');
-
-  /* ---------- 3. 搜索框聚焦 + 历史 ---------- */
+  /* ---------- 2. 搜索 ---------- */
   const box = $('#xuziran_searchbox');
   const input = $('#xuziran_search_input');
   const historyBox = $('#xuziran_history');
@@ -35,15 +31,13 @@
       historyTags.appendChild(s);
     });
   }
-  input.addEventListener('focus', () => { box.style.background = '#fff'; box.style.boxShadow = '0 0 0 2px #ff6600'; renderHistory(); });
-  input.addEventListener('blur', () => {
-    box.style.background = ''; box.style.boxShadow = '';
-    setTimeout(() => { historyBox.style.display = 'none'; }, 200);
-  });
+  input.addEventListener('focus', () => { renderHistory(); });
+  input.addEventListener('blur', () => { setTimeout(() => { historyBox.style.display = 'none'; }, 200); });
   historyClear.addEventListener('click', () => {
     localStorage.removeItem('xuziran_search_hist'); renderHistory();
   });
   input.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+  $('#xuziran_search_btn').addEventListener('click', doSearch);
   function doSearch() {
     const w = input.value.trim();
     if (!w) return;
@@ -53,7 +47,7 @@
     location.href = 'list.html?kw=' + encodeURIComponent(w);
   }
 
-  /* ---------- 4. 金刚区 ---------- */
+  /* ---------- 3. 金刚区 ---------- */
   async function loadKingkong() {
     try {
       const data = await xuziranFetchJSON('data/categories.json');
@@ -66,12 +60,30 @@
     } catch (e) { console.warn('kingkong load fail', e); }
   }
 
-  /* ---------- 5. 信息流 ---------- */
+  /* ---------- 4. 双列卡片信息流 ---------- */
+  function renderPostCard(p) {
+    return `
+      <a class="xuziran_post_card" href="detail.html?id=${p.id}">
+        <div class="xuziran_post_cover">
+          <img src="images/post-${p.id}.jpg" alt="${p.title}" loading="lazy">
+          <span class="xuziran_post_tag">${p.catName || '租房'}</span>
+        </div>
+        <div class="xuziran_post_body">
+          <div class="xuziran_post_title">${p.title}</div>
+          <div class="xuziran_post_desc">${p.desc || ''}</div>
+          <div class="xuziran_post_tags">
+            ${(p.tags || []).slice(0, 3).map(t => `<span>${t}</span>`).join('')}
+          </div>
+          <div class="xuziran_post_price">${p.price.replace(/[^0-9]/g, '')}</div>
+        </div>
+      </a>`;
+  }
+
   async function loadFeed() {
     try {
       const list = await xuziranFetchJSON('data/posts.json');
       const feed = $('#xuziran_feed');
-      feed.innerHTML = list.map(xuziranRenderFeedItem).join('');
+      feed.innerHTML = list.map(renderPostCard).join('');
     } catch (e) {
       $('#xuziran_feed').innerHTML = '<div class="xuziran_empty">加载失败，请刷新重试</div>';
     }

@@ -7,7 +7,13 @@ window.XUZIRAN_LOCAL_POSTS = [
     "price": "2800/月",
     "location": "大连·高新园",
     "cat": "rent",
-    "time": "10分钟前"
+    "time": "10分钟前",
+    "catName": "租房",
+    "tags": [
+      "配套齐全",
+      "近地铁",
+      "押一付三"
+    ]
   },
   {
     "id": 2,
@@ -16,7 +22,11 @@ window.XUZIRAN_LOCAL_POSTS = [
     "price": "7.8万",
     "location": "大连·甘井子",
     "cat": "car",
-    "time": "25分钟前"
+    "time": "25分钟前",
+    "catName": "二手车",
+    "tags": [
+      "个人"
+    ]
   },
   {
     "id": 3,
@@ -25,7 +35,11 @@ window.XUZIRAN_LOCAL_POSTS = [
     "price": "4299",
     "location": "大连·沙河口",
     "cat": "second",
-    "time": "1小时前"
+    "time": "1小时前",
+    "catName": "二手",
+    "tags": [
+      "个人"
+    ]
   },
   {
     "id": 4,
@@ -34,7 +48,11 @@ window.XUZIRAN_LOCAL_POSTS = [
     "price": "600",
     "location": "大连·凌水",
     "cat": "second",
-    "time": "2小时前"
+    "time": "2小时前",
+    "catName": "二手",
+    "tags": [
+      "个人"
+    ]
   },
   {
     "id": 5,
@@ -43,7 +61,11 @@ window.XUZIRAN_LOCAL_POSTS = [
     "price": "15-25K/月",
     "location": "大连·软件园",
     "cat": "job",
-    "time": "3小时前"
+    "time": "3小时前",
+    "catName": "找工作",
+    "tags": [
+      "个人"
+    ]
   },
   {
     "id": 6,
@@ -52,7 +74,11 @@ window.XUZIRAN_LOCAL_POSTS = [
     "price": "1800",
     "location": "大连·西岗",
     "cat": "pet",
-    "time": "5小时前"
+    "time": "5小时前",
+    "catName": "宠物",
+    "tags": [
+      "个人"
+    ]
   },
   {
     "id": 7,
@@ -61,7 +87,11 @@ window.XUZIRAN_LOCAL_POSTS = [
     "price": "200起",
     "location": "大连·全城",
     "cat": "local",
-    "time": "6小时前"
+    "time": "6小时前",
+    "catName": "本地服务",
+    "tags": [
+      "个人"
+    ]
   },
   {
     "id": 8,
@@ -70,7 +100,11 @@ window.XUZIRAN_LOCAL_POSTS = [
     "price": "168万",
     "location": "大连·奥林匹克",
     "cat": "house",
-    "time": "8小时前"
+    "time": "8小时前",
+    "catName": "二手房",
+    "tags": [
+      "个人"
+    ]
   },
   {
     "id": 9,
@@ -79,7 +113,11 @@ window.XUZIRAN_LOCAL_POSTS = [
     "price": "80/课时",
     "location": "大连·中山",
     "cat": "edu",
-    "time": "10小时前"
+    "time": "10小时前",
+    "catName": "教育培训",
+    "tags": [
+      "个人"
+    ]
   },
   {
     "id": 10,
@@ -88,7 +126,11 @@ window.XUZIRAN_LOCAL_POSTS = [
     "price": "100起",
     "location": "大连·全城",
     "cat": "local",
-    "time": "12小时前"
+    "time": "12小时前",
+    "catName": "本地服务",
+    "tags": [
+      "个人"
+    ]
   },
   {
     "id": 11,
@@ -97,7 +139,11 @@ window.XUZIRAN_LOCAL_POSTS = [
     "price": "1.2万/年",
     "location": "大连·线上",
     "cat": "edu",
-    "time": "1天前"
+    "time": "1天前",
+    "catName": "教育培训",
+    "tags": [
+      "个人"
+    ]
   },
   {
     "id": 12,
@@ -106,7 +152,11 @@ window.XUZIRAN_LOCAL_POSTS = [
     "price": "面议",
     "location": "大连·甘井子",
     "cat": "love",
-    "time": "1天前"
+    "time": "1天前",
+    "catName": "交友",
+    "tags": [
+      "个人"
+    ]
   },
   {
     "id": 13,
@@ -115,7 +165,11 @@ window.XUZIRAN_LOCAL_POSTS = [
     "price": "128起",
     "location": "大连·沙河口",
     "cat": "local",
-    "time": "2小时前"
+    "time": "2小时前",
+    "catName": "本地服务",
+    "tags": [
+      "个人"
+    ]
   },
   {
     "id": 14,
@@ -124,7 +178,11 @@ window.XUZIRAN_LOCAL_POSTS = [
     "price": "89",
     "location": "大连·高新园",
     "cat": "second",
-    "time": "4小时前"
+    "time": "4小时前",
+    "catName": "二手",
+    "tags": [
+      "个人"
+    ]
   },
   {
     "id": 15,
@@ -133,7 +191,11 @@ window.XUZIRAN_LOCAL_POSTS = [
     "price": "2800",
     "location": "大连·中山",
     "cat": "second",
-    "time": "6小时前"
+    "time": "6小时前",
+    "catName": "二手",
+    "tags": [
+      "个人"
+    ]
   },
   {
     "id": 16,
@@ -142,7 +204,11 @@ window.XUZIRAN_LOCAL_POSTS = [
     "price": "199",
     "location": "大连·西岗",
     "cat": "second",
-    "time": "8小时前"
+    "time": "8小时前",
+    "catName": "二手",
+    "tags": [
+      "个人"
+    ]
   },
   {
     "id": 17,
@@ -151,7 +217,11 @@ window.XUZIRAN_LOCAL_POSTS = [
     "price": "80/课时",
     "location": "大连·甘井子",
     "cat": "edu",
-    "time": "10小时前"
+    "time": "10小时前",
+    "catName": "教育培训",
+    "tags": [
+      "个人"
+    ]
   },
   {
     "id": 18,
@@ -160,7 +230,11 @@ window.XUZIRAN_LOCAL_POSTS = [
     "price": "260",
     "location": "大连·凌水",
     "cat": "second",
-    "time": "1天前"
+    "time": "1天前",
+    "catName": "二手",
+    "tags": [
+      "个人"
+    ]
   },
   {
     "id": 19,
@@ -169,7 +243,11 @@ window.XUZIRAN_LOCAL_POSTS = [
     "price": "1980",
     "location": "大连·中山",
     "cat": "edu",
-    "time": "1天前"
+    "time": "1天前",
+    "catName": "教育培训",
+    "tags": [
+      "个人"
+    ]
   },
   {
     "id": 20,
@@ -178,6 +256,10 @@ window.XUZIRAN_LOCAL_POSTS = [
     "price": "99",
     "location": "大连·全城",
     "cat": "second",
-    "time": "2小时前"
+    "time": "2小时前",
+    "catName": "二手",
+    "tags": [
+      "个人"
+    ]
   }
 ];
