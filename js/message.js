@@ -9,7 +9,7 @@
   function render(data) {
     box.innerHTML = data.map(m => `
       <div class="xuziran_msg_item" data-id="${m.id}">
-        <div class="xuziran_msg_avatar">${m.from.slice(0,1)}</div>
+        <div class="xuziran_msg_avatar"><img src="${m.avatar}" alt="${m.from}"></div>
         <div class="xuziran_msg_body">
           <div class="xuziran_msg_row">
             <span class="xuziran_msg_from">${m.from}${m.unread ? `<span class="xuziran_msg_unread">${m.unread}</span>` : ''}</span>

@@ -1,4 +1,4 @@
-/* banners.js · 徐子然 24002120223 · file:// 协议下的数据兜底 */
+/* banners.js · 徐子然 24002120223 · file:// 协议兜底 */
 window.XUZIRAN_LOCAL_BANNERS = [
   {
     "id": 1,
@@ -17,5 +17,17 @@ window.XUZIRAN_LOCAL_BANNERS = [
     "img": "images/banner-3.svg",
     "link": "list.html?cat=car",
     "title": "二手车"
+  },
+  {
+    "id": 4,
+    "img": "images/banner-4.svg",
+    "link": "list.html?cat=local",
+    "title": "家政服务"
+  },
+  {
+    "id": 5,
+    "img": "images/banner-5.svg",
+    "link": "list.html?cat=edu",
+    "title": "教育培训"
   }
 ];

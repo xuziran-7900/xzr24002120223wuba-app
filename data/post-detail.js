@@ -1,4 +1,4 @@
-/* post-detail.js · 徐子然 24002120223 · file:// 协议下的数据兜底 */
+/* post-detail.js · 徐子然 24002120223 · file:// 协议兜底 */
 window.XUZIRAN_LOCAL_POST_DETAIL = {
   "1": {
     "id": 1,

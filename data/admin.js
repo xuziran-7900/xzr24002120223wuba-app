@@ -1,4 +1,4 @@
-/* admin.js · 徐子然 24002120223 · file:// 协议下的数据兜底 */
+/* admin.js · 徐子然 24002120223 · file:// 协议兜底 */
 window.XUZIRAN_LOCAL_ADMIN = {
   "stats": {
     "totalPosts": 128,
