@@ -55,8 +55,38 @@ function xuziranToast(msg) {
   el._t = setTimeout(() => el.classList.remove('xuziran_show'), 1500);
 }
 
-/* ---------- fetch JSON ---------- */
+/* ---------- fetch JSON（兼容 file:// 协议：file 下自动加载 JS 兜底数据） ---------- */
+const XUZIRAN_LOCAL_VAR_MAP = {
+  'data/banners.json':       'XUZIRAN_LOCAL_BANNERS',
+  'data/categories.json':    'XUZIRAN_LOCAL_CATEGORIES',
+  'data/posts.json':         'XUZIRAN_LOCAL_POSTS',
+  'data/post-detail.json':   'XUZIRAN_LOCAL_POST_DETAIL',
+  'data/messages.json':      'XUZIRAN_LOCAL_MESSAGES',
+  'data/admin.json':         'XUZIRAN_LOCAL_ADMIN'
+};
+const XUZIRAN_LOADED_JS = {};
+
+function xuziranLoadScript(src) {
+  return new Promise((resolve, reject) => {
+    if (XUZIRAN_LOADED_JS[src]) return resolve();
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = () => { XUZIRAN_LOADED_JS[src] = true; resolve(); };
+    s.onerror = () => reject(new Error('加载失败: ' + src));
+    document.head.appendChild(s);
+  });
+}
+
 async function xuziranFetchJSON(url) {
+  // file:// 协议下：浏览器会拦截 fetch 本地 JSON，改用对应的 JS 全局变量
+  if (location.protocol === 'file:') {
+    const varName = XUZIRAN_LOCAL_VAR_MAP[url];
+    if (!varName) throw new Error('未知数据: ' + url);
+    const jsUrl = url.replace('.json', '.js');
+    await xuziranLoadScript(jsUrl);
+    return window[varName];
+  }
+  // http/https 下正常 fetch
   const res = await fetch(url);
   if (!res.ok) throw new Error('HTTP ' + res.status);
   return res.json();
