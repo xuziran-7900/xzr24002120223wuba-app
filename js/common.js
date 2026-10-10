@@ -170,11 +170,13 @@ function xuziranInitCityPanel(onSelect) {
 }
 
 /* ---------- 信息流卡片渲染 ---------- */
+const XUZIRAN_JPG_IDS = new Set([1,2,3,4,5,6,8]); // 已下载真实照片的帖子id
 function xuziranRenderFeedItem(p) {
+  const imgExt = XUZIRAN_JPG_IDS.has(p.id) ? 'jpg' : 'svg';
   return `
     <a class="xuziran_feed_item" href="detail.html?id=${p.id}">
       <div class="xuziran_feed_cover">
-        <img src="images/post-${p.id}.svg" alt="${p.title}" loading="lazy">
+        <img src="images/post-${p.id}.${imgExt}" alt="${p.title}" loading="lazy">
       </div>
       <div class="xuziran_feed_body">
         <div class="xuziran_feed_title">${p.title}</div>

@@ -10,9 +10,9 @@ window.XUZIRAN_LOCAL_POST_DETAIL = {
     "time": "2026-10-10 09:30",
     "views": 1286,
     "images": [
-      "images/post-1.svg",
-      "images/post-2.svg",
-      "images/post-5.svg"
+      "images/post-1.jpg",
+      "images/post-2.jpg",
+      "images/post-8.jpg"
     ],
     "tags": [
       "精装修",
