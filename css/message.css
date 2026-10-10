@@ -1,6 +1,6 @@
 /* ============================================
  * message.css · 徐子然 24002120223
- * 消息页：服务号横排、tab、空状态
+ * 消息页：服务号横排、tab、消息列表
  * ============================================ */
 
 .xuziran_page_header {
@@ -50,24 +50,32 @@
 .xuziran_msg_tab { font-size: 16px; color: #999; cursor: pointer; }
 .xuziran_msg_tab.xuziran_active { font-size: 17px; font-weight: 700; color: #222; }
 
-/* 空状态 */
-.xuziran_empty_state {
-  padding: 60px 20px; text-align: center;
+/* 消息列表 */
+.xuziran_msg_list { background: #fff; }
+.xuziran_msg_item {
+  display: flex; gap: 12px; padding: 14px;
+  border-bottom: 1px solid #f0f0f0;
 }
-.xuziran_empty_illustration { margin-bottom: 20px; }
-.xuziran_empty_title { font-size: 22px; font-weight: 700; color: #222; margin-bottom: 8px; }
-.xuziran_empty_desc { font-size: 14px; color: #999; }
-
-/* 底部提示条 */
-.xuziran_msg_notice {
-  position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%);
-  width: 92%; max-width: 440px;
-  background: #fff0ed; border-radius: 10px;
-  padding: 12px 14px; display: flex; align-items: center; gap: 10px;
-  font-size: 13px; color: #333;
+.xuziran_msg_avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 18px; font-weight: 600;
+  flex-shrink: 0;
 }
-.xuziran_notice_btn {
-  background: #ff6600; color: #fff; font-size: 13px;
-  padding: 5px 14px; border-radius: 14px; flex-shrink: 0;
+.xuziran_msg_body { flex: 1; min-width: 0; }
+.xuziran_msg_row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 4px;
 }
-.xuziran_notice_close { color: #999; font-size: 18px; margin-left: auto; cursor: pointer; }
+.xuziran_msg_name { font-size: 15px; font-weight: 600; color: #222; }
+.xuziran_msg_time { font-size: 12px; color: #999; }
+.xuziran_msg_preview {
+  font-size: 13px; color: #999; flex: 1;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.xuziran_msg_badge {
+  background: #ff3b30; color: #fff; font-size: 11px;
+  min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 9px; display: flex; align-items: center; justify-content: center;
+  margin-left: 8px;
+}
