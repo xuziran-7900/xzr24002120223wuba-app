@@ -1,29 +1,90 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<!-- 徐子然 24002120223 · 全部分类 -->
+<!-- 徐子然 24002120223 · 58同城模仿项目 · 社区 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>全部分类 - 徐子然 24002120223</title>
+  <title>58同城 · 社区 - 徐子然 24002120223</title>
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/category.css">
 </head>
 <body data-tabbar-active="category">
-  <div class="xuziran_page" id="xuziran_cat_page">
-    <header class="xuziran_nav">
-      <div class="xuziran_nav_title" style="flex:1;text-align:center">全部分类</div>
+  <div class="xuziran_page">
+
+    <!-- 顶部：58社区 + 铃铛 + 头像 -->
+    <header class="xuziran_shequ_header">
+      <div class="xuziran_shequ_title">
+        <span class="xuziran_shequ_logo">58社区</span>
+        <span class="xuziran_shequ_slogan">你的生活万能圈</span>
+      </div>
+      <div class="xuziran_shequ_icons">
+        <div class="xuziran_bell">
+          🔔
+          <span class="xuziran_bell_dot">1</span>
+        </div>
+        <div class="xuziran_user_avatar">🧑</div>
+      </div>
     </header>
 
-    <div class="xuziran_cat_body">
-      <!-- 左侧一级分类 -->
-      <aside class="xuziran_cat_side" id="xuziran_cat_side"></aside>
-      <!-- 右侧二级分类 -->
-      <section class="xuziran_cat_main" id="xuziran_cat_main"></section>
+    <!-- 黑色大圆角搜索框 -->
+    <div class="xuziran_shequ_search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" placeholder="二手闲置急出">
     </div>
+
+    <!-- 分类tab -->
+    <nav class="xuziran_shequ_tabs">
+      <span class="xuziran_shequ_tab xuziran_active">推荐</span>
+      <span class="xuziran_shequ_tab">生活服务</span>
+      <span class="xuziran_shequ_tab">买房租房</span>
+      <span class="xuziran_shequ_tab">买车卖车</span>
+    </nav>
+
+    <!-- 双列瀑布流 -->
+    <section class="xuziran_shequ_feed">
+      <!-- 左列 -->
+      <div class="xuziran_shequ_col">
+        <div class="xuziran_shequ_card xuziran_card_light">
+          <div class="xuziran_card_head">个人二手闲置</div>
+          <div class="xuziran_card_sub">同城好物 低价急出</div>
+          <div class="xuziran_card_img">🛴</div>
+          <button class="xuziran_card_btn">去逛逛 ›</button>
+        </div>
+        <div class="xuziran_shequ_card xuziran_card_video">
+          <div class="xuziran_card_thumb">
+            <span class="xuziran_play">▶</span>
+            <div class="xuziran_video_label">跑网约车教训</div>
+            <div class="xuziran_video_money">8,000块钱</div>
+          </div>
+          <div class="xuziran_card_title">跑网约车的教训 新手必看 #网约车 #滴滴</div>
+          <div class="xuziran_card_meta">
+            <span>👤 青岛网约车…</span>
+            <span>👥 485人</span>
+          </div>
+        </div>
+        <div class="xuziran_shequ_card xuziran_card_orange">
+          <div class="xuziran_card_title_big">找兼职</div>
+        </div>
+      </div>
+      <!-- 右列 -->
+      <div class="xuziran_shequ_col">
+        <div class="xuziran_shequ_card xuziran_card_photo">
+          <div class="xuziran_card_thumb xuziran_card_photo_img">👩</div>
+          <div class="xuziran_card_title">太丢人了家人们！我今年都已经45岁了，活的挺失...</div>
+          <div class="xuziran_card_meta">
+            <span>👤 zhenyan</span>
+            <span>👥 3131人</span>
+          </div>
+        </div>
+        <div class="xuziran_shequ_card xuziran_card_photo">
+          <div class="xuziran_card_thumb xuziran_card_door">🚪</div>
+        </div>
+      </div>
+    </section>
+
   </div>
 
   <script src="js/common.js"></script>
-  <script src="js/category.js"></script>
 </body>
 </html>
