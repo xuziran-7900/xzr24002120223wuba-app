@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 徐子然 24002120223 · 58同城模仿项目 · 聊天 -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>聊天 - 徐子然 24002120223</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css">
+  <style>
+    .xuziran_chat_page { display: flex; flex-direction: column; height: 100vh; background: #f4f5f7; }
+    .xuziran_chat_header {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 14px; background: #fff;
+      border-bottom: 1px solid #eee;
+    }
+    .xuziran_chat_back { font-size: 20px; color: #333; cursor: pointer; text-decoration: none; }
+    .xuziran_chat_name { font-size: 16px; font-weight: 600; flex: 1; }
+    .xuziran_chat_body { flex: 1; overflow-y: auto; padding: 16px 14px; }
+    .xuziran_msg_row_them { display: flex; gap: 8px; margin-bottom: 16px; }
+    .xuziran_msg_row_me { display: flex; gap: 8px; margin-bottom: 16px; flex-direction: row-reverse; }
+    .xuziran_chat_avatar { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; flex-shrink: 0; }
+    .xuziran_chat_avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .xuziran_bubble {
+      max-width: 70%; padding: 10px 14px; border-radius: 12px;
+      font-size: 14px; line-height: 1.5;
+    }
+    .xuziran_msg_row_them .xuziran_bubble { background: #fff; border-top-left-radius: 2px; }
+    .xuziran_msg_row_me .xuziran_bubble { background: #ff6600; color: #fff; border-top-right-radius: 2px; }
+    .xuziran_chat_input {
+      display: flex; gap: 8px; padding: 10px 14px;
+      background: #fff; border-top: 1px solid #eee;
+      padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    }
+    .xuziran_chat_input input {
+      flex: 1; height: 38px; padding: 0 14px;
+      background: #f4f5f7; border-radius: 19px; font-size: 14px;
+    }
+    .xuziran_chat_send {
+      background: #ff6600; color: #fff; border: none;
+      padding: 0 20px; border-radius: 19px; font-size: 14px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="xuziran_chat_page">
+    <header class="xuziran_chat_header">
+      <a href="message.html" class="xuziran_chat_back">‹</a>
+      <span class="xuziran_chat_name" id="xuziran_chat_name">李女士</span>
+    </header>
+    <div class="xuziran_chat_body" id="xuziran_chat_body">
+      <div class="xuziran_msg_row_them">
+        <div class="xuziran_chat_avatar"><img src="images/avatars/avatar-1.jpg" alt=""></div>
+        <div class="xuziran_bubble">你好，房子还在的，明天可以看房</div>
+      </div>
+      <div class="xuziran_msg_row_me">
+        <div class="xuziran_chat_avatar"><img src="images/avatars/avatar-me.jpg" alt=""></div>
+        <div class="xuziran_bubble">好的，明天上午几点方便？</div>
+      </div>
+      <div class="xuziran_msg_row_them">
+        <div class="xuziran_chat_avatar"><img src="images/avatars/avatar-1.jpg" alt=""></div>
+        <div class="xuziran_bubble">上午10点左右都可以，地址在敬贤街12号</div>
+      </div>
+    </div>
+    <div class="xuziran_chat_input">
+      <input type="text" placeholder="输入消息...">
+      <button class="xuziran_chat_send">发送</button>
+    </div>
+  </div>
+</body>
+</html>
