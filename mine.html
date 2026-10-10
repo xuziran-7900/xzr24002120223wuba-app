@@ -1,67 +1,140 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<!-- 徐子然 24002120223 · 个人中心 -->
+<!-- 徐子然 24002120223 · 58同城模仿项目 · 我的 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>个人中心 - 徐子然 24002120223</title>
+  <title>58同城 · 我的 - 徐子然 24002120223</title>
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/mine.css">
 </head>
 <body data-tabbar-active="mine">
-  <div class="xuziran_page" id="xuziran_mine_page">
-    <!-- 用户头部 -->
+  <div class="xuziran_page">
+
+    <!-- 顶部工具 -->
     <header class="xuziran_mine_header">
-      <div class="xuziran_mine_user">
-        <div class="xuziran_mine_avatar" id="xuziran_mine_avatar"><img src="images/avatar-user-male.svg" alt="徐子然"></div>
-        <div>
-          <div class="xuziran_mine_name" id="xuziran_mine_name">徐子然</div>
-          <div class="xuziran_mine_uid">学号 24002120223</div>
+      <div class="xuziran_mine_tools">
+        <div class="xuziran_tool">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#333" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>
+          <span>扫一扫</span>
+        </div>
+        <div class="xuziran_tool">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#333" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>客服</span>
+        </div>
+        <div class="xuziran_tool">
+          <a href="settings.html">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#333" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>设置</span>
+          </a>
         </div>
       </div>
-      <a class="xuziran_mine_setting" href="settings.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>
-      </a>
+
+      <!-- 用户信息 -->
+      <div class="xuziran_user_row">
+        <div class="xuziran_avatar">👩</div>
+        <div class="xuziran_user_info">
+          <div class="xuziran_user_name">搓汤圆的手艺人</div>
+          <div class="xuziran_user_stats">关注3 <span>|</span> 粉丝1</div>
+        </div>
+        <button class="xuziran_realname_btn">去实名认证 ›</button>
+      </div>
     </header>
 
-    <!-- 数据统计 -->
-    <section class="xuziran_mine_stats">
-      <div class="xuziran_stat"><b id="xuziran_stat_posts">0</b><span>我的发布</span></div>
-      <div class="xuziran_stat"><b id="xuziran_stat_favs">0</b><span>我的收藏</span></div>
-      <div class="xuziran_stat"><b id="xuziran_stat_views">0</b><span>被浏览</span></div>
+    <!-- 钱包三栏 -->
+    <section class="xuziran_wallet_card">
+      <div class="xuziran_wallet_item">
+        <div class="xuziran_wallet_num">0元</div>
+        <div class="xuziran_wallet_label">钱包</div>
+      </div>
+      <div class="xuziran_wallet_divider"></div>
+      <div class="xuziran_wallet_item">
+        <div class="xuziran_wallet_num">12.8万</div>
+        <div class="xuziran_wallet_label">我的账户</div>
+      </div>
+      <div class="xuziran_wallet_divider"></div>
+      <div class="xuziran_wallet_item">
+        <div class="xuziran_wallet_num">0张</div>
+        <div class="xuziran_wallet_label">优惠券</div>
+      </div>
     </section>
 
-    <!-- 菜单 -->
-    <section class="xuziran_mine_menu">
-      <a class="xuziran_mine_menu_item" href="admin.html">
-        <span class="xuziran_mi_icon" style="background:#ff6600">📋</span>
-        <span class="xuziran_mi_label">后台管理</span>
-        <span class="xuziran_mi_arrow">›</span>
-      </a>
-      <a class="xuziran_mine_menu_item" href="publish.html">
-        <span class="xuziran_mi_icon" style="background:#0080ff">➕</span>
-        <span class="xuziran_mi_label">发布新信息</span>
-        <span class="xuziran_mi_arrow">›</span>
-      </a>
-      <a class="xuziran_mine_menu_item" href="javascript:xuziranToast('收藏功能开发中')">
-        <span class="xuziran_mi_icon" style="background:#ef476f">⭐</span>
-        <span class="xuziran_mi_label">我的收藏</span>
-        <span class="xuziran_mi_arrow">›</span>
-      </a>
-      <a class="xuziran_mine_menu_item" href="javascript:xuziranToast('客服微信：xuziran_2026')">
-        <span class="xuziran_mi_icon" style="background:#52b788">🎧</span>
-        <span class="xuziran_mi_label">联系客服</span>
-        <span class="xuziran_mi_arrow">›</span>
-      </a>
-      <a class="xuziran_mine_menu_item" href="settings.html">
-        <span class="xuziran_mi_icon" style="background:#8b9dff">⚙️</span>
-        <span class="xuziran_mi_label">设置</span>
-        <span class="xuziran_mi_arrow">›</span>
-      </a>
+    <!-- 功能五宫格 -->
+    <section class="xuziran_func_grid">
+      <div class="xuziran_func_item">
+        <div class="xuziran_func_icon" style="background:#ff9f43">📝</div>
+        <span>我的帖子</span>
+      </div>
+      <div class="xuziran_func_item">
+        <div class="xuziran_func_icon" style="background:#2ecc71">🕐</div>
+        <span>浏览记录</span>
+      </div>
+      <div class="xuziran_func_item">
+        <div class="xuziran_func_icon" style="background:#feca57">⭐</div>
+        <span>我的收藏</span>
+      </div>
+      <div class="xuziran_func_item">
+        <div class="xuziran_func_icon" style="background:#ff6b6b">🛡️</div>
+        <span>投诉维权</span>
+      </div>
+      <div class="xuziran_func_item">
+        <div class="xuziran_func_icon" style="background:#54a0ff">➕</div>
+        <span>更多功能</span>
+      </div>
     </section>
 
-    <section class="xuziran_mine_footer">徐子然 · 24002120223 · 高级网页设计 I 期末项目</section>
+    <!-- 分类tab -->
+    <section class="xuziran_mine_tabs">
+      <span class="xuziran_mine_tab xuziran_active">求职</span>
+      <span class="xuziran_mine_tab">生活服务</span>
+      <span class="xuziran_mine_tab">租房</span>
+      <span class="xuziran_mine_tab">买车</span>
+      <span class="xuziran_mine_tab">房屋出租</span>
+      <span class="xuziran_mine_tab">卖车</span>
+    </section>
+
+    <!-- 简历banner -->
+    <section class="xuziran_resume_banner">
+      <div>
+        <div class="xuziran_resume_title">填份简历<br>好活儿就近在眼前</div>
+        <div class="xuziran_resume_desc">轻松填写信息，立马匹配优质岗位 ›</div>
+      </div>
+      <div class="xuziran_resume_illust">👩‍💻</div>
+    </section>
+
+    <!-- 求职功能 -->
+    <section class="xuziran_job_func">
+      <div class="xuziran_job_item">
+        <div class="xuziran_job_icon">📄</div>
+        <span>我的简历</span>
+      </div>
+      <div class="xuziran_job_item">
+        <div class="xuziran_job_icon">📊</div>
+        <span>求职进程</span>
+      </div>
+      <div class="xuziran_job_item">
+        <div class="xuziran_job_icon">📍</div>
+        <span>附近职位</span>
+      </div>
+      <div class="xuziran_job_item">
+        <div class="xuziran_job_icon">💰</div>
+        <span>高薪工作</span>
+      </div>
+      <div class="xuziran_job_item">
+        <div class="xuziran_job_icon">🔒</div>
+        <span>求职隐私</span>
+      </div>
+      <div class="xuziran_job_item">
+        <div class="xuziran_job_icon">💬</div>
+        <span>消息设置</span>
+      </div>
+      <div class="xuziran_job_item">
+        <div class="xuziran_job_icon">📋</div>
+        <span>求职状态</span>
+      </div>
+    </section>
+
   </div>
 
   <script src="js/common.js"></script>
