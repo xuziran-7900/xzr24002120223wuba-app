@@ -20,7 +20,9 @@ input, textarea, select { outline: none; border: none; font-family: inherit; }
 table { border-collapse: collapse; border-spacing: 0; }
 
 :root {
-  --xuziran-blue: #0080ff;       /* 58 主蓝 */
+  --xuziran-blue: #ff6600;       /* 58同城主橙 */
+  --xuziran-primary: #ff6600;    /* 主色别名 */
+  --xuziran-primary-dark: #e55c00;
   --xuziran-orange: #ff6600;     /* 发布/电话橙 */
   --xuziran-red: #ff3b30;
   --xuziran-bg: #f4f5f7;

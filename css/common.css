@@ -18,23 +18,27 @@
 /* ---------- 搜索栏（首页用） ---------- */
 .xuziran_topbar {
   display: flex; align-items: center; gap: 8px;
-  padding: 8px 12px; background: var(--xuziran-blue);
+  padding: 10px 12px 12px;
+  background: linear-gradient(180deg, #ff7722 0%, #ff6600 100%);
   position: sticky; top: 0; z-index: 100;
 }
 .xuziran_city {
-  color: #fff; font-size: 14px; display: flex; align-items: center; gap: 2px;
-  padding: 4px 6px; border-radius: 4px; cursor: pointer;
+  color: #fff; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 2px;
+  padding: 4px 2px; border-radius: 4px; cursor: pointer;
 }
 .xuziran_city svg { width: 12px; height: 12px; }
 .xuziran_searchbox {
   flex: 1; display: flex; align-items: center; gap: 6px;
-  height: 34px; padding: 0 12px;
-  background: #fff; border-radius: 17px;
+  height: 36px; padding: 0 14px;
+  background: #fff; border-radius: 18px;
   transition: box-shadow .2s;
 }
 .xuziran_searchbox.xuziran_focus { box-shadow: 0 0 0 2px rgba(255,255,255,.6); }
 .xuziran_searchbox svg { width: 16px; height: 16px; color: #999; }
 .xuziran_searchbox input { flex: 1; background: transparent; font-size: 14px; }
+.xuziran_topbar_right {
+  color: #fff; font-size: 13px; padding: 4px 6px; cursor: pointer;
+}
 
 /* ---------- 底部 TabBar（中间凸起发布） ---------- */
 .xuziran_tabbar {

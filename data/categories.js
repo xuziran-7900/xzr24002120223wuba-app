@@ -3,75 +3,93 @@ window.XUZIRAN_LOCAL_CATEGORIES = {
   "kingkong": [
     {
       "id": "job",
-      "name": "找工作",
+      "name": "全职招聘",
       "icon": "order",
-      "color": "#ff6600"
+      "color": "#ffc532"
+    },
+    {
+      "id": "part",
+      "name": "兼职",
+      "icon": "star",
+      "color": "#3498ff"
     },
     {
       "id": "rent",
       "name": "租房",
       "icon": "home",
-      "color": "#0080ff"
+      "color": "#ff7043"
     },
     {
       "id": "house",
       "name": "二手房",
       "icon": "home",
-      "color": "#7b2ff7"
+      "color": "#26c6da"
+    },
+    {
+      "id": "second",
+      "name": "二手物品",
+      "icon": "shop",
+      "color": "#ffb300"
     },
     {
       "id": "car",
       "name": "二手车",
       "icon": "category",
-      "color": "#ff3b30"
+      "color": "#ff9800"
     },
     {
       "id": "local",
       "name": "本地服务",
       "icon": "shield",
-      "color": "#52b788"
+      "color": "#66bb6a"
     },
     {
-      "id": "yellow",
-      "name": "黄页",
-      "icon": "phone",
-      "color": "#ffcf4d"
+      "id": "nanny",
+      "name": "家政",
+      "icon": "heart",
+      "color": "#43a047"
     },
     {
-      "id": "second",
-      "name": "二手",
+      "id": "new",
+      "name": "新房",
+      "icon": "home",
+      "color": "#ef5350"
+    },
+    {
+      "id": "shop",
+      "name": "商铺写字楼",
       "icon": "shop",
-      "color": "#00c6ff"
+      "color": "#ffa726"
     },
     {
-      "id": "pet",
-      "name": "宠物",
-      "icon": "heart",
-      "color": "#ff7aa2"
+      "id": "daojia",
+      "name": "到家精选",
+      "icon": "home",
+      "color": "#ff8a65"
     },
     {
-      "id": "edu",
-      "name": "教育培训",
+      "id": "money",
+      "name": "58借钱",
+      "icon": "order",
+      "color": "#ec407a"
+    },
+    {
+      "id": "game",
+      "name": "游戏有奖",
       "icon": "star",
-      "color": "#b388ff"
+      "color": "#ab47bc"
     },
     {
-      "id": "health",
-      "name": "医疗美容",
-      "icon": "heart",
-      "color": "#ff9e6b"
-    },
-    {
-      "id": "love",
-      "name": "相亲交友",
-      "icon": "heart",
-      "color": "#ef476f"
+      "id": "smart",
+      "name": "智能求职",
+      "icon": "shield",
+      "color": "#29b6f6"
     },
     {
       "id": "more",
-      "name": "全部分类",
+      "name": "更多",
       "icon": "category",
-      "color": "#666"
+      "color": "#78909c"
     }
   ],
   "side": [

@@ -1,17 +1,20 @@
 {
   "kingkong": [
-    { "id": "job",    "name": "找工作", "icon": "order",   "color": "#ff6600" },
-    { "id": "rent",   "name": "租房",   "icon": "home",    "color": "#0080ff" },
-    { "id": "house",  "name": "二手房", "icon": "home",    "color": "#7b2ff7" },
-    { "id": "car",    "name": "二手车", "icon": "category","color": "#ff3b30" },
-    { "id": "local",  "name": "本地服务","icon": "shield", "color": "#52b788" },
-    { "id": "yellow", "name": "黄页",   "icon": "phone",   "color": "#ffcf4d" },
-    { "id": "second", "name": "二手",   "icon": "shop",    "color": "#00c6ff" },
-    { "id": "pet",    "name": "宠物",   "icon": "heart",   "color": "#ff7aa2" },
-    { "id": "edu",    "name": "教育培训","icon": "star",   "color": "#b388ff" },
-    { "id": "health", "name": "医疗美容","icon": "heart",  "color": "#ff9e6b" },
-    { "id": "love",   "name": "相亲交友","icon": "heart",  "color": "#ef476f" },
-    { "id": "more",   "name": "全部分类","icon": "category","color": "#666" }
+    { "id": "job",     "name": "全职招聘", "icon": "order",   "color": "#ffc532" },
+    { "id": "part",    "name": "兼职",     "icon": "star",    "color": "#3498ff" },
+    { "id": "rent",    "name": "租房",     "icon": "home",    "color": "#ff7043" },
+    { "id": "house",   "name": "二手房",  "icon": "home",    "color": "#26c6da" },
+    { "id": "second",  "name": "二手物品", "icon": "shop",    "color": "#ffb300" },
+    { "id": "car",     "name": "二手车",   "icon": "category","color": "#ff9800" },
+    { "id": "local",   "name": "本地服务","icon": "shield",  "color": "#66bb6a" },
+    { "id": "nanny",   "name": "家政",     "icon": "heart",   "color": "#43a047" },
+    { "id": "new",     "name": "新房",     "icon": "home",    "color": "#ef5350" },
+    { "id": "shop",    "name": "商铺写字楼","icon": "shop",   "color": "#ffa726" },
+    { "id": "daojia",  "name": "到家精选", "icon": "home",    "color": "#ff8a65" },
+    { "id": "money",   "name": "58借钱",   "icon": "order",   "color": "#ec407a" },
+    { "id": "game",    "name": "游戏有奖", "icon": "star",    "color": "#ab47bc" },
+    { "id": "smart",   "name": "智能求职", "icon": "shield",  "color": "#29b6f6" },
+    { "id": "more",    "name": "更多",     "icon": "category","color": "#78909c" }
   ],
   "side": [
     { "id": "house",   "name": "房产" },
