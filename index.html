@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 徐子然 24002120223 · 58同城模仿项目 · 首页 -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>58同城 · 首页 - 徐子然 24002120223</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body data-tabbar-active="index">
+  <div class="xuziran_page" id="xuziran_index_page">
+
+    <!-- 顶部：城市 + 搜索 -->
+    <header class="xuziran_topbar" id="xuziran_topbar">
+      <div class="xuziran_city" id="xuziran_city_btn">
+        <span id="xuziran_city_name">大连</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="xuziran_searchbox" id="xuziran_searchbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" id="xuziran_search_input" placeholder="搜职位、二手房、二手车…">
+      </div>
+    </header>
+
+    <!-- 搜索历史 -->
+    <div class="xuziran_history" id="xuziran_history" style="display:none">
+      <div class="xuziran_history_title">
+        <span>搜索历史</span>
+        <button id="xuziran_history_clear">清空</button>
+      </div>
+      <div class="xuziran_history_tags" id="xuziran_history_tags"></div>
+    </div>
+
+    <!-- Banner 轮播 -->
+    <section class="xuziran_banner" id="xuziran_banner">
+      <div class="xuziran_banner_track" id="xuziran_banner_track"></div>
+      <div class="xuziran_banner_dots" id="xuziran_banner_dots"></div>
+    </section>
+
+    <!-- 金刚区 -->
+    <section class="xuziran_kingkong" id="xuziran_kingkong"></section>
+
+    <!-- 推荐信息流 -->
+    <section class="xuziran_section_title">
+      <span>为你推荐</span>
+      <a class="xuziran_section_more" href="list.html">更多 ›</a>
+    </section>
+    <div class="xuziran_feed" id="xuziran_feed">
+      <!-- 骨架屏 -->
+      <div class="xuziran_feed_item">
+        <div class="xuziran_feed_cover xuziran_skeleton"></div>
+        <div class="xuziran_feed_body">
+          <div class="xuziran_skeleton" style="height:16px;width:90%;margin-bottom:8px"></div>
+          <div class="xuziran_skeleton" style="height:12px;width:70%;margin-bottom:8px"></div>
+          <div class="xuziran_skeleton" style="height:14px;width:40%"></div>
+        </div>
+      </div>
+      <div class="xuziran_feed_item">
+        <div class="xuziran_feed_cover xuziran_skeleton"></div>
+        <div class="xuziran_feed_body">
+          <div class="xuziran_skeleton" style="height:16px;width:90%;margin-bottom:8px"></div>
+          <div class="xuziran_skeleton" style="height:12px;width:70%;margin-bottom:8px"></div>
+          <div class="xuziran_skeleton" style="height:14px;width:40%"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
