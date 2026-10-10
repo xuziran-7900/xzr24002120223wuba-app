@@ -1,0 +1,47 @@
+/* ============================================
+ * admin.css · 徐子然 24002120223
+ * 后台管理（用 flex 列表，不使用 table 布局）
+ * ============================================ */
+.xuziran_admin_stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 12px;
+}
+.xuziran_as_card {
+  background: #fff; border-radius: 8px; padding: 12px 4px; text-align: center;
+}
+.xuziran_as_card b { display: block; font-size: 18px; color: var(--xuziran-blue); }
+.xuziran_as_card span { font-size: 11px; color: var(--xuziran-muted); }
+
+.xuziran_admin_list { margin: 0 12px 12px; background: #fff; border-radius: 10px; overflow: hidden; }
+.xuziran_admin_list_title {
+  padding: 12px; font-size: 14px; font-weight: 600;
+  border-bottom: 1px solid var(--xuziran-line);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.xuziran_admin_item {
+  padding: 12px; border-bottom: 1px solid var(--xuziran-line);
+}
+.xuziran_admin_item:last-child { border-bottom: none; }
+.xuziran_admin_item_row1 {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
+}
+.xuziran_admin_item_title {
+  font-size: 14px; font-weight: 600; flex: 1; margin-right: 8px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.xuziran_admin_status {
+  font-size: 11px; padding: 2px 8px; border-radius: 10px; flex-shrink: 0;
+}
+.xuziran_status_on { background: #e6f7e6; color: #2a9d3f; }
+.xuziran_status_review { background: #fff4e0; color: #cc7a00; }
+.xuziran_status_off { background: #f0f0f0; color: #888; }
+.xuziran_admin_item_row2 {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; color: var(--xuziran-muted);
+}
+.xuziran_admin_ops { display: flex; gap: 8px; margin-top: 8px; }
+.xuziran_admin_ops button {
+  font-size: 12px; padding: 4px 10px; border-radius: 4px; border: 1px solid var(--xuziran-line);
+  background: #fff; color: #333;
+}
+.xuziran_admin_ops .xuziran_op_toggle { color: var(--xuziran-blue); border-color: var(--xuziran-blue); }
+.xuziran_admin_ops .xuziran_op_del { color: var(--xuziran-red); border-color: #ffd0cc; }
