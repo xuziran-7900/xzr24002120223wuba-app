@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 徐子然 24002120223 · 信息详情 -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>信息详情 - 徐子然 24002120223</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/detail.css">
+</head>
+<body class="xuziran_no_tabbar">
+  <div class="xuziran_page" id="xuziran_detail_page" style="padding-bottom:70px">
+    <header class="xuziran_nav">
+      <a class="xuziran_nav_back" href="javascript:history.back()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
+      </a>
+      <div class="xuziran_nav_title" id="xuziran_detail_title">信息详情</div>
+      <div class="xuziran_nav_right" id="xuziran_detail_share" style="cursor:pointer">分享</div>
+    </header>
+
+    <!-- 主图 -->
+    <div class="xuziran_detail_gallery" id="xuziran_gallery">
+      <img id="xuziran_gallery_main" src="images/post-1.svg" alt="主图">
+      <div class="xuziran_gallery_thumbs" id="xuziran_gallery_thumbs"></div>
+    </div>
+
+    <!-- 价格 -->
+    <section class="xuziran_detail_price_card">
+      <span class="xuziran_detail_price" id="xuziran_detail_price">--</span>
+      <span class="xuziran_detail_views" id="xuziran_detail_views"></span>
+    </section>
+
+    <!-- 标题 + 标签 -->
+    <section class="xuziran_detail_card">
+      <h1 class="xuziran_detail_title" id="xuziran_detail_h1"></h1>
+      <div class="xuziran_detail_tags" id="xuziran_detail_tags"></div>
+      <div class="xuziran_detail_meta">
+        <span id="xuziran_detail_location"></span>
+        <span id="xuziran_detail_time"></span>
+      </div>
+    </section>
+
+    <!-- 描述 -->
+    <section class="xuziran_detail_card">
+      <h3 class="xuziran_detail_h3">信息介绍</h3>
+      <p class="xuziran_detail_desc" id="xuziran_detail_desc"></p>
+    </section>
+
+    <!-- 发布者 -->
+    <section class="xuziran_detail_card" id="xuziran_detail_publisher">
+      <div class="xuziran_pub_avatar" id="xuziran_pub_avatar">58</div>
+      <div style="flex:1">
+        <div class="xuziran_pub_name" id="xuziran_pub_name"></div>
+        <div class="xuziran_pub_level" id="xuziran_pub_level"></div>
+      </div>
+      <div class="xuziran_verified" id="xuziran_verified">已认证</div>
+    </section>
+
+    <!-- 底部操作栏 -->
+    <div class="xuziran_detail_actionbar">
+      <button class="xuziran_action_item" id="xuziran_fav_btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6L12 16.8 6.6 19.6l1-6L3.3 9.4l6-.9z"/></svg>
+        <span>收藏</span>
+      </button>
+      <a class="xuziran_action_item" href="tel:13800006688">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        <span>电话</span>
+      </a>
+      <button class="xuziran_action_chat xuziran_btn_orange" id="xuziran_chat_btn">在线咨询</button>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>

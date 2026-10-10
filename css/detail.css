@@ -1,0 +1,68 @@
+/* ============================================
+ * detail.css · 徐子然 24002120223
+ * 详情页
+ * ============================================ */
+.xuziran_detail_gallery {
+  position: relative; background: #eee;
+}
+.xuziran_detail_gallery img#xuziran_gallery_main {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover;
+}
+.xuziran_gallery_thumbs {
+  position: absolute; bottom: 10px; left: 10px; display: flex; gap: 6px;
+}
+.xuziran_gallery_thumbs img {
+  width: 40px; height: 40px; border-radius: 4px; object-fit: cover;
+  border: 2px solid transparent; cursor: pointer;
+}
+.xuziran_gallery_thumbs img.xuziran_active { border-color: var(--xuziran-blue); }
+
+.xuziran_detail_price_card {
+  background: #fff; padding: 14px 12px; margin-bottom: 8px;
+  display: flex; align-items: baseline; justify-content: space-between;
+}
+.xuziran_detail_price { color: var(--xuziran-orange); font-size: 24px; font-weight: 700; }
+.xuziran_detail_views { font-size: 12px; color: var(--xuziran-muted); }
+
+.xuziran_detail_card {
+  background: #fff; padding: 12px; margin-bottom: 8px;
+}
+.xuziran_detail_title { font-size: 16px; line-height: 1.4; margin-bottom: 8px; }
+.xuziran_detail_tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.xuziran_detail_tags span {
+  font-size: 11px; color: var(--xuziran-blue); background: rgba(0,128,255,.08);
+  padding: 2px 8px; border-radius: 4px;
+}
+.xuziran_detail_meta {
+  display: flex; gap: 12px; font-size: 12px; color: var(--xuziran-muted);
+  border-top: 1px solid var(--xuziran-line); padding-top: 8px;
+}
+.xuziran_detail_h3 { font-size: 14px; margin-bottom: 8px; }
+.xuziran_detail_desc { font-size: 13px; color: #444; line-height: 1.7; white-space: pre-line; }
+
+.xuziran_pub_avatar {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--xuziran-blue);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; margin-right: 10px;
+}
+.xuziran_pub_name { font-size: 14px; font-weight: 600; }
+.xuziran_pub_level { font-size: 12px; color: var(--xuziran-muted); }
+.xuziran_verified {
+  font-size: 11px; color: #fff; background: var(--xuziran-blue);
+  padding: 2px 8px; border-radius: 10px;
+}
+
+.xuziran_detail_actionbar {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 480px; background: #fff;
+  border-top: 1px solid var(--xuziran-line);
+  display: flex; align-items: center; padding: 8px 12px; gap: 10px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom));
+}
+.xuziran_action_item {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 11px; color: #666; min-width: 50px;
+}
+.xuziran_action_item svg { width: 22px; height: 22px; }
+.xuziran_action_chat { flex: 1; height: 40px; border-radius: 20px; border: none; color: #fff; font-size: 15px; }
+.xuziran_action_item.faved svg { fill: var(--xuziran-orange); stroke: var(--xuziran-orange); }
