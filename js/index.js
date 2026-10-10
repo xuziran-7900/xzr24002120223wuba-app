@@ -1,6 +1,6 @@
 /* ============================================
  * index.js · 徐子然 24002120223
- * 首页：banner 轮播、金刚区、信息流、搜索历史、城市选择
+ * 首页：搜索历史、金刚区、信息流、城市选择、签到
  * ============================================ */
 (function () {
   const $ = (s) => document.querySelector(s);
@@ -11,7 +11,11 @@
   const cityPanel = xuziranInitCityPanel(c => { cityName.textContent = c; xuziranToast('已切换到 ' + c); });
   cityBtn.addEventListener('click', cityPanel.open);
 
-  /* ---------- 2. 搜索框聚焦 + 历史 ---------- */
+  /* ---------- 2. 签到按钮 ---------- */
+  $('#xuziran_sign_btn').addEventListener('click', () => xuziranToast('签到成功 +5积分'));
+  $('#xuziran_avatar_btn').addEventListener('click', () => location.href = 'mine.html');
+
+  /* ---------- 3. 搜索框聚焦 + 历史 ---------- */
   const box = $('#xuziran_searchbox');
   const input = $('#xuziran_search_input');
   const historyBox = $('#xuziran_history');
@@ -31,9 +35,9 @@
       historyTags.appendChild(s);
     });
   }
-  input.addEventListener('focus', () => { box.classList.add('xuziran_focus'); renderHistory(); });
+  input.addEventListener('focus', () => { box.style.background = '#fff'; box.style.boxShadow = '0 0 0 2px #ff6600'; renderHistory(); });
   input.addEventListener('blur', () => {
-    box.classList.remove('xuziran_focus');
+    box.style.background = ''; box.style.boxShadow = '';
     setTimeout(() => { historyBox.style.display = 'none'; }, 200);
   });
   historyClear.addEventListener('click', () => {
@@ -47,36 +51,6 @@
     h = [w, ...h.filter(x => x !== w)].slice(0, 10);
     localStorage.setItem('xuziran_search_hist', JSON.stringify(h));
     location.href = 'list.html?kw=' + encodeURIComponent(w);
-  }
-
-  /* ---------- 3. Banner 轮播 ---------- */
-  async function loadBanners() {
-    try {
-      const list = await xuziranFetchJSON('data/banners.json');
-      const track = $('#xuziran_banner_track');
-      const dots = $('#xuziran_banner_dots');
-      track.innerHTML = list.map(b =>
-        `<a href="${b.link}"><img src="${b.img}" alt="${b.title}"></a>`).join('');
-      dots.innerHTML = list.map((_, i) => `<i data-i="${i}" class="${i === 0 ? 'xuziran_active' : ''}"></i>`).join('');
-
-      let idx = 0;
-      const total = list.length;
-      function go(i) {
-        idx = (i + total) % total;
-        track.style.transform = `translateX(-${idx * 100}%)`;
-        dots.querySelectorAll('i').forEach((d, k) => d.classList.toggle('xuziran_active', k === idx));
-      }
-      setInterval(() => go(idx + 1), 3000);
-
-      // 触摸滑动
-      let startX = 0;
-      track.addEventListener('touchstart', e => startX = e.touches[0].clientX, { passive: true });
-      track.addEventListener('touchend', e => {
-        const dx = e.changedTouches[0].clientX - startX;
-        if (dx > 40) go(idx - 1);
-        else if (dx < -40) go(idx + 1);
-      });
-    } catch (e) { console.warn('banner load fail', e); }
   }
 
   /* ---------- 4. 金刚区 ---------- */
@@ -103,7 +77,6 @@
     }
   }
 
-  loadBanners();
   loadKingkong();
   loadFeed();
 })();

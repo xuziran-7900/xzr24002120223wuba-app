@@ -12,18 +12,32 @@
 <body data-tabbar-active="index">
   <div class="xuziran_page" id="xuziran_index_page">
 
-    <!-- 顶部：城市 + 搜索 -->
-    <header class="xuziran_topbar" id="xuziran_topbar">
+    <!-- 顶部橙色条：城市 + 热词搜索 + 头像 -->
+    <header class="xuziran_topbar_slim" id="xuziran_topbar">
       <div class="xuziran_city" id="xuziran_city_btn">
         <span id="xuziran_city_name">大连</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
       </div>
-      <div class="xuziran_searchbox" id="xuziran_searchbox">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="text" id="xuziran_search_input" placeholder="搜职位、二手房、二手车…">
+      <div class="xuziran_hot_search" id="xuziran_hot_search" onclick="location.href='list.html'">
+        <span class="xuziran_hot_tag">#</span>
+        <span class="xuziran_hot_text">工作几年能月薪过万？</span>
       </div>
-      <div class="xuziran_topbar_right" id="xuziran_sign_btn">签到</div>
+      <div class="xuziran_avatar" id="xuziran_avatar_btn">
+        <svg viewBox="0 0 24 24" fill="#fff" width="22" height="22"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      </div>
     </header>
+
+    <!-- 白色大卡片：搜索框 + 签到 + 金刚区 -->
+    <section class="xuziran_main_card">
+      <div class="xuziran_search_row">
+        <div class="xuziran_searchbox" id="xuziran_searchbox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="text" id="xuziran_search_input" placeholder="搜职位、二手房、二手车…">
+        </div>
+        <button class="xuziran_sign_btn" id="xuziran_sign_btn">签到</button>
+      </div>
+      <div class="xuziran_kingkong" id="xuziran_kingkong"></div>
+    </section>
 
     <!-- 搜索历史 -->
     <div class="xuziran_history" id="xuziran_history" style="display:none">
@@ -34,22 +48,18 @@
       <div class="xuziran_history_tags" id="xuziran_history_tags"></div>
     </div>
 
-    <!-- Banner 轮播 -->
-    <section class="xuziran_banner" id="xuziran_banner">
-      <div class="xuziran_banner_track" id="xuziran_banner_track"></div>
-      <div class="xuziran_banner_dots" id="xuziran_banner_dots"></div>
+    <!-- 部落动态条 -->
+    <section class="xuziran_buluo_bar">
+      <span class="xuziran_buluo_icon">👥</span>
+      <span class="xuziran_buluo_text">58部落：你新增了2个粉丝，去看看他们</span>
+      <span class="xuziran_buluo_arrow">›</span>
     </section>
 
-    <!-- 金刚区 -->
-    <section class="xuziran_kingkong" id="xuziran_kingkong"></section>
-
-    <!-- 推荐信息流 -->
+    <!-- 部落标题 + 信息流 -->
     <section class="xuziran_section_title">
-      <span>为你推荐</span>
-      <a class="xuziran_section_more" href="list.html">更多 ›</a>
+      <span><span class="xuziran_buluo_tag">部落</span> 动态</span>
     </section>
     <div class="xuziran_feed" id="xuziran_feed">
-      <!-- 骨架屏 -->
       <div class="xuziran_feed_item">
         <div class="xuziran_feed_cover xuziran_skeleton"></div>
         <div class="xuziran_feed_body">
