@@ -1,0 +1,51 @@
+/* ============================================
+ * reset.css · 徐子然 24002120223
+ * 全局重置
+ * ============================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  color: #222;
+  background: #f4f5f7;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+ul, ol { list-style: none; }
+a { text-decoration: none; color: inherit; }
+img, svg { display: block; border: none; }
+button { border: none; background: none; cursor: pointer; font-family: inherit; }
+input, textarea, select { outline: none; border: none; font-family: inherit; }
+table { border-collapse: collapse; border-spacing: 0; }
+
+:root {
+  --xuziran-blue: #0080ff;       /* 58 主蓝 */
+  --xuziran-orange: #ff6600;     /* 发布/电话橙 */
+  --xuziran-red: #ff3b30;
+  --xuziran-bg: #f4f5f7;
+  --xuziran-card: #ffffff;
+  --xuziran-muted: #999;
+  --xuziran-line: #ececec;
+  --xuziran-text: #222;
+}
+
+/* 手机端页面容器 */
+.xuziran_page {
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--xuziran-bg);
+  position: relative;
+  padding-bottom: 64px;
+}
+.xuziran_page.xuziran_no_tabbar { padding-bottom: 0; }
+
+.xuziran_flex { display: flex; align-items: center; }
+.xuziran_flex_between { display: flex; align-items: center; justify-content: space-between; }
+.xuziran_flex_center { display: flex; align-items: center; justify-content: center; }
+
+.xuziran_ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xuziran_ellipsis_2 {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
