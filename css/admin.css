@@ -1,26 +1,50 @@
 /* ============================================
  * admin.css · 徐子然 24002120223
- * 后台管理（用 flex 列表，不使用 table 布局）
+ * 后台管理：数据概览、功能入口、发布列表
  * ============================================ */
-.xuziran_admin_stats {
+
+/* 数据概览 */
+.xuziran_admin_overview {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 12px;
 }
-.xuziran_as_card {
-  background: #fff; border-radius: 8px; padding: 12px 4px; text-align: center;
+.xuziran_ao_card {
+  background: #fff; border-radius: 10px; padding: 14px 4px; text-align: center;
 }
-.xuziran_as_card b { display: block; font-size: 18px; color: var(--xuziran-blue); }
-.xuziran_as_card span { font-size: 11px; color: var(--xuziran-muted); }
+.xuziran_ao_num { font-size: 20px; font-weight: 700; color: #ff6600; }
+.xuziran_ao_label { font-size: 11px; color: #999; margin-top: 4px; }
 
+/* 功能入口 */
+.xuziran_admin_funcs {
+  display: flex; padding: 0 12px 12px; gap: 8px;
+}
+.xuziran_af_item {
+  flex: 1; background: #fff; border-radius: 10px;
+  padding: 14px 4px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-size: 12px; color: #333; text-decoration: none;
+}
+.xuziran_af_icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+}
+
+/* 发布列表 */
 .xuziran_admin_list { margin: 0 12px 12px; background: #fff; border-radius: 10px; overflow: hidden; }
 .xuziran_admin_list_title {
   padding: 12px; font-size: 14px; font-weight: 600;
-  border-bottom: 1px solid var(--xuziran-line);
+  border-bottom: 1px solid #f0f0f0;
   display: flex; justify-content: space-between; align-items: center;
 }
 .xuziran_admin_item {
-  padding: 12px; border-bottom: 1px solid var(--xuziran-line);
+  padding: 12px; border-bottom: 1px solid #f0f0f0;
+  display: flex; gap: 10px;
 }
 .xuziran_admin_item:last-child { border-bottom: none; }
+.xuziran_admin_thumb {
+  width: 60px; height: 60px; border-radius: 8px; overflow: hidden; flex-shrink: 0;
+}
+.xuziran_admin_thumb img { width: 100%; height: 100%; object-fit: cover; }
+.xuziran_admin_item_body { flex: 1; min-width: 0; }
 .xuziran_admin_item_row1 {
   display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
 }
@@ -36,12 +60,12 @@
 .xuziran_status_off { background: #f0f0f0; color: #888; }
 .xuziran_admin_item_row2 {
   display: flex; justify-content: space-between; align-items: center;
-  font-size: 12px; color: var(--xuziran-muted);
+  font-size: 12px; color: #999;
 }
 .xuziran_admin_ops { display: flex; gap: 8px; margin-top: 8px; }
 .xuziran_admin_ops button {
-  font-size: 12px; padding: 4px 10px; border-radius: 4px; border: 1px solid var(--xuziran-line);
-  background: #fff; color: #333;
+  font-size: 12px; padding: 4px 10px; border-radius: 4px; border: 1px solid #f0f0f0;
+  background: #fff; color: #333; cursor: pointer;
 }
-.xuziran_admin_ops .xuziran_op_toggle { color: var(--xuziran-blue); border-color: var(--xuziran-blue); }
-.xuziran_admin_ops .xuziran_op_del { color: var(--xuziran-red); border-color: #ffd0cc; }
+.xuziran_admin_ops .xuziran_op_toggle { color: #ff6600; border-color: #ff6600; }
+.xuziran_admin_ops .xuziran_op_del { color: #ff3b30; border-color: #ffd0cc; }

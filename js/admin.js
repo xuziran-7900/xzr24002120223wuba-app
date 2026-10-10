@@ -34,18 +34,21 @@
     }
     box.innerHTML = myPosts.map((p, i) => `
       <div class="xuziran_admin_item" data-i="${i}">
-        <div class="xuziran_admin_item_row1">
-          <div class="xuziran_admin_item_title">${p.title}</div>
-          <span class="xuziran_admin_status ${statusClass(p.status)}">${p.status}</span>
-        </div>
-        <div class="xuziran_admin_item_row2">
-          <span>${p.cat} · ${p.price}</span>
-          <span>👁 ${p.views || 0} · ${p.time}</span>
-        </div>
-        <div class="xuziran_admin_ops">
-          <button class="xuziran_op_toggle" data-op="toggle">${p.status === '已上架' ? '下架' : '上架'}</button>
-          <button data-op="edit" data-id="${p.id}">编辑</button>
-          <button class="xuziran_op_del" data-op="del" data-i="${i}">删除</button>
+        <div class="xuziran_admin_thumb"><img src="images/post-${(p.id || i+1)}.jpg" alt="" onerror="this.style.display='none'"></div>
+        <div class="xuziran_admin_item_body">
+          <div class="xuziran_admin_item_row1">
+            <div class="xuziran_admin_item_title">${p.title}</div>
+            <span class="xuziran_admin_status ${statusClass(p.status)}">${p.status}</span>
+          </div>
+          <div class="xuziran_admin_item_row2">
+            <span>${p.cat} · ${p.price}</span>
+            <span>👁 ${p.views || 0} · ${p.time}</span>
+          </div>
+          <div class="xuziran_admin_ops">
+            <button class="xuziran_op_toggle" data-op="toggle">${p.status === '已上架' ? '下架' : '上架'}</button>
+            <button data-op="edit">编辑</button>
+            <button class="xuziran_op_del" data-op="del">删除</button>
+          </div>
         </div>
       </div>`).join('');
   }
