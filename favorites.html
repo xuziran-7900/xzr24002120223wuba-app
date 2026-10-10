@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 徐子然 24002120223 · 我的收藏 -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>我的收藏 - 徐子然 24002120223</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css">
+  <style>
+    .xuziran_sub_page { max-width: 480px; margin: 0 auto; min-height: 100vh; background: #f4f5f7; }
+    .xuziran_sub_header {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 14px; background: #fff; border-bottom: 1px solid #eee;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .xuziran_sub_back { font-size: 22px; color: #333; text-decoration: none; }
+    .xuziran_sub_title { font-size: 17px; font-weight: 600; flex: 1; }
+    .xuziran_sub_list { padding: 10px; }
+    .xuziran_fav_item {
+      background: #fff; border-radius: 10px; padding: 12px;
+      display: flex; gap: 10px; margin-bottom: 10px;
+    }
+    .xuziran_fav_cover { width: 90px; height: 90px; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+    .xuziran_fav_cover img { width: 100%; height: 100%; object-fit: cover; }
+    .xuziran_fav_info { flex: 1; min-width: 0; }
+    .xuziran_fav_title { font-size: 14px; color: #222; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .xuziran_fav_price { color: #ff6600; font-weight: 700; font-size: 16px; }
+    .xuziran_fav_price::before { content: '¥'; font-size: 12px; }
+    .xuziran_fav_meta { font-size: 11px; color: #999; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="xuziran_sub_page">
+    <header class="xuziran_sub_header">
+      <a href="mine.html" class="xuziran_sub_back">‹</a>
+      <span class="xuziran_sub_title">我的收藏</span>
+    </header>
+    <div class="xuziran_sub_list" id="xuziran_fav_list"></div>
+  </div>
+  <script src="js/common.js"></script>
+  <script>
+    (function(){
+      const favs = JSON.parse(localStorage.getItem('xuziran_favs') || '[1,2,6]');
+      const box = document.getElementById('xuziran_fav_list');
+      xuziranFetchJSON('data/posts.json').then(posts => {
+        const favPosts = posts.filter(p => favs.includes(p.id));
+        if (!favPosts.length) {
+          box.innerHTML = '<div style="text-align:center;padding:60px 20px;color:#999"><div style="font-size:40px;margin-bottom:10px">⭐</div>还没有收藏任何信息</div>';
+          return;
+        }
+        box.innerHTML = favPosts.map(p => `
+          <a class="xuziran_fav_item" href="detail.html?id=${p.id}">
+            <div class="xuziran_fav_cover"><img src="images/post-${p.id}.jpg" alt=""></div>
+            <div class="xuziran_fav_info">
+              <div class="xuziran_fav_title">${p.title}</div>
+              <div class="xuziran_fav_price">${p.price.replace(/[^0-9]/g,'')}</div>
+              <div class="xuziran_fav_meta">${p.location} · ${p.time}</div>
+            </div>
+          </a>`).join('');
+      });
+    })();
+  </script>
+</body>
+</html>
