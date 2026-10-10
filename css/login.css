@@ -1,0 +1,24 @@
+/* ============================================
+ * login.css · 徐子然 24002120223
+ * 登录页
+ * ============================================ */
+.xuziran_login_logo {
+  width: 80px; height: 80px; border-radius: 20px; margin: 60px auto 10px;
+  background: var(--xuziran-blue); color: #fff;
+  font-size: 36px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.xuziran_login_slogan { text-align: center; color: var(--xuziran-muted); font-size: 13px; margin-bottom: 40px; }
+.xuziran_login_form { padding: 0 24px; }
+.xuziran_login_form input {
+  width: 100%; height: 44px; border: 1px solid var(--xuziran-line); border-radius: 22px;
+  padding: 0 16px; font-size: 14px; margin-bottom: 12px; background: #fff;
+}
+.xuziran_login_code { display: flex; gap: 10px; }
+.xuziran_login_code input { flex: 1; }
+.xuziran_code_btn {
+  white-space: nowrap; padding: 0 14px; border-radius: 22px;
+  background: rgba(0,128,255,.1); color: var(--xuziran-blue); font-size: 13px;
+}
+.xuziran_code_btn:disabled { color: #999; background: #f0f0f0; }
+.xuziran_login_agreement { text-align: center; color: var(--xuziran-muted); font-size: 11px; margin-top: 30px; }

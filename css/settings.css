@@ -1,0 +1,24 @@
+/* ============================================
+ * settings.css · 徐子然 24002120223
+ * 设置页
+ * ============================================ */
+.xuziran_set_group { background: #fff; margin: 10px 12px; border-radius: 10px; overflow: hidden; }
+.xuziran_set_item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 12px; border-bottom: 1px solid var(--xuziran-line); font-size: 14px;
+}
+.xuziran_set_item:last-child { border-bottom: none; }
+.xuziran_set_right { color: var(--xuziran-muted); font-size: 13px; }
+.xuziran_switch {
+  width: 44px; height: 24px; border-radius: 12px; background: #ccc; position: relative;
+  transition: background .2s; cursor: pointer;
+}
+.xuziran_switch::after {
+  content: ''; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px;
+  border-radius: 50%; background: #fff; transition: left .2s;
+}
+.xuziran_switch.xuziran_on { background: var(--xuziran-blue); }
+.xuziran_switch.xuziran_on::after { left: 22px; }
+.xuziran_set_logout {
+  margin: 20px 12px; background: #fff; color: var(--xuziran-red); border: 1px solid #ffd0cc;
+}
