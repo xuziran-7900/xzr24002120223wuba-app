@@ -27,6 +27,7 @@
   height: 40px; padding: 0 14px;
   background: #fff; border: 2px solid #ff6600; border-radius: 22px;
 }
+.xuziran_home_searchbox svg { width: 18px; height: 18px; flex-shrink: 0; }
 .xuziran_home_searchbox input { flex: 1; background: transparent; font-size: 15px; }
 .xuziran_search_btn {
   background: #ff6600; color: #fff; font-size: 15px; font-weight: 600;

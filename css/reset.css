@@ -14,7 +14,8 @@ body {
 }
 ul, ol { list-style: none; }
 a { text-decoration: none; color: inherit; }
-img, svg { display: block; border: none; }
+img, svg { display: block; border: none; max-width: 100%; }
+svg { width: 24px; height: 24px; }
 button { border: none; background: none; cursor: pointer; font-family: inherit; }
 input, textarea, select { outline: none; border: none; font-family: inherit; }
 table { border-collapse: collapse; border-spacing: 0; }
