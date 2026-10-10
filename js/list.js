@@ -66,5 +66,5 @@
     }
   });
 
-  xuziranFetchJSON('data/posts.json').then(list => { allPosts = list; render(); });
+  xuziranFetchJSON('data/posts.json').then(list => { allPosts = xuziranFilterOffline(list); render(); });
 })();

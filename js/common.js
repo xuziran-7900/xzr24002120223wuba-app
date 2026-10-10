@@ -198,3 +198,19 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   xuziranInitBacktop();
 });
+
+/* ---------- 公共：过滤后台已下架的商品 ---------- */
+function xuziranFilterOffline(list) {
+  let adminPosts = [];
+  try { adminPosts = JSON.parse(localStorage.getItem('xuziran_admin_posts') || '[]'); } catch (e) {}
+  if (!adminPosts.length) return list;
+  // 建立 id -> status 映射
+  const offlineMap = {};
+  adminPosts.forEach(p => { if (p.id) offlineMap[p.id] = p.status; });
+  // 过滤：id 在映射中且状态不是"已上架"的，隐藏
+  return list.filter(p => {
+    const st = offlineMap[p.id];
+    if (st === '已下架' || st === '审核中') return false;
+    return true;
+  });
+}

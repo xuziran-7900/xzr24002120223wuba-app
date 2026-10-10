@@ -81,7 +81,8 @@
 
   async function loadFeed() {
     try {
-      const list = await xuziranFetchJSON('data/posts.json');
+      let list = await xuziranFetchJSON('data/posts.json');
+      list = xuziranFilterOffline(list);
       const feed = $('#xuziran_feed');
       feed.innerHTML = list.map(renderPostCard).join('');
     } catch (e) {
