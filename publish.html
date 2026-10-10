@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 徐子然 24002120223 · 发布信息 -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>发布信息 - 徐子然 24002120223</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/publish.css">
+</head>
+<body class="xuziran_no_tabbar">
+  <div class="xuziran_page" id="xuziran_pub_page" style="padding-bottom:80px">
+    <header class="xuziran_nav">
+      <a class="xuziran_nav_back" href="javascript:history.back()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
+      </a>
+      <div class="xuziran_nav_title">发布信息</div>
+      <div style="width:32px"></div>
+    </header>
+
+    <form id="xuziran_pub_form" class="xuziran_pub_form">
+      <div class="xuziran_form_row">
+        <label>信息分类</label>
+        <select id="xuziran_pub_cat" required>
+          <option value="">请选择分类</option>
+          <option value="rent">租房</option>
+          <option value="house">二手房</option>
+          <option value="job">招聘</option>
+          <option value="car">二手车</option>
+          <option value="second">二手</option>
+          <option value="local">本地服务</option>
+          <option value="pet">宠物</option>
+          <option value="edu">教育培训</option>
+        </select>
+      </div>
+      <div class="xuziran_form_row">
+        <label>标题</label>
+        <input type="text" id="xuziran_pub_title" placeholder="一句话描述你要发布的信息" required minlength="5">
+      </div>
+      <div class="xuziran_form_row">
+        <label>价格</label>
+        <input type="text" id="xuziran_pub_price" placeholder="如 2800/月 或 面议" required>
+      </div>
+      <div class="xuziran_form_row">
+        <label>所在区域</label>
+        <input type="text" id="xuziran_pub_loc" placeholder="如 大连·高新园区" required>
+      </div>
+      <div class="xuziran_form_row xuziran_form_col">
+        <label>详细描述</label>
+        <textarea id="xuziran_pub_desc" rows="5" placeholder="补充说明信息细节，越详细越容易被联系" required></textarea>
+      </div>
+      <div class="xuziran_form_row">
+        <label>联系人</label>
+        <input type="text" id="xuziran_pub_name" placeholder="怎么称呼您" required>
+      </div>
+      <div class="xuziran_form_row">
+        <label>联系电话</label>
+        <input type="tel" id="xuziran_pub_phone" placeholder="11 位手机号" pattern="^1\d{10}$" required>
+      </div>
+
+      <button type="submit" class="xuziran_btn xuziran_btn_orange xuziran_btn_block" style="margin-top:16px;height:44px;border-radius:22px">立即发布</button>
+    </form>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/publish.js"></script>
+</body>
+</html>

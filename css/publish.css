@@ -1,0 +1,17 @@
+/* ============================================
+ * publish.css · 徐子然 24002120223
+ * 发布表单
+ * ============================================ */
+.xuziran_pub_form { background: #fff; margin-top: 8px; padding: 0 12px; }
+.xuziran_form_row {
+  display: flex; align-items: center; padding: 12px 0;
+  border-bottom: 1px solid var(--xuziran-line);
+}
+.xuziran_form_row label { width: 80px; font-size: 14px; color: #333; flex-shrink: 0; }
+.xuziran_form_row input, .xuziran_form_row select, .xuziran_form_row textarea {
+  flex: 1; font-size: 14px; background: transparent;
+}
+.xuziran_form_row textarea { resize: vertical; padding: 6px 0; }
+.xuziran_form_col { flex-direction: column; align-items: stretch; }
+.xuziran_form_col label { margin-bottom: 6px; }
+.xuziran_form_row input.invalid { border-bottom: 1px solid var(--xuziran-red); }
