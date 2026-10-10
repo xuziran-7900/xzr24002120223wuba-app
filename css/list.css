@@ -1,0 +1,17 @@
+/* ============================================
+ * list.css · 徐子然 24002120223
+ * 列表页：筛选 tab
+ * ============================================ */
+.xuziran_filter {
+  display: flex; background: #fff; border-bottom: 1px solid var(--xuziran-line);
+  position: sticky; top: 44px; z-index: 50;
+}
+.xuziran_filter_item {
+  flex: 1; text-align: center; padding: 12px 0; font-size: 13px; color: #333;
+  cursor: pointer;
+}
+.xuziran_filter_item.xuziran_active { color: var(--xuziran-blue); font-weight: 600; position: relative; }
+.xuziran_filter_item.xuziran_active::after {
+  content: ''; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
+  width: 20px; height: 2px; background: var(--xuziran-blue); border-radius: 1px;
+}

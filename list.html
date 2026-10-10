@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 徐子然 24002120223 · 信息列表 -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>信息列表 - 徐子然 24002120223</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/list.css">
+</head>
+<body data-tabbar-active="index">
+  <div class="xuziran_page" id="xuziran_list_page">
+    <header class="xuziran_nav">
+      <a class="xuziran_nav_back" href="javascript:history.back()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
+      </a>
+      <div class="xuziran_searchbox" style="flex:1;margin:0 10px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" id="xuziran_list_kw" placeholder="输入关键词搜索">
+      </div>
+    </header>
+
+    <!-- 筛选 tab -->
+    <div class="xuziran_filter" id="xuziran_filter">
+      <div class="xuziran_filter_item xuziran_active" data-sort="default">综合</div>
+      <div class="xuziran_filter_item" data-sort="price_asc">价格↑</div>
+      <div class="xuziran_filter_item" data-sort="price_desc">价格↓</div>
+      <div class="xuziran_filter_item" data-sort="new">最新</div>
+    </div>
+
+    <!-- 列表 -->
+    <div class="xuziran_feed" id="xuziran_list">
+      <div class="xuziran_feed_item">
+        <div class="xuziran_feed_cover xuziran_skeleton"></div>
+        <div class="xuziran_feed_body">
+          <div class="xuziran_skeleton" style="height:16px;width:90%;margin-bottom:8px"></div>
+          <div class="xuziran_skeleton" style="height:12px;width:70%;margin-bottom:8px"></div>
+          <div class="xuziran_skeleton" style="height:14px;width:40%"></div>
+        </div>
+      </div>
+    </div>
+    <div class="xuziran_empty" id="xuziran_list_empty" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h13v10H3zM16 10h4l1 3v4h-5"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>
+      <div>没有找到相关信息，换个关键词试试</div>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/list.js"></script>
+</body>
+</html>
