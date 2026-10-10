@@ -11,8 +11,8 @@ window.XUZIRAN_LOCAL_POST_DETAIL = {
     "views": 1286,
     "images": [
       "images/post-1.jpg",
-      "images/post-2.jpg",
-      "images/post-8.jpg"
+      "images/post-8.jpg",
+      "images/post-5.jpg"
     ],
     "tags": [
       "精装修",

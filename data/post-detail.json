@@ -8,7 +8,7 @@
     "cat": "rent",
     "time": "2026-10-10 09:30",
     "views": 1286,
-    "images": ["images/post-1.jpg", "images/post-2.jpg", "images/post-8.jpg"],
+    "images": ["images/post-1.jpg", "images/post-8.jpg", "images/post-5.jpg"],
     "tags": ["精装修","拎包入住","近地铁","随时看房","押一付三"],
     "contact": { "name": "李女士", "phone": "138****6688", "wechat": "xuziran_2026" },
     "publisher": { "name": "阳光直租", "verified": true, "level": 5 }
