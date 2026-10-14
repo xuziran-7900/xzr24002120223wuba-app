@@ -56,19 +56,20 @@
 /* 金刚区 */
 .xuziran_kk_grid {
   display: grid; grid-template-columns: repeat(5, 1fr);
-  gap: 28px 0; padding: 20px 8px 16px;
+  gap: 32px 0; padding: 32px 8px 20px;
   background: #fff; margin: 0;
 }
 .xuziran_kk_item {
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
-  text-decoration: none; color: #333; font-size: 14px;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  text-decoration: none; color: #333; font-size: 16px;
 }
 .xuziran_kk_icon {
   width: 56px; height: 56px;
   display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
 }
 .xuziran_kk_icon img {
-  width: 56px; height: 56px; object-fit: contain;
+  width: 100%; height: 100%; object-fit: cover;
 }
 
 /* 分页点 */
