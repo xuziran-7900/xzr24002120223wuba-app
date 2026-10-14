@@ -64,10 +64,12 @@
   text-decoration: none; color: #333; font-size: 12px;
 }
 .xuziran_kk_icon {
-  width: 46px; height: 46px; border-radius: 12px;
+  width: 48px; height: 48px;
   display: flex; align-items: center; justify-content: center;
 }
-.xuziran_kk_icon svg { width: 32px; height: 32px; }
+.xuziran_kk_icon img {
+  width: 48px; height: 48px; object-fit: contain;
+}
 
 /* 分页点 */
 .xuziran_kk_dots {
