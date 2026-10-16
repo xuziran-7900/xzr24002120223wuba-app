@@ -64,12 +64,12 @@
 /* 金刚区 */
 .xuziran_kk_grid {
   display: grid; grid-template-columns: repeat(5, 1fr);
-  gap: 18px 0; padding: 16px 4px 8px;
+  gap: 16px 0; padding: 14px 4px 8px;
   background: #fff; margin: 0;
 }
 .xuziran_kk_item {
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  text-decoration: none; color: #333; font-size: 14px;
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  text-decoration: none; color: #333; font-size: 13px;
   white-space: nowrap;
 }
 .xuziran_kk_icon {
@@ -99,7 +99,7 @@
 /* 双列卡片 */
 .xuziran_feed_grid {
   display: grid; grid-template-columns: 1fr 1fr;
-  gap: 10px; padding: 10px;
+  gap: 8px; padding: 8px;
 }
 .xuziran_feed_card {
   background: #fff; border-radius: 10px; overflow: hidden;
