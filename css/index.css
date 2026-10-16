@@ -65,11 +65,11 @@
 /* 金刚区 */
 .xuziran_kk_grid {
   display: grid; grid-template-columns: repeat(5, 1fr);
-  gap: 16px 0; padding: 14px 4px 8px;
+  gap: 12px 0; padding: 12px 4px 6px;
   background: #fff; margin: 0;
 }
 .xuziran_kk_item {
-  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
   text-decoration: none; color: #333; font-size: 13px;
   white-space: nowrap;
 }
