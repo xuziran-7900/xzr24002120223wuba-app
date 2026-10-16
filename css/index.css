@@ -13,7 +13,7 @@
 
 /* 顶部header */
 .xuziran_home_header {
-  background: linear-gradient(180deg, #fff5ed 0%, #f5f6f8 100%);
+  background: linear-gradient(180deg, #fff1e0 0%, #f5f6f8 100%);
   padding: 12px 14px 12px;
 }
 .xuziran_city_tabs {
@@ -44,8 +44,8 @@
 }
 .xuziran_search_container {
   flex: 1; display: flex; align-items: center;
-  border: 1.5px solid #ff6600; border-radius: 19px;
-  background: #fff; overflow: hidden; height: 38px;
+  border: 2px solid #ff6600; border-radius: 20px;
+  background: #fff; overflow: hidden; height: 40px;
 }
 .xuziran_home_searchbox {
   flex: 1; display: flex; align-items: center; gap: 8px;
