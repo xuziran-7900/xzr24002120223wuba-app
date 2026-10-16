@@ -51,8 +51,10 @@
   flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 2px; color: #666; font-size: 10px; position: relative;
 }
-.xuziran_tabbar_item svg { width: 18px; height: 18px; }
+.xuziran_tabbar_item svg { width: 24px; height: 24px; }
+.xuziran_tabbar_item img { width: 24px; height: 24px; object-fit: contain; }
 .xuziran_tabbar_item.xuziran_active { color: var(--xuziran-blue); }
+.xuziran_tabbar_item.xuziran_active img { filter: hue-rotate(-15deg) saturate(1.5); }
 .xuziran_tabbar_badge {
   position: absolute; top: 2px; left: calc(50% + 6px);
   min-width: 12px; height: 12px; padding: 0 3px;
