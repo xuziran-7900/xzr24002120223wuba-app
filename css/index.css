@@ -66,16 +66,16 @@
 /* 金刚区 */
 .xuziran_kk_grid {
   display: grid; grid-template-columns: repeat(5, 1fr);
-  gap: 8px 0; padding: 8px 4px 4px;
+  gap: 20px 0; padding: 18px 4px 10px;
   background: #fff; margin: 0;
 }
 .xuziran_kk_item {
-  display: flex; flex-direction: column; align-items: center; gap: 3px;
-  text-decoration: none; color: #333; font-size: 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  text-decoration: none; color: #333; font-size: 14px;
   white-space: nowrap;
 }
 .xuziran_kk_icon {
-  width: 58px; height: 58px;
+  width: 56px; height: 56px;
   display: flex; align-items: center; justify-content: center;
   overflow: hidden;
 }
@@ -83,10 +83,10 @@
   width: 100%; height: 100%; object-fit: contain;
 }
 .xuziran_kk_row1 .xuziran_kk_icon {
-  width: 54px; height: 54px;
+  width: 56px; height: 56px;
 }
 .xuziran_kk_grid > .xuziran_kk_item:not(.xuziran_kk_row1) .xuziran_kk_icon {
-  width: 46px; height: 46px;
+  width: 44px; height: 44px;
 }
 
 /* 分页点 */
