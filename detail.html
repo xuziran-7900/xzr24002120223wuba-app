@@ -10,52 +10,83 @@
   <link rel="stylesheet" href="css/detail.css">
 </head>
 <body class="xuziran_no_tabbar">
-  <div class="xuziran_page" id="xuziran_detail_page" style="padding-bottom:70px">
-    <header class="xuziran_nav">
+  <div class="xuziran_page" id="xuziran_detail_page" style="padding-bottom:90px;background:#f5f6f8;">
+
+    <!-- 顶部导航 -->
+    <header class="xuziran_detail_nav">
       <a class="xuziran_nav_back" href="javascript:history.back()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M15 6l-6 6 6 6"/></svg>
       </a>
-      <div class="xuziran_nav_title" id="xuziran_detail_title">信息详情</div>
-      <div class="xuziran_nav_right" id="xuziran_detail_share" style="cursor:pointer">分享</div>
+      <div class="xuziran_detail_nav_right">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" width="22" height="22"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" width="22" height="22"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/></svg>
+      </div>
     </header>
 
     <!-- 主图 -->
-    <div class="xuziran_detail_gallery" id="xuziran_gallery">
+    <div class="xuziran_detail_gallery">
       <img id="xuziran_gallery_main" src="images/post-1.jpg" alt="主图">
-      <div class="xuziran_gallery_thumbs" id="xuziran_gallery_thumbs"></div>
+      <div class="xuziran_gallery_update">10.01更新</div>
+      <div class="xuziran_gallery_count">1/1</div>
     </div>
 
-    <!-- 价格 -->
-    <section class="xuziran_detail_price_card">
-      <span class="xuziran_detail_price" id="xuziran_detail_price">--</span>
-      <span class="xuziran_detail_views" id="xuziran_detail_views"></span>
-    </section>
+    <!-- 内容卡片 -->
+    <div class="xuziran_detail_content">
+      <!-- 标题 -->
+      <h1 class="xuziran_detail_h1" id="xuziran_detail_h1">转让｜13年旺铺转让。客源稳定接受赚钱。</h1>
 
-    <!-- 标题 + 标签 -->
-    <section class="xuziran_detail_card">
-      <h1 class="xuziran_detail_title" id="xuziran_detail_h1"></h1>
-      <div class="xuziran_detail_tags" id="xuziran_detail_tags"></div>
-      <div class="xuziran_detail_meta">
-        <span id="xuziran_detail_location"></span>
-        <span id="xuziran_detail_time"></span>
+      <!-- 三列价格 -->
+      <div class="xuziran_detail_price_row">
+        <div class="xuziran_price_item">
+          <div class="xuziran_price_num">1万/月</div>
+          <div class="xuziran_price_label">月租金</div>
+        </div>
+        <div class="xuziran_price_item">
+          <div class="xuziran_price_num">面议</div>
+          <div class="xuziran_price_label">转让费</div>
+        </div>
+        <div class="xuziran_price_item">
+          <div class="xuziran_price_num">100㎡</div>
+          <div class="xuziran_price_label">面积</div>
+        </div>
       </div>
-    </section>
 
-    <!-- 描述 -->
-    <section class="xuziran_detail_card">
-      <h3 class="xuziran_detail_h3">信息介绍</h3>
-      <p class="xuziran_detail_desc" id="xuziran_detail_desc"></p>
-    </section>
+      <!-- 分割线 -->
+      <div class="xuziran_detail_divider"></div>
 
-    <!-- 发布者 -->
-    <section class="xuziran_detail_card" id="xuziran_detail_publisher">
-      <div class="xuziran_pub_avatar" id="xuziran_pub_avatar">58</div>
-      <div style="flex:1">
-        <div class="xuziran_pub_name" id="xuziran_pub_name"></div>
-        <div class="xuziran_pub_level" id="xuziran_pub_level"></div>
+      <!-- 详情信息 -->
+      <div class="xuziran_detail_info">
+        <div class="xuziran_info_row">
+          <span class="xuziran_info_label">类型</span>
+          <span class="xuziran_info_value">社区底商</span>
+          <span class="xuziran_info_label" style="margin-left:40px;">楼层</span>
+          <span class="xuziran_info_value">暂无数据</span>
+        </div>
+        <div class="xuziran_info_row">
+          <span class="xuziran_info_label">转让类型</span>
+          <span class="xuziran_info_value">整转</span>
+        </div>
+        <div class="xuziran_info_row">
+          <span class="xuziran_info_label">行业</span>
+          <span class="xuziran_info_value">便利店</span>
+        </div>
       </div>
-      <div class="xuziran_verified" id="xuziran_verified">已认证</div>
-    </section>
+
+      <!-- 标签 -->
+      <div class="xuziran_detail_tags">
+        <span>百货超市</span>
+        <span>社区底商</span>
+        <span>转让费可面议</span>
+        <span>临街</span>
+        <span>上水</span>
+      </div>
+
+      <!-- 地址 -->
+      <div class="xuziran_detail_address">
+        <svg viewBox="0 0 24 24" fill="#ff6600" width="16" height="16"><path d="M12 22s-7-7.5-7-12a7 7 0 0 1 14 0c0 4.5-7 12-7 12z"/><circle cx="12" cy="10" r="2.5" fill="#fff"/></svg>
+        <span>高新园区-火炬路 三星大厦-门前停车场</span>
+      </div>
+    </div>
 
     <!-- 底部操作栏 -->
     <div class="xuziran_detail_actionbar">
@@ -63,11 +94,12 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6L12 16.8 6.6 19.6l1-6L3.3 9.4l6-.9z"/></svg>
         <span>收藏</span>
       </button>
-      <a class="xuziran_action_item" href="tel:13800006688">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-        <span>电话</span>
-      </a>
-      <a class="xuziran_action_chat xuziran_btn_orange" href="chat.html">在线咨询</a>
+      <button class="xuziran_action_item" id="xuziran_share_btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg>
+        <span>分享</span>
+      </button>
+      <button class="xuziran_action_btn xuziran_btn_chat">在线聊</button>
+      <button class="xuziran_action_btn xuziran_btn_phone">打电话</button>
     </div>
   </div>
 
