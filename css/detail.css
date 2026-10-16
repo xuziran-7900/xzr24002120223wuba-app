@@ -106,17 +106,13 @@
   font-size: 14px; color: #333;
 }
 
-/* 推荐列表 */
+/* 推荐列表 - 黑色背景 */
 .xuziran_detail_recommend {
-  margin-top: 10px; background: #fff; padding: 16px;
-}
-.xuziran_recommend_title {
-  font-size: 16px; font-weight: 700; color: #222;
-  margin-bottom: 16px;
+  margin-top: 10px; background: #1a1a1a; padding: 16px;
 }
 .xuziran_recommend_item {
-  display: flex; gap: 12px; padding: 12px 0;
-  border-bottom: 1px solid #f0f0f0;
+  display: flex; gap: 12px; padding: 16px 0;
+  border-bottom: 1px solid #333;
 }
 .xuziran_recommend_img {
   width: 120px; height: 90px; border-radius: 8px; overflow: hidden; flex-shrink: 0;
@@ -128,7 +124,7 @@
   flex: 1; display: flex; align-items: center;
 }
 .xuziran_recommend_title_text {
-  font-size: 15px; color: #222; line-height: 1.4;
+  font-size: 15px; color: #fff; line-height: 1.4;
 }
 
 /* 底部操作栏 */
