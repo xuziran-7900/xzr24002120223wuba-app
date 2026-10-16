@@ -35,7 +35,7 @@ table { border-collapse: collapse; border-spacing: 0; }
 
 /* 手机端页面容器 */
 .xuziran_page {
-  max-width: 390px;
+  max-width: 375px;
   min-height: 100vh;
   margin: 0 auto;
   background: var(--xuziran-bg);

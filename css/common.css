@@ -43,7 +43,7 @@
 /* ---------- 底部 TabBar（中间凸起发布） ---------- */
 .xuziran_tabbar {
   position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-  width: 100%; max-width: 390px; height: 56px;
+  width: 100%; max-width: 375px; height: 56px;
   background: #fff; border-top: 1px solid var(--xuziran-line);
   display: flex; z-index: 100;
 }
