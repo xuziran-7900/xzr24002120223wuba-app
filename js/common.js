@@ -111,10 +111,10 @@ function xuziranToggleFav(id) {
 function xuziranRenderTabbar(active, messageUnread) {
   const items = [
     { key: 'index',    label: '推荐',   icon: 'images/index/20261016-132757.jpg',     href: 'index.html' },
-    { key: 'category', label: '社区',   icon: 'images/index/20261016-132757 2.jpg',   href: 'category.html' },
-    { key: 'publish',  label: '',       icon: 'images/index/20261016-132757 3.jpg',   href: 'publish.html', publish: true },
-    { key: 'message',   label: '消息',   icon: 'images/index/20261016-132757 4.jpg',   href: 'message.html', badge: messageUnread },
-    { key: 'mine',      label: '我的',   icon: 'images/index/20261016-132757 5.jpg',   href: 'mine.html' }
+    { key: 'category', label: '社区',   icon: 'images/index/20261016-132757 5.jpg',   href: 'category.html' },
+    { key: 'publish',  label: '',       icon: 'images/index/20261016-132757 4.jpg',   href: 'publish.html', publish: true },
+    { key: 'message',   label: '消息',   icon: 'images/index/20261016-132757 3.jpg',   href: 'message.html', badge: messageUnread },
+    { key: 'mine',      label: '我的',   icon: 'images/index/20261016-132757 2.jpg',   href: 'mine.html' }
   ];
   const html = items.map(it => {
     if (it.publish) {
@@ -123,7 +123,7 @@ function xuziranRenderTabbar(active, messageUnread) {
       </div>`;
     }
     return `<a class="xuziran_tabbar_item ${it.key === active ? 'xuziran_active' : ''}" href="${it.href}" data-key="${it.key}">
-      <img src="${it.icon}" alt="${it.label}" style="width:18px;height:18px;object-fit:contain;">
+      <img src="${it.icon}" alt="${it.label}" style="width:20px;height:20px;object-fit:contain;">
       <span>${it.label}</span>
       ${it.badge ? `<span class="xuziran_tabbar_badge">${it.badge > 99 ? '99+' : it.badge}</span>` : ''}
     </a>`;
