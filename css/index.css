@@ -44,15 +44,16 @@
 }
 .xuziran_home_searchbox {
   flex: 1; display: flex; align-items: center; gap: 8px;
-  border: 2px solid #ff6600; border-radius: 28px;
-  padding: 10px 16px; background: #fff;
+  border: 1.5px solid #ff6600; border-radius: 24px;
+  padding: 8px 16px; background: #fff;
 }
 .xuziran_home_searchbox input {
   flex: 1; border: none; outline: none; font-size: 16px;
+  color: #333;
 }
 .xuziran_search_btn {
   background: #ff6600; color: #fff; border: none;
-  padding: 10px 24px; border-radius: 28px; font-size: 16px;
+  padding: 9px 22px; border-radius: 24px; font-size: 16px;
   font-weight: 500; cursor: pointer;
 }
 
