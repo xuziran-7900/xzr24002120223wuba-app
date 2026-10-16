@@ -42,10 +42,14 @@
 .xuziran_home_search {
   display: flex; gap: 10px; align-items: center;
 }
+.xuziran_search_container {
+  flex: 1; display: flex; align-items: center;
+  border: 1.5px solid #ff6600; border-radius: 24px;
+  background: #fff; overflow: hidden;
+}
 .xuziran_home_searchbox {
   flex: 1; display: flex; align-items: center; gap: 8px;
-  border: 1.5px solid #ff6600; border-radius: 24px;
-  padding: 8px 16px; background: #fff;
+  padding: 8px 12px 8px 16px;
 }
 .xuziran_home_searchbox input {
   flex: 1; border: none; outline: none; font-size: 16px;
@@ -53,8 +57,8 @@
 }
 .xuziran_search_btn {
   background: #ff6600; color: #fff; border: none;
-  padding: 9px 22px; border-radius: 24px; font-size: 16px;
-  font-weight: 500; cursor: pointer;
+  padding: 9px 20px; font-size: 16px;
+  font-weight: 500; cursor: pointer; height: 100%;
 }
 
 /* 金刚区 */
