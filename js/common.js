@@ -123,7 +123,7 @@ function xuziranRenderTabbar(active, messageUnread) {
       </div>`;
     }
     return `<a class="xuziran_tabbar_item ${it.key === active ? 'xuziran_active' : ''}" href="${it.href}" data-key="${it.key}">
-      <img src="${it.icon}" alt="${it.label}" style="width:20px;height:20px;object-fit:contain;">
+      <img src="${it.icon}" alt="${it.label}" style="width:24px;height:24px;object-fit:contain;">
       <span>${it.label}</span>
       ${it.badge ? `<span class="xuziran_tabbar_badge">${it.badge > 99 ? '99+' : it.badge}</span>` : ''}
     </a>`;
