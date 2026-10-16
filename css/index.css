@@ -66,7 +66,7 @@
 /* 金刚区 */
 .xuziran_kk_grid {
   display: grid; grid-template-columns: repeat(5, 1fr);
-  gap: 12px 0; padding: 14px 4px 6px;
+  gap: 10px 0; padding: 12px 4px 6px;
   background: #fff; margin: 0;
 }
 .xuziran_kk_item {
