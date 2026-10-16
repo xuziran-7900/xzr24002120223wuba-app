@@ -110,20 +110,20 @@ function xuziranToggleFav(id) {
 /* ---------- 底部 TabBar ---------- */
 function xuziranRenderTabbar(active, messageUnread) {
   const items = [
-    { key: 'index',    label: '推荐',   icon: 'home',     href: 'index.html' },
-    { key: 'category', label: '社区',   icon: 'category', href: 'category.html' },
-    { key: 'publish',  label: '',       icon: 'publish',  href: 'publish.html', publish: true },
-    { key: 'message',   label: '消息',   icon: 'message',  href: 'message.html', badge: messageUnread },
-    { key: 'mine',      label: '我的',   icon: 'mine',     href: 'mine.html' }
+    { key: 'index',    label: '推荐',   icon: 'images/index/20261016-132757.jpg',     href: 'index.html' },
+    { key: 'category', label: '社区',   icon: 'images/index/20261016-132757 2.jpg',   href: 'category.html' },
+    { key: 'publish',  label: '',       icon: 'images/index/20261016-132757 3.jpg',   href: 'publish.html', publish: true },
+    { key: 'message',   label: '消息',   icon: 'images/index/20261016-132757 4.jpg',   href: 'message.html', badge: messageUnread },
+    { key: 'mine',      label: '我的',   icon: 'images/index/20261016-132757 5.jpg',   href: 'mine.html' }
   ];
   const html = items.map(it => {
     if (it.publish) {
       return `<div class="xuziran_tabbar_publish">
-        <a class="xuziran_publish_btn" href="${it.href}" aria-label="发布">${xuziranIcon('publish')}</a>
+        <a class="xuziran_publish_btn" href="${it.href}" aria-label="发布"><img src="${it.icon}" alt="发布" style="width:100%;height:100%;object-fit:contain;"></a>
       </div>`;
     }
     return `<a class="xuziran_tabbar_item ${it.key === active ? 'xuziran_active' : ''}" href="${it.href}" data-key="${it.key}">
-      ${xuziranIcon(it.icon)}
+      <img src="${it.icon}" alt="${it.label}" style="width:18px;height:18px;object-fit:contain;">
       <span>${it.label}</span>
       ${it.badge ? `<span class="xuziran_tabbar_badge">${it.badge > 99 ? '99+' : it.badge}</span>` : ''}
     </a>`;
