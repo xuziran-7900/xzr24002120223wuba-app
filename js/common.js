@@ -1,6 +1,7 @@
 /* ============================================
- * common.js · 徐子然 24002120223
+ * xuziran-common.js · 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash
  * 公共脚本：图标库、底部 tabbar（中间发布）、toast、fetch、收藏、城市弹层
+ * 注意：需通过 http://localhost 访问（fetch 跨文件协议限制），勿用 file:// 直接打开
  * ============================================ */
 
 /* ---------- SVG 图标库 ---------- */
@@ -56,38 +57,8 @@ function xuziranToast(msg) {
   el._t = setTimeout(() => el.classList.remove('xuziran_show'), 1500);
 }
 
-/* ---------- fetch JSON（兼容 file:// 协议：file 下自动加载 JS 兜底数据） ---------- */
-const XUZIRAN_LOCAL_VAR_MAP = {
-  'data/banners.json':       'XUZIRAN_LOCAL_BANNERS',
-  'data/categories.json':    'XUZIRAN_LOCAL_CATEGORIES',
-  'data/posts.json':         'XUZIRAN_LOCAL_POSTS',
-  'data/post-detail.json':   'XUZIRAN_LOCAL_POST_DETAIL',
-  'data/messages.json':      'XUZIRAN_LOCAL_MESSAGES',
-  'data/admin.json':         'XUZIRAN_LOCAL_ADMIN'
-};
-const XUZIRAN_LOADED_JS = {};
-
-function xuziranLoadScript(src) {
-  return new Promise((resolve, reject) => {
-    if (XUZIRAN_LOADED_JS[src]) return resolve();
-    const s = document.createElement('script');
-    s.src = src;
-    s.onload = () => { XUZIRAN_LOADED_JS[src] = true; resolve(); };
-    s.onerror = () => reject(new Error('加载失败: ' + src));
-    document.head.appendChild(s);
-  });
-}
-
+/* ---------- fetch JSON ---------- */
 async function xuziranFetchJSON(url) {
-  // file:// 协议下：浏览器会拦截 fetch 本地 JSON，改用对应的 JS 全局变量
-  if (location.protocol === 'file:') {
-    const varName = XUZIRAN_LOCAL_VAR_MAP[url];
-    if (!varName) throw new Error('未知数据: ' + url);
-    const jsUrl = url.replace('.json', '.js');
-    await xuziranLoadScript(jsUrl);
-    return window[varName];
-  }
-  // http/https 下正常 fetch
   const res = await fetch(url);
   if (!res.ok) throw new Error('HTTP ' + res.status);
   return res.json();
@@ -110,21 +81,21 @@ function xuziranToggleFav(id) {
 /* ---------- 底部 TabBar ---------- */
 function xuziranRenderTabbar(active, messageUnread) {
   const items = [
-    { key: 'index',    label: '推荐',   icon: 'images/index/20261016-132757.jpg',     href: 'index.html' },
-    { key: 'category', label: '社区',   icon: 'images/index/20261016-132757 5.jpg',   href: 'category.html' },
-    { key: 'publish',  label: '',       icon: 'images/index/20261016-132757 4.jpg',   href: 'publish.html', publish: true },
-    { key: 'message',   label: '消息',   icon: 'images/index/20261016-132757 3.jpg',   href: 'message.html', badge: messageUnread },
-    { key: 'mine',      label: '我的',   icon: 'images/index/20261016-132757 2.jpg',   href: 'mine.html' }
+    { key: 'index',    label: '推荐',   iconClass: 'icon-a-504362923', href: 'index.html' },
+    { key: 'category', label: '社区',   iconClass: 'icon-a-504362922', href: 'category.html' },
+    { key: 'publish',  label: '发布',   publish: true,                 href: 'publish.html' },
+    { key: 'message',   label: '消息',   iconClass: 'icon-a-504362920', href: 'message.html', badge: messageUnread },
+    { key: 'mine',      label: '我的',   iconClass: 'icon-a-504362921', href: 'mine.html' }
   ];
   const html = items.map(it => {
     if (it.publish) {
       return `<div class="xuziran_tabbar_publish">
-        <a class="xuziran_publish_btn" href="${it.href}" aria-label="发布"><img src="${it.icon}" alt="发布" style="width:100%;height:100%;object-fit:contain;"></a>
+        <a class="xuziran_publish_btn" href="${it.href}" aria-label="发布">${it.label}</a>
       </div>`;
     }
     return `<a class="xuziran_tabbar_item ${it.key === active ? 'xuziran_active' : ''}" href="${it.href}" data-key="${it.key}">
-      <img src="${it.icon}" alt="${it.label}" style="width:24px;height:24px;object-fit:contain;">
-      <span>${it.label}</span>
+      <span class="iconfont ${it.iconClass}"></span>
+      <span class="xuziran_tabbar_label">${it.label}</span>
       ${it.badge ? `<span class="xuziran_tabbar_badge">${it.badge > 99 ? '99+' : it.badge}</span>` : ''}
     </a>`;
   }).join('');
@@ -132,6 +103,24 @@ function xuziranRenderTabbar(active, messageUnread) {
   bar.className = 'xuziran_tabbar';
   bar.innerHTML = html;
   document.body.appendChild(bar);
+
+  /* 消息已读联动：未读数变化时更新/移除tabbar红点 */
+  document.addEventListener('xzr:unread-change', e => {
+    const n = e.detail && e.detail.count;
+    const msgItem = bar.querySelector('[data-key="message"]');
+    if (!msgItem) return;
+    let b = msgItem.querySelector('.xuziran_tabbar_badge');
+    if (n > 0) {
+      if (!b) {
+        b = document.createElement('span');
+        b.className = 'xuziran_tabbar_badge';
+        msgItem.appendChild(b);
+      }
+      b.textContent = n > 99 ? '99+' : n;
+    } else if (b) {
+      b.remove();
+    }
+  });
 }
 
 /* ---------- 回到顶部 ---------- */
@@ -191,6 +180,14 @@ function xuziranRenderFeedItem(p) {
 
 /* ---------- DOMContentLoaded 通用初始化 ---------- */
 document.addEventListener('DOMContentLoaded', function () {
+  /* file:// 直开检测：浏览器会拦截接口请求，必须用本地服务器打开 */
+  if (location.protocol === 'file:') {
+    const tip = document.createElement('div');
+    tip.style.cssText = 'position:sticky;top:0;z-index:9999;background:#ff552e;color:#fff;' +
+      'padding:10px 14px;font-size:13px;line-height:1.6;text-align:center';
+    tip.innerHTML = '检测到直接双击打开了文件，数据接口无法加载。<br>请关闭本页，双击项目里的 <b>start.command</b> 打开。';
+    document.body.insertBefore(tip, document.body.firstChild);
+  }
   const activeKey = document.body.dataset.tabbarActive;
   if (activeKey) {
     const unread = parseInt(localStorage.getItem('xuziran_msg_unread') || '2', 10);

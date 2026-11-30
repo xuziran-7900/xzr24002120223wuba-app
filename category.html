@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<!-- 徐子然 24002120223 · 58同城模仿项目 · 社区 -->
+<!-- 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash · 58同城模仿项目 · 社区 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>58同城 · 社区 - 徐子然 24002120223</title>
   <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/xuziran.css">
   <link rel="stylesheet" href="css/category.css">
 </head>
 <body data-tabbar-active="category">
@@ -27,10 +27,13 @@
       </div>
     </header>
 
+    <!-- 标语（还原真机） -->
+    <div class="xuziran_shequ_motto">记录真实生活，收获温暖回应</div>
+
     <!-- 黑色大圆角搜索框 -->
     <div class="xuziran_shequ_search">
       <svg viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input type="text" placeholder="二手闲置急出">
+      <input type="text" placeholder="你觉得货车司机的从业资格证该不该取消？">
     </div>
 
     <!-- 分类tab -->
@@ -86,5 +89,19 @@
   </div>
 
   <script src="js/common.js"></script>
+  <script>
+    /* 社区页：分类选项卡切换（JS效果：选项卡） + 卡片入场动画（CSS3 animation） */
+    document.querySelectorAll('.xuziran_shequ_tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.xuziran_shequ_tab').forEach(function (t) { t.classList.remove('xuziran_active'); });
+        tab.classList.add('xuziran_active');
+        document.querySelectorAll('.xuziran_shequ_card').forEach(function (card, i) {
+          card.style.animation = 'none';
+          void card.offsetWidth; /* 重置动画 */
+          card.style.animation = 'xzrCardIn .4s ease ' + (i * 0.05) + 's backwards';
+        });
+      });
+    });
+  </script>
 </body>
 </html>

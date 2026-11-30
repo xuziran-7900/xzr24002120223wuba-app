@@ -1,5 +1,11 @@
+/* 社区卡片入场动画（CSS3 animation，切换选项卡时触发） */
+@keyframes xzrCardIn {
+  from { opacity: 0; transform: translateY(14px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
 /* ============================================
- * category.css · 徐子然 24002120223
+ * category.css · 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash
  * 社区页：58社区头部、搜索框、tab、双列瀑布流
  * ============================================ */
 
@@ -32,6 +38,12 @@
   font-size: 20px;
 }
 
+/* 标语 */
+.xuziran_shequ_motto {
+  text-align: center; font-size: 13px; color: #999;
+  margin: 2px 0 10px; letter-spacing: 1px;
+}
+
 /* 搜索框 */
 .xuziran_shequ_search {
   display: flex; align-items: center; gap: 8px;
@@ -40,7 +52,7 @@
   border-radius: 24px;
 }
 .xuziran_shequ_search svg { width: 20px; height: 20px; flex-shrink: 0; }
-.xuziran_shequ_search input { flex: 1; background: transparent; font-size: 15px; }
+.xuziran_shequ_search input { flex: 1; background: transparent; font-size: 13px; }
 
 /* tab */
 .xuziran_shequ_tabs {

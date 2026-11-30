@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<!-- 徐子然 24002120223 · 58同城模仿项目 · 消息 -->
+<!-- 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash · 58同城模仿项目 · 消息 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>58同城 · 消息 - 徐子然 24002120223</title>
   <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/xuziran.css">
   <link rel="stylesheet" href="css/message.css">
 </head>
 <body data-tabbar-active="message">
   <div class="xuziran_page">
 
-    <!-- 顶部 -->
+    <!-- 顶部（橙色标题 + 扫一扫/设置） -->
     <header class="xuziran_page_header">
-      <h1 class="xuziran_page_title">消息</h1>
+      <h1 class="xuziran_page_title" style="color:#ff6600">消息</h1>
       <div class="xuziran_page_header_right">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#333" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#333" stroke-width="2"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M3 12h18"/></svg>
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#333" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </div>
     </header>
@@ -39,22 +39,25 @@
         <div class="xuziran_service_icon" style="background:#4dabf7">💬</div>
         <div class="xuziran_service_name">消息盒子</div>
       </div>
-      <div class="xuziran_service_card">
+      <a class="xuziran_service_card" href="ai.html">
         <div class="xuziran_service_icon" style="background:#ffd43b">🎧</div>
-        <div class="xuziran_service_name">联系客服</div>
-      </div>
+        <div class="xuziran_service_name">AI客服</div>
+      </a>
     </section>
 
-    <!-- 全部/未读 tab -->
-    <section class="xuziran_msg_tabs">
-      <span class="xuziran_msg_tab xuziran_active">全部</span>
-      <span class="xuziran_msg_tab">未读</span>
+    <!-- 弱化提示横幅（还原真机） -->
+    <div class="xuziran_msg_weak">以下为3天前的消息，提示将弱化 <span id="xuziran_weak_close">×</span></div>
+
+    <!-- 全部/未读 tab（JS效果：选项卡过滤） -->
+    <section class="xuziran_msg_tabs" id="xuziran_msg_tabs">
+      <span class="xuziran_msg_tab xuziran_active" data-filter="all">全部</span>
+      <span class="xuziran_msg_tab" data-filter="unread">未读</span>
     </section>
 
-    <!-- 消息列表 -->
-    <section class="xuziran_msg_list">
+    <!-- 消息列表（本地消息数据 + 已读标记本地存储） -->
+    <section class="xuziran_msg_list" id="xuziran_msg_list">
       <!-- 李女士-租房 未读 -->
-      <a class="xuziran_msg_item" href="chat.html">
+      <a class="xuziran_msg_item" data-msg-id="msg-licancel" href="chat.html">
         <div class="xuziran_msg_avatar"><img src="images/avatars/avatar-1.jpg" alt="李女士"></div>
         <div class="xuziran_msg_body">
           <div class="xuziran_msg_row">
@@ -69,7 +72,7 @@
       </a>
 
       <!-- 王师傅-二手车 已读 -->
-      <a class="xuziran_msg_item" href="chat.html">
+      <a class="xuziran_msg_item" data-msg-id="msg-wang" href="chat.html">
         <div class="xuziran_msg_avatar"><img src="images/avatars/avatar-2.jpg" alt="王师傅"></div>
         <div class="xuziran_msg_body">
           <div class="xuziran_msg_row">
@@ -83,7 +86,7 @@
       </a>
 
       <!-- 猫舍-布偶猫 未读 -->
-      <a class="xuziran_msg_item" href="chat.html">
+      <a class="xuziran_msg_item" data-msg-id="msg-cat" href="chat.html">
         <div class="xuziran_msg_avatar"><img src="images/avatars/avatar-3.jpg" alt="温柔猫舍"></div>
         <div class="xuziran_msg_body">
           <div class="xuziran_msg_row">
@@ -98,7 +101,7 @@
       </a>
 
       <!-- 张师傅-搬家 已读 -->
-      <a class="xuziran_msg_item" href="chat.html">
+      <a class="xuziran_msg_item" data-msg-id="msg-zhang" href="chat.html">
         <div class="xuziran_msg_avatar"><img src="images/avatars/avatar-4.jpg" alt="张师傅"></div>
         <div class="xuziran_msg_body">
           <div class="xuziran_msg_row">
@@ -112,7 +115,7 @@
       </a>
 
       <!-- 58官方 已读 -->
-      <a class="xuziran_msg_item" href="javascript:void(0)">
+      <a class="xuziran_msg_item" data-msg-id="msg-wuba" href="javascript:void(0)">
         <div class="xuziran_msg_avatar" style="background:#ff6600;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900">58</div>
         <div class="xuziran_msg_body">
           <div class="xuziran_msg_row">
@@ -126,7 +129,7 @@
       </a>
 
       <!-- 陈老师-英语 未读 -->
-      <a class="xuziran_msg_item" href="chat.html">
+      <a class="xuziran_msg_item" data-msg-id="msg-chen" href="chat.html">
         <div class="xuziran_msg_avatar"><img src="images/avatars/avatar-5.jpg" alt="陈老师"></div>
         <div class="xuziran_msg_body">
           <div class="xuziran_msg_row">
@@ -141,7 +144,7 @@
       </a>
 
       <!-- 刘姐-家政 已读 -->
-      <a class="xuziran_msg_item" href="chat.html">
+      <a class="xuziran_msg_item" data-msg-id="msg-liu" href="chat.html">
         <div class="xuziran_msg_avatar"><img src="images/avatars/avatar-6.jpg" alt="刘姐"></div>
         <div class="xuziran_msg_body">
           <div class="xuziran_msg_row">
@@ -154,6 +157,9 @@
         </div>
       </a>
     </section>
+
+    <!-- 开启消息提醒横幅（还原真机） -->
+    <div class="xuziran_msg_remind">打开消息提醒，避免错过重要消息哦～ <em>去开启</em></div>
 
   </div>
 
