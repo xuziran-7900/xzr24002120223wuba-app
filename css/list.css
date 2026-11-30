@@ -1,17 +1,127 @@
-/* ============================================
- * list.css · 徐子然 24002120223
- * 列表页：筛选 tab
- * ============================================ */
+/* ============================================================
+ * list.css · 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash
+ * 列表页：筛选 tab + 职位卡片（找工作页样式） + 加载更多
+ * ============================================================ */
 .xuziran_filter {
   display: flex; background: #fff; border-bottom: 1px solid var(--xuziran-line);
   position: sticky; top: 44px; z-index: 50;
 }
 .xuziran_filter_item {
   flex: 1; text-align: center; padding: 12px 0; font-size: 13px; color: #333;
-  cursor: pointer;
+  cursor: pointer; transition: color .2s ease;
 }
-.xuziran_filter_item.xuziran_active { color: var(--xuziran-blue); font-weight: 600; position: relative; }
+.xuziran_filter_item.xuziran_active { color: #ff6600; font-weight: 600; position: relative; }
 .xuziran_filter_item.xuziran_active::after {
   content: ''; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
-  width: 20px; height: 2px; background: var(--xuziran-blue); border-radius: 1px;
+  width: 20px; height: 2px; background: #ff6600; border-radius: 1px;
 }
+
+/* ---------- 找工作专属：标题行/搜索行/chips（样式图） ---------- */
+.xuziran_job_navtitle { display: flex; align-items: baseline; gap: 8px; }
+.xuziran_job_navtitle_main { font-size: 20px; font-weight: 800; color: #222; }
+.xuziran_job_navtitle em { font-style: normal; font-size: 12px; font-weight: 600; color: #4d80f0; }
+.xuziran_job_recruit {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  font-size: 10px; color: #333; white-space: nowrap;
+}
+.xuziran_job_searchrow {
+  display: block; padding: 4px 12px 8px; background: #fff;
+}
+.xuziran_job_searchbox {
+  display: flex; align-items: center; gap: 6px;
+  border: 1.5px solid #222; border-radius: 20px;
+  background: #fff; height: 40px; padding: 0 4px 0 12px;
+}
+.xuziran_job_city {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 14px; font-weight: 700; color: #222; white-space: nowrap;
+}
+.xuziran_job_locdot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: #ff552e; display: inline-block; position: relative;
+}
+.xuziran_job_locdot::after {
+  content: ''; position: absolute; inset: 3px;
+  background: #fff; border-radius: 50%;
+}
+.xuziran_job_divider { width: 1px; height: 16px; background: #ddd; }
+.xuziran_job_searchbox input {
+  flex: 1; min-width: 0; border: none; background: transparent; font-size: 14px;
+}
+.xuziran_job_searchbtn {
+  background: #222; color: #fff; border: none; height: 32px;
+  padding: 0 16px; border-radius: 16px; font-size: 14px; font-weight: 600;
+  cursor: pointer; white-space: nowrap; flex-shrink: 0;
+}
+.xuziran_job_searchbtn:active { opacity: .85; }
+.xuziran_job_banner {
+  display: flex; align-items: center; gap: 3px;
+  margin: 8px 12px; padding: 7px 10px;
+  background: linear-gradient(90deg, #e8f1ff, #f5f9ff); border-radius: 8px;
+  font-size: 11px;
+}
+.xuziran_jb_badge {
+  width: 15px; height: 15px; border-radius: 4px; color: #fff;
+  font-size: 10px; display: flex; align-items: center; justify-content: center;
+}
+.xuziran_jb_badge.b1 { background: #ff552e; }
+.xuziran_jb_badge.b2 { background: #ffb400; }
+.xuziran_jb_badge.b3 { background: #2f7df6; }
+.xuziran_jb_badge.b4 { background: #1faa5c; }
+.xuziran_jb_text { flex: 1; color: #666; margin-left: 5px; }
+.xuziran_jb_more { color: #4d80f0; }
+.xuziran_job_chips {
+  display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+  background: #fff; border-bottom: 1px solid var(--xuziran-line);
+  position: sticky; top: 44px; z-index: 50;
+}
+.xuziran_jchip {
+  background: #f5f6f8; border-radius: 6px; padding: 6px 16px;
+  font-size: 13px; color: #333; cursor: pointer; transition: all .2s ease;
+}
+.xuziran_jchip.xuziran_active { background: #fff3ef; color: #ff552e; font-weight: 600; }
+.xuziran_jspacer { flex: 1; }
+.xuziran_jdist { font-size: 12px; color: #ff552e; }
+.xuziran_jfilter { font-size: 12px; color: #333; }
+
+/* ---------- 职位卡片（还原58找工作页） ---------- */
+.xuziran_job_list { padding: 10px 12px 20px; }
+.xuziran_job_card {
+  display: block; background: #fff; border-radius: 12px; padding: 14px;
+  margin-bottom: 10px; text-decoration: none; color: #222;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.xuziran_job_card:active { transform: scale(.985); box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.xuziran_jc_top { display: flex; justify-content: space-between; gap: 12px; }
+.xuziran_jc_title {
+  font-size: 16px; font-weight: 600; line-height: 1.4; color: #222;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.xuziran_jc_salary { font-size: 16px; font-weight: 700; color: #ff552e; white-space: nowrap; }
+.xuziran_jc_company { font-size: 12px; color: #999; margin-top: 6px; }
+.xuziran_jc_tags { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px; color: #666; margin-top: 8px; }
+.xuziran_jc_tags span { background: #f5f6f8; border-radius: 4px; padding: 3px 8px; white-space: nowrap; }
+.xuziran_jc_tag_hot { color: #ff552e; background: #fff3ef !important; }
+.xuziran_jc_slogan {
+  margin-top: 10px; background: #f7f8fa; border-radius: 6px;
+  font-size: 12px; color: #b0b3b8; padding: 6px 8px;
+}
+.xuziran_jc_footer { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; gap: 10px; }
+.xuziran_jc_hr { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
+.xuziran_jc_hrimg { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+.xuziran_jc_hrname { font-size: 13px; color: #333; font-weight: 500; }
+.xuziran_jc_hract { font-size: 11px; color: #1faa5c; }
+.xuziran_jc_dist { font-size: 11px; color: #999; white-space: nowrap; }
+.xuziran_jc_apply {
+  background: #ff552e; color: #fff; border: none;
+  font-size: 14px; font-weight: 600; padding: 9px 24px;
+  border-radius: 8px; white-space: nowrap;
+  transition: opacity .2s ease; cursor: pointer;
+}
+.xuziran_jc_apply:active { opacity: .8; }
+
+/* ---------- 加载更多 ---------- */
+.xuziran_list_more {
+  text-align: center; padding: 12px 0 20px; color: #999; font-size: 13px; cursor: pointer;
+}
+.xuziran_list_more:active { color: #ff6600; }

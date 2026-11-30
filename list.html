@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<!-- 徐子然 24002120223 · 信息列表 -->
+<!-- 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash · 栏目/列表页（二级页面，URL传参分类+关键词） -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>信息列表 - 徐子然 24002120223</title>
+  <title>列表 - 58同城 - 徐子然 24002120223</title>
   <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/xuziran.css">
   <link rel="stylesheet" href="css/list.css">
 </head>
 <body data-tabbar-active="index">
@@ -15,22 +15,63 @@
       <a class="xuziran_nav_back" href="javascript:history.back()">
         <svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
       </a>
-      <div class="xuziran_searchbox" style="flex:1;margin:0 10px">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="text" id="xuziran_list_kw" placeholder="输入关键词搜索">
+      <div style="flex:1;margin:0 10px">
+        <!-- 找工作标题行：找工作 来58同城，职位越多（样式图） -->
+        <div class="xuziran_job_navtitle" id="xuziran_job_navtitle" style="display:none">
+          <span class="xuziran_job_navtitle_main">找工作</span>
+          <em>来58同城，职位越多</em>
+        </div>
+        <div class="xuziran_searchbox" id="xuziran_norm_searchrow" style="flex:1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="text" id="xuziran_norm_kw" placeholder="输入关键词搜索">
+        </div>
       </div>
+      <!-- 找工作右侧：我要招人（样式图） -->
+      <div class="xuziran_job_recruit" id="xuziran_job_recruit" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" width="20" height="20"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>我要招人</span>
+      </div>
+      <span style="width:32px" id="xuziran_nav_spacer"></span>
     </header>
 
-    <!-- 筛选 tab -->
-    <div class="xuziran_filter" id="xuziran_filter">
-      <div class="xuziran_filter_item xuziran_active" data-sort="default">综合</div>
-      <div class="xuziran_filter_item" data-sort="price_asc">价格↑</div>
-      <div class="xuziran_filter_item" data-sort="price_desc">价格↓</div>
-      <div class="xuziran_filter_item" data-sort="new">最新</div>
+    <!-- 找工作搜索行：大连 | 输入 | 黑色搜索按钮（框内右侧，样式图） -->
+    <div class="xuziran_job_searchrow" id="xuziran_job_searchrow" style="display:none">
+      <div class="xuziran_job_searchbox">
+        <span class="xuziran_job_city">大连 <i class="xuziran_job_locdot"></i></span>
+        <span class="xuziran_job_divider"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" width="15" height="15"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" id="xuziran_list_kw" placeholder="搜索职位、公司">
+        <button class="xuziran_job_searchbtn" id="xuziran_job_searchbtn">搜索</button>
+      </div>
     </div>
 
-    <!-- 双列卡片列表 -->
-    <div class="xuziran_feed_grid" id="xuziran_list"></div>
+    <!-- 招聘蓝色横幅（仅职位类目显示） -->
+    <div class="xuziran_job_banner" id="xuziran_job_banner" style="display:none">
+      <span class="xuziran_jb_badge b1">五</span><span class="xuziran_jb_badge b2">险</span><span class="xuziran_jb_badge b3">一</span><span class="xuziran_jb_badge b4">金</span>
+      <span class="xuziran_jb_text">尹**3分钟前给招聘方打了电话</span>
+      <span class="xuziran_jb_more">展开 ▾</span>
+    </div>
+
+    <!-- 筛选 tab（点击切换排序，JS效果：选项卡+搜索过滤） -->
+    <div class="xuziran_filter" id="xuziran_filter">
+      <div class="xuziran_filter_item xuziran_active" data-sort="default">综合</div>
+      <div class="xuziran_filter_item" data-sort="new">最新</div>
+      <div class="xuziran_filter_item" data-sort="price_asc">价格↑</div>
+      <div class="xuziran_filter_item" data-sort="price_desc">价格↓</div>
+    </div>
+    <!-- 职位筛选chips（最新/附近，还原真机） -->
+    <div class="xuziran_job_chips" id="xuziran_job_chips" style="display:none">
+      <span class="xuziran_jchip xuziran_active" data-sort="new">最新</span>
+      <span class="xuziran_jchip" data-sort="default">附近</span>
+      <span class="xuziran_jspacer"></span>
+      <span class="xuziran_jdist">大连东... ›</span>
+      <span class="xuziran_jfilter">筛选 ⵯ</span>
+    </div>
+
+    <!-- 列表容器：招聘类显示职位卡片，其余双列卡片 -->
+    <div id="xuziran_list"></div>
+
+    <div class="xuziran_list_more" id="xuziran_list_more" style="display:none">加载更多</div>
 
     <div class="xuziran_empty" id="xuziran_list_empty" style="display:none">
       <div style="font-size:40px;margin-bottom:10px">🔍</div>
@@ -38,6 +79,8 @@
     </div>
   </div>
 
+  <script src="js/xzr_config.js"></script>
+  <script src="js/xzr_api.js"></script>
   <script src="js/common.js"></script>
   <script src="js/list.js"></script>
 </body>

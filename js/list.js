@@ -1,35 +1,104 @@
-/* ============================================
- * list.js · 徐子然 24002120223
- * 列表页：根据 cat/kw 过滤，支持排序，双列卡片
- * ============================================ */
+/* ============================================================
+ * list.js · 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash
+ * 列表页：URL传参 cat/kw → 列表/搜索接口，分页加载，排序选项卡
+ * 招聘类目用职位卡片样式（还原58找工作页），其余用双列卡片
+ * ============================================================ */
 (function () {
   const params = new URLSearchParams(location.search);
   const cat = params.get('cat') || '';
-  const kw = params.get('kw') || '';
-  document.getElementById('xuziran_list_kw').value = kw;
-
-  let allPosts = [];
+  let kw = params.get('kw') || '';
   let sort = 'default';
+  let page = 1;
+  const SIZE = 10;
+  let allPosts = [];
+
+  const isJobCat = ['job', 'part', 'store', 'food'].includes(cat);
+
+  /* 找工作模式：标题行/搜索行/横幅/chips，隐藏通用搜索与右侧占位 */
+  if (isJobCat) {
+    document.getElementById('xuziran_job_navtitle').style.display = 'flex';
+    document.getElementById('xuziran_job_searchrow').style.display = 'block';
+    document.getElementById('xuziran_job_recruit').style.display = 'flex';
+    document.getElementById('xuziran_nav_spacer').style.display = 'none';
+    document.getElementById('xuziran_norm_searchrow').style.display = 'none';
+    document.getElementById('xuziran_job_banner').style.display = 'flex';
+    document.getElementById('xuziran_job_chips').style.display = 'flex';
+    document.getElementById('xuziran_filter').style.display = 'none';
+    document.title = '找工作 - 58同城 - 徐子然 24002120223';
+    /* 职位chips排序（JS效果：选项卡） */
+    document.getElementById('xuziran_job_chips').addEventListener('click', e => {
+      const chip = e.target.closest('.xuziran_jchip');
+      if (!chip) return;
+      document.querySelectorAll('.xuziran_jchip').forEach(c => c.classList.remove('xuziran_active'));
+      chip.classList.add('xuziran_active');
+      sort = chip.dataset.sort;
+      page = 1;
+      render(false);
+    });
+  }
+  const kwInput = document.getElementById('xuziran_list_kw');
+  kwInput.value = kw;
+  const normKw = document.getElementById('xuziran_norm_kw');
+  if (normKw) normKw.value = kw;
+  if (kw && !isJobCat) document.title = kw + ' - 58同城 - 徐子然 24002120223';
 
   function priceOf(p) {
     const m = String(p.price).match(/[\d.]+/);
     return m ? parseFloat(m[0]) : 0;
   }
-  function filtered() {
-    let list = allPosts.slice();
-    if (cat) list = list.filter(p => p.cat === cat);
-    if (kw) list = list.filter(p => p.title.includes(kw) || p.desc.includes(kw));
-    if (sort === 'price_asc') list.sort((a, b) => priceOf(a) - priceOf(b));
-    else if (sort === 'price_desc') list.sort((a, b) => priceOf(b) - priceOf(a));
-    else if (sort === 'new') list.reverse();
-    return list;
+  function sorted(list) {
+    const arr = list.slice();
+    if (sort === 'price_asc') arr.sort((a, b) => priceOf(a) - priceOf(b));
+    else if (sort === 'price_desc') arr.sort((a, b) => priceOf(b) - priceOf(a));
+    else if (sort === 'new') arr.sort((a, b) => new Date(b.time) - new Date(a.time));
+    return arr;
   }
-  function renderCard(p) {
+
+  /* ---------- 职位卡片（还原58找工作页） ---------- */
+  function jobCard(p, i) {
+    const hr = (p.contact || '招聘者').split(/\s+/);
+    const hrName = hr[0] || '招聘者';
+    const hrPhone = hr[1] || '';
+    const actives = ['近期活跃', '今日活跃', '刚刚活跃'];
+    const active = actives[i % actives.length];
+    const mins = 15 + (i * 7) % 40;
+    const dists = ['中山...', '高新...', '沙河...', '甘井...', '西岗...'];
+    const dist = p.location.split('·')[1] || dists[i % dists.length];
+    const slogans = ['无需经验可入职，放心投递', '门槛低职位，不要错过', '薪资月结，多劳多得', '包吃包住，五险齐全'];
+    const slogan = slogans[i % slogans.length];
     return `
-      <a class="xuziran_post_card" href="detail.html?id=${p.id}">
+      <a class="xuziran_job_card" href="detail.html?id=${p.uid}">
+        <div class="xuziran_jc_top">
+          <div class="xuziran_jc_title">${p.title}</div>
+          <div class="xuziran_jc_salary">${p.price}</div>
+        </div>
+        <div class="xuziran_jc_company">${(p.tags || []).join('·')}</div>
+        <div class="xuziran_jc_tags">
+          <span class="xuziran_jc_tag_hot">🈴五险一金</span>
+          <span>${(p.desc || '').split('·')[0] || '全职'}</span>
+        </div>
+        <div class="xuziran_jc_slogan">${slogan}</div>
+        <div class="xuziran_jc_footer">
+          <div class="xuziran_jc_hr">
+            <img class="xuziran_jc_hrimg" src="images/avatars/avatar-${(i % 6) + 1}.jpg" alt="">
+            <div class="xuziran_jc_hrinfo">
+              <div class="xuziran_jc_hrname">${hrName}</div>
+              <div class="xuziran_jc_hract">${active}</div>
+            </div>
+            <span class="xuziran_jc_dist">公交车${mins}分钟 ${dist}</span>
+          </div>
+          <button class="xuziran_jc_apply" type="button">申请</button>
+        </div>
+      </a>`;
+  }
+
+  /* ---------- 通用双列卡片 ---------- */
+  function normalCard(p) {
+    return `
+      <a class="xuziran_post_card" href="detail.html?id=${p.uid}">
         <div class="xuziran_post_cover">
-          <img src="images/post-${p.id}.jpg" alt="${p.title}" loading="lazy">
-          <span class="xuziran_post_tag">${p.catName || '本地'}</span>
+          <img src="${p.image}" alt="${p.title}" loading="lazy">
+          <span class="xuziran_post_tag">${p.catName}</span>
         </div>
         <div class="xuziran_post_body">
           <div class="xuziran_post_title">${p.title}</div>
@@ -37,34 +106,61 @@
           <div class="xuziran_post_tags">
             ${(p.tags || []).slice(0, 3).map(t => `<span>${t}</span>`).join('')}
           </div>
-          <div class="xuziran_post_price">${p.price.replace(/[^0-9]/g, '')}</div>
+          <div class="xuziran_post_price">${p.price}</div>
         </div>
       </a>`;
   }
-  function render() {
-    const list = filtered();
-    const box = document.getElementById('xuziran_list');
-    const empty = document.getElementById('xuziran_list_empty');
-    if (!list.length) { box.innerHTML = ''; empty.style.display = 'block'; return; }
-    empty.style.display = 'none';
-    box.innerHTML = list.map(renderCard).join('');
+
+  const listEl = document.getElementById('xuziran_list');
+  const moreBtn = document.getElementById('xuziran_list_more');
+
+  function render(append) {
+    const shown = sorted(allPosts).slice(0, page * SIZE);
+    listEl.className = isJobCat ? 'xuziran_job_list' : 'xuziran_feed_grid';
+    listEl.innerHTML = shown.map(isJobCat ? jobCard : normalCard).join('');
+    moreBtn.style.display = shown.length < allPosts.length ? 'block' : 'none';
+    document.getElementById('xuziran_list_empty').style.display = allPosts.length ? 'none' : 'block';
   }
 
+  /* 排序选项卡 */
   document.getElementById('xuziran_filter').addEventListener('click', e => {
     const it = e.target.closest('.xuziran_filter_item');
     if (!it) return;
     document.querySelectorAll('.xuziran_filter_item').forEach(x => x.classList.remove('xuziran_active'));
     it.classList.add('xuziran_active');
     sort = it.dataset.sort;
-    render();
+    page = 1;
+    render(false);
   });
 
-  document.getElementById('xuziran_list_kw').addEventListener('keydown', e => {
-    if (e.key === 'Enter') {
-      const v = e.target.value.trim();
-      location.href = 'list.html?kw=' + encodeURIComponent(v);
+  /* 关键词搜索：回车/搜索按钮重新请求搜索接口 */
+  async function doSearch(value) {
+    kw = (value || kwInput.value || normKw.value || '').trim();
+    page = 1;
+    const res = kw ? await xzrApi.searchPosts(kw, 1, 1000) : await xzrApi.getPostList({ cat: cat, page: 1, size: 1000 });
+    allPosts = res.code === 0 ? res.data.list : [];
+    render(false);
+    if (kw) {
+      let h = [];
+      try { h = JSON.parse(localStorage.getItem('xuziran_search_hist') || '[]'); } catch (err) {}
+      h = [kw, ...h.filter(x => x !== kw)].slice(0, 10);
+      localStorage.setItem('xuziran_search_hist', JSON.stringify(h));
     }
-  });
+  }
+  kwInput.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(e.target.value); });
+  const jobBtn = document.getElementById('xuziran_job_searchbtn');
+  if (jobBtn) jobBtn.addEventListener('click', () => doSearch());
+  if (normKw) normKw.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(e.target.value); });
 
-  xuziranFetchJSON('data/posts.json').then(list => { allPosts = xuziranFilterOffline(list); render(); });
+  /* 分页：加载更多 */
+  moreBtn.addEventListener('click', () => { page++; render(true); });
+
+  /* 首次加载 */
+  (async function init() {
+    const res = kw
+      ? await xzrApi.searchPosts(kw, 1, 1000)
+      : await xzrApi.getPostList({ cat: cat, page: 1, size: 1000 });
+    allPosts = res.code === 0 ? res.data.list : [];
+    render(false);
+  })();
 })();
