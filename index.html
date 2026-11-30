@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<!-- 徐子然 24002120223 · 58同城模仿项目 · 首页/推荐 -->
+<!-- 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash · 58同城模仿项目 · 首页/推荐 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>58同城 · 推荐 - 徐子然 24002120223</title>
   <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/xuziran.css">
   <link rel="stylesheet" href="css/index.css">
 </head>
 <body data-tabbar-active="index">
@@ -106,48 +106,13 @@
       <span class="xuziran_dot_active"></span>
     </div>
 
-    <!-- 双列卡片流 -->
-    <section class="xuziran_feed_grid">
-      <!-- 卡片1 - 超市旺铺 -->
-      <a class="xuziran_feed_card" href="detail.html?id=1">
-        <div class="xuziran_feed_img">
-          <img src="images/index/post-1.jpg" alt="旺铺转让">
-          <span class="xuziran_feed_tag">商铺</span>
-        </div>
-        <div class="xuziran_feed_body">
-          <div class="xuziran_feed_title">转让｜13年旺铺转让。客源稳定接受赚钱。</div>
-          <div class="xuziran_feed_sub">社区底商</div>
-          <div class="xuziran_feed_tags">
-            <span>临街</span><span>百货超市</span>
-          </div>
-          <div class="xuziran_feed_price_row">
-            <span class="xuziran_feed_price">1万/月</span>
-            <span class="xuziran_feed_area">100㎡</span>
-          </div>
-        </div>
-      </a>
-      <!-- 卡片2 - 餐饮铺 -->
-      <a class="xuziran_feed_card" href="detail.html?id=2">
-        <div class="xuziran_feed_img">
-          <img src="images/index/post-2.jpg" alt="餐饮铺出租">
-          <span class="xuziran_feed_tag">商铺</span>
-        </div>
-        <div class="xuziran_feed_body">
-          <div class="xuziran_feed_title">转让｜科创大厦南侧临停车场50平餐饮铺出租</div>
-          <div class="xuziran_feed_sub">商业街店铺</div>
-          <div class="xuziran_feed_tags">
-            <span>餐饮美食</span>
-          </div>
-          <div class="xuziran_feed_price_row">
-            <span class="xuziran_feed_price">面议</span>
-            <span class="xuziran_feed_area">50㎡</span>
-          </div>
-        </div>
-      </a>
-    </section>
+    <!-- 双列卡片流（数据来自 Supabase 接口） -->
+    <section class="xuziran_feed_grid" id="xuziran_feed_grid"></section>
 
   </div>
 
+  <script src="js/xzr_config.js"></script>
+  <script src="js/xzr_api.js"></script>
   <script src="js/common.js"></script>
   <script src="js/index.js"></script>
 </body>

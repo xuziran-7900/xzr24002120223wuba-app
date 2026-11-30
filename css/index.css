@@ -1,5 +1,5 @@
 /* ============================================
- * index.css · 徐子然 24002120223
+ * index.css · 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash
  * 首页：城市tab、搜索框、金刚区、双列卡片
  * ============================================ */
 
@@ -89,6 +89,14 @@
   width: 40px; height: 40px;
 }
 
+/* 金刚区角标（如 家政保洁·提额） */
+.xuziran_kk_corner {
+  position: absolute; top: -4px; right: 8px; z-index: 2;
+  background: linear-gradient(135deg, #ff552e, #ff6600); color: #fff;
+  font-size: 10px; font-style: normal; line-height: 1;
+  padding: 3px 6px; border-radius: 8px 8px 8px 2px;
+}
+
 /* 分页点 */
 .xuziran_kk_dots {
   display: flex; justify-content: center; gap: 5px;
@@ -107,13 +115,13 @@
   background: #fff; border-radius: 10px; overflow: hidden;
   text-decoration: none; color: #222;
 }
-.xuziran_feed_img {
+.xuziran_feed_cover {
   position: relative; width: 100%; height: 170px; overflow: hidden;
 }
-.xuziran_feed_img img {
+.xuziran_feed_cover img {
   width: 100%; height: 100%; object-fit: cover;
 }
-.xuziran_feed_tag {
+.xuziran_feed_cover_tag {
   position: absolute; bottom: 0; left: 0;
   background: rgba(0,0,0,.6); color: #fff;
   font-size: 11px; padding: 3px 8px;
@@ -144,4 +152,25 @@
 }
 .xuziran_feed_area {
   font-size: 11px; color: #999;
+}
+
+/* 加载骨架屏（shimmer动画） */
+.xuziran_skeleton .xuziran_feed_img,
+.xuziran_skeleton .xuziran_feed_cover {
+  background: linear-gradient(100deg, #eceef1 40%, #f6f7f9 50%, #eceef1 60%);
+  background-size: 200% 100%;
+  animation: xzrShimmer 1.2s infinite linear;
+}
+.xuziran_sk_line {
+  height: 14px; border-radius: 6px; margin-bottom: 10px;
+  background: linear-gradient(100deg, #eceef1 40%, #f6f7f9 50%, #eceef1 60%);
+  background-size: 200% 100%;
+  animation: xzrShimmer 1.2s infinite linear;
+}
+.xuziran_sk_line.w80 { width: 80%; }
+.xuziran_sk_line.w60 { width: 60%; }
+.xuziran_sk_line.w40 { width: 40%; }
+@keyframes xzrShimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -80% 0; }
 }
