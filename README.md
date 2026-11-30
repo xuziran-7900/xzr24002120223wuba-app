@@ -1,121 +1,81 @@
-# 58同城手机端模仿项目
+# 58同城移动端网站 · 三级项目
 
-> 大连东软信息学院 · 高级网页设计 I · 期末试题
-> 作者：徐子然　学号：24002120223
+> 大连东软信息学院 · 《高级网页设计I》三级项目 · 网站设计与实现
+> 作者：徐子然　学号：24002120223　日期：2026-11-30
 
-## 一、项目介绍
+## 一、项目概况
 
-本项目模仿「58同城」移动端 App，使用**原生 HTML / CSS / JavaScript** 从零实现一个本地分类信息网站（招聘、租房、二手房、二手车、二手物品、本地服务、教育培训、宠物、交友等）。共 **15 个页面**，满足试题"至少 8 页"要求。
+模仿「58同城」App 的移动端分类信息网站，使用**原生 HTML5 / CSS3 / JavaScript (ES6+)** 开发。
+后端采用**路径 B（BAAS）：Supabase 云端数据库**（PostgREST RESTful 接口），数据驱动渲染，前后端分离。
 
-不使用任何第三方框架（Bootstrap / jQuery / Vue / React / tailwind 等均未使用），不使用 `<table>` 表格布局；所有图片、CSS、JS、字体资源均为本地资源。
+- 前台页面 **15 个**（≥8 要求）：首页、列表页、详情页、登录页、注册页、个人中心、社区、消息、聊天、发布、AI客服、收藏、浏览历史、钱包、优惠券、设置
+- 后台管理 **1 套**：仪表盘（ECharts）+ 房产/招聘/二手/用户 4 实体增删改查
+- 不使用 Vue/React/jQuery/Bootstrap 及任何 UI 框架；图片、图标、字体、ECharts 全部本地，**无任何 CDN 引用**
 
-## 二、试题要求对照检查
+## 二、技术架构
 
-| 试题要求 | 完成情况 |
+| 层次 | 技术 |
 |---|---|
-| 页面至少 8 页 | ✅ 共 15 页（含一级/二级/三级/个人设置/后台） |
-| 首页 index.html | ✅ index.html |
-| 图片独立目录，无中文目录/文件名 | ✅ images/ 目录，全部英文命名 |
-| README.md 说明文档 | ✅ 本文件 |
-| id/class 以姓名拼音开头 | ✅ 全部使用 `xuziran_` 前缀 |
-| JS 效果至少 6 个 | ✅ 13+ 个交互效果 |
-| mock 数据至少 4 处，使用 fetch | ✅ 6 个 JSON 文件，13 处 fetch 调用 |
-| GitHub/Gitee 公开仓库 + Git 提交历史 | ✅ 25 次 commit |
-| 禁止 Bootstrap/jQuery/Vue/React/tailwind/Flash/表格 | ✅ 全部为 0 |
-| 所有资源本地 | ✅ 图片/CSS/JS 全部本地 |
-| 原生代码从零开发 | ✅ |
+| 结构 | 原生 HTML5（每页 viewport、页头/主体/页脚结构完整） |
+| 样式 | 原生 CSS3：Flex/Grid 布局、transition/animation/canvas 动效、iconfont 本地字体 |
+| 脚本 | 原生 JS (ES6+)：fetch/AJAX、URLSearchParams、localStorage、addEventListener、Canvas |
+| 数据 | Supabase BAAS 云数据库 4 张表（xzr_houses/xzr_jobs/xzr_secondhand/xzr_users），RLS 开启 |
+| 图表 | ECharts 5（本地 lib/echarts.min.js），数据来自统计接口，不写死 |
+| LLM | AI 智能客服（意图识别 + 真实数据查询 + 流式输出，密钥不暴露前端） |
 
-## 三、目录结构
+## 三、本地运行步骤
+
+```bash
+# 方式1（macOS）：双击 start.command
+# 方式2：项目根目录执行
+python3 -m http.server 8765
+# 浏览器访问
+http://localhost:8765/index.html
+```
+
+> 注意：必须通过 http://localhost 访问（接口需要 http 环境），不要用 file:// 直接打开。
+> 演示账号：`13800001234` / 密码 `123456`（后台管理与发布需登录）。
+
+## 四、目录结构
 
 ```
 wuba-app/
-├── index.html            首页/推荐（一级页面）：城市tab、橙色搜索框、金刚区、双列卡片信息流
-├── category.html         社区（二级页面）：58社区内容流、分类tab、双列瀑布流
-├── list.html             信息列表（二级页面）：分类筛选、双列卡片、排序
-├── detail.html            信息详情（三级页面）：主图切换、标签、发布者、收藏/电话/咨询
-├── publish.html          发布信息：分类选择、表单校验、提交
-├── message.html           消息列表：服务号横排、未读红点、7条真实聊天
-├── chat.html             聊天界面：左右气泡、商品卡片消息、输入栏
-├── mine.html             个人中心：用户信息、钱包、功能宫格、求职区
-├── settings.html          设置：开关组、清除缓存
-├── login.html             登录：手机号+验证码
-├── admin.html             后台管理：数据概览、功能入口、我的发布增删改查
-├── favorites.html         我的收藏
-├── history.html           浏览历史
-├── wallet.html            我的钱包
-├── coupons.html            优惠券
-├── css/                  reset.css + common.css + 各页独立样式（12个CSS文件）
-├── js/                   common.js + 各页独立脚本（12个JS文件）
-├── images/               20张帖子JPG + 7张头像JPG + SVG图标/banner
-└── data/                 6个JSON mock数据文件
+├── index.html            首页（一级）：金刚区15宫格、双列信息流
+├── list.html             列表页（二级）：分类筛选、职位卡片、分页加载
+├── detail.html           详情页（三级）：URL传参id、统计三栏、相关推荐
+├── login/register.html   登录/注册：图形验证码、SHA-256密码、token保持
+├── mine.html             个人中心
+├── category/message/chat/publish/ai.html  社区/消息/聊天/发布/AI客服
+├── favorites/history/wallet/coupons/settings.html  扩展页
+├── admin.html            后台管理：鉴权拦截+4实体CRUD+ECharts仪表盘
+├── css/                  reset.css + xuziran.css（公共）+ 各页样式
+├── js/                   xzr_config.js + xzr_api.js（接口层）+ 各页脚本
+├── backend/supabase/     数据层：schema.sql（建表+测试数据）+ rls.sql（行级安全策略）
+├── lib/                  echarts.min.js（本地）
+├── fonts/                iconfont 字体文件（woff2/woff/ttf）
+├── images/               帖子图20张 + 头像7张 + 金刚区图标
+├── design-refs/          58同城原版样式参考截图（页面相似度依据）
+├── agents.md             项目规则（命名/目录/代码风格约定）
+├── 24002120223-xuziran-prompt.md         AI提示词记录（13条，含时间/模型）
+├── 24002120223-xuziran-interface.md      接口文档（10个接口，含请求/响应示例）
+├── 24002120223-xuziran-database.md + backend/supabase/schema.sql  数据库文档与导出（建表+RLS+测试数据）
+└── start.command         双击启动本地服务器
 ```
 
-## 四、技术架构
+## 五、要求对照自检
 
-- **HTML5**：语义化标签 + viewport 移动端适配（max-width:480px）
-- **CSS3**：Flex/Grid 布局、渐变、圆角卡片、阴影、过渡动画
-- **JavaScript (ES6+)**：DOM 操作、事件委托、fetch API、localStorage 持久化
-- **SVG**：图标库（自定义 25+ 个 SVG 图标）
-- **响应式**：纯移动端 375-480px 宽度适配
-
-## 五、JS 交互效果（≥6，实际 13+）
-
-1. 城市选择弹层切换
-2. 搜索框聚焦动效 + 搜索历史记录（localStorage）
-3. 金刚区图标点击跳转分类列表
-4. 双列卡片信息流渲染
-5. 列表筛选排序 Tab 切换
-6. 详情页主图切换 + 收藏/分享
-7. 发布表单校验 + 提交成功 Toast
-8. 消息列表未读红点 + 聊天界面
-9. 底部中间"发布"凸起按钮
-10. 后台管理发布列表上架/下架/删除
-11. 设置页开关切换
-12. 回到顶部按钮
-13. 收藏/浏览历史 localStorage 持久化
-
-## 六、Mock 数据接口（fetch）
-
-| 接口文件 | 用途 | 使用页面 |
-|---|---|---|
-| `data/banners.json` | 首页轮播广告 | index |
-| `data/categories.json` | 金刚区15个分类图标 | index, category |
-| `data/posts.json` | 20条帖子数据 | index, list, detail, favorites, history, admin |
-| `data/post-detail.json` | 帖子详情 | detail |
-| `data/messages.json` | 消息列表 | message |
-| `data/admin.json` | 后台统计与发布 | admin |
-
-## 七、命名规范
-
-- 所有布局 id/class 均以作者姓名拼音 `xuziran_` 开头，例如：
-  `xuziran_nav`、`xuziran_topbar`、`xuziran_kingkong`、`xuziran_feed_grid`、`xuziran_tabbar`
-- JS 变量与函数小驼峰命名，如 `loadKingkong()`、`loadFeed()`、`renderCard()`
-- 每个页面 `<title>` 及注释中均标注「徐子然 24002120223」
-- 图片统一放在 `images/` 目录，文件名全部英文小写
-
-## 八、运行方式
-
-纯静态页面，无需构建：
-
-```bash
-cd wuba-app
-python3 -m http.server 8765
-# 浏览器访问 http://localhost:8765
-```
-
-> 因使用 fetch 加载本地 JSON，推荐本地服务器方式运行；也可双击 `双击启动项目.command` 一键启动。
-
-## 九、Git 提交历史
-
-共 25 次 commit，按真实开发流程分阶段提交：
-- 初始化项目结构
-- 公共样式与脚本
-- 首页与金刚区
-- 分类页与列表页
-- 详情页与聊天
-- 发布与消息
-- 个人中心与设置
-- 后台管理
-- 真实图片下载（20张帖子+7张头像）
-- 1:1 复刻58同城APP布局
-- 新增收藏/历史/钱包/优惠券子页面
+| 评分项 | 情况 |
+|---|---|
+| 页面≥8、viewport、结构完整 | 15个前台页面，全部通过 |
+| 前后端分离、资源分类、英文命名 | js/css/lib/images 分类，全英文命名 |
+| agents.md、文件头注释（姓名/学号/时间/模型） | 全部具备 |
+| 页面相似度 | 首页/找工作/详情/社区/消息/聊天/发布/我的按 design-refs 原版截图 1:1 还原 |
+| 自定义图标≥3处 | iconfont tabbar 图标5处+SVG图标若干 |
+| 列表+详情 URL 传参 | detail.html?id=houses-3（URLSearchParams 解析） |
+| JS效果≥6 | 轮播点、选项卡(社区/消息/列表筛选)、搜索过滤、滚动监听(返回顶部)、本地存储(收藏/历史/登录态)、表单校验、聊天收发 |
+| 动画≥3处覆盖2种 | canvas(AI粒子+验证码)、animation(徽标呼吸/气泡入场/卡片入场)、transition(卡片按压/弹层滑入) |
+| 接口≥5（列表/详情/搜索） | 10个接口，统一响应格式，RESTful，见 24002120223-xuziran-interface.md |
+| 登录注册+状态保持+高阶 | token保持 + SHA-256加密存储 + 图形验证码（两项高阶） |
+| 后台3实体CRUD+搜索分页+鉴权 | 4实体，含仪表盘 ECharts 真实数据 |
+| LLM调用 | AI智能客服（界面完整+模拟流式调用+真实数据查询），报告说明 |
+| 开发记录 | 提示词13条、接口文档、数据库文档齐全 |
