@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<!-- 徐子然 24002120223 · 信息详情 -->
+<!-- 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash · 信息详情（三级页面：URL传参 id → 详情接口）
+     还原真机：详情页为纵向滚动信息流，每条信息一个完整卡片（图集+标题+三栏+属性+标签+地址+操作栏），下滑接下一条 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>信息详情 - 徐子然 24002120223</title>
+  <title>详情 - 58同城 - 徐子然 24002120223</title>
   <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/xuziran.css">
   <link rel="stylesheet" href="css/detail.css">
 </head>
 <body class="xuziran_no_tabbar">
   <div class="xuziran_detail_wrap">
 
-    <!-- 顶部导航 -->
+    <!-- 顶部导航（悬浮） -->
     <header class="xuziran_detail_nav">
       <a class="xuziran_nav_back" href="javascript:history.back()">
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M15 6l-6 6 6 6"/></svg>
@@ -23,89 +24,12 @@
       </div>
     </header>
 
-    <!-- 主图 -->
-    <div class="xuziran_detail_gallery">
-      <img id="xuziran_gallery_main" src="images/post-1.jpg" alt="主图">
-      <div class="xuziran_gallery_update">10.01更新</div>
-      <div class="xuziran_gallery_count">1/1</div>
-    </div>
-
-    <!-- 白色内容卡片 -->
-    <div class="xuziran_detail_main">
-      <h1 class="xuziran_detail_h1">转让｜13年旺铺转让。客源稳定接受赚钱。</h1>
-
-      <div class="xuziran_detail_price_row">
-        <div class="xuziran_price_item">
-          <div class="xuziran_price_num">1万/月</div>
-          <div class="xuziran_price_label">月租金</div>
-        </div>
-        <div class="xuziran_price_item">
-          <div class="xuziran_price_num">面议</div>
-          <div class="xuziran_price_label">转让费</div>
-        </div>
-        <div class="xuziran_price_item">
-          <div class="xuziran_price_num">100㎡</div>
-          <div class="xuziran_price_label">面积</div>
-        </div>
-      </div>
-
-      <div class="xuziran_detail_divider"></div>
-
-      <div class="xuziran_detail_info">
-        <div class="xuziran_info_row">
-          <span class="xuziran_info_label">类型</span>
-          <span class="xuziran_info_value">社区底商</span>
-          <span class="xuziran_info_label" style="margin-left:50px;">楼层</span>
-          <span class="xuziran_info_value">暂无数据</span>
-        </div>
-        <div class="xuziran_info_row">
-          <span class="xuziran_info_label">转让类型</span>
-          <span class="xuziran_info_value">整转</span>
-        </div>
-        <div class="xuziran_info_row">
-          <span class="xuziran_info_label">行业</span>
-          <span class="xuziran_info_value">便利店</span>
-        </div>
-      </div>
-
-      <div class="xuziran_detail_tags">
-        <span>百货超市</span>
-        <span>社区底商</span>
-        <span>转让费可面议</span>
-        <span>临街</span>
-        <span>上水</span>
-      </div>
-
-      <div class="xuziran_detail_address">
-        <svg viewBox="0 0 24 24" fill="#ff5500" width="16" height="16"><path d="M12 22s-7-7.5-7-12a7 7 0 0 1 14 0c0 4.5-7 12-7 12z"/><circle cx="12" cy="10" r="2.5" fill="#fff"/></svg>
-        <span>高新园区-火炬路 三星大厦-门前停车场</span>
-      </div>
-    </div>
-
-    <!-- 底部操作栏 -->
-    <div class="xuziran_detail_actionbar">
-      <button class="xuziran_action_item" id="xuziran_fav_btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6L12 16.8 6.6 19.6l1-6L3.3 9.4l6-.9z"/></svg>
-        <span>收藏</span>
-      </button>
-      <button class="xuziran_action_item" id="xuziran_share_btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg>
-        <span>分享</span>
-      </button>
-      <button class="xuziran_action_btn xuziran_btn_chat">在线聊</button>
-      <button class="xuziran_action_btn xuziran_btn_phone">打电话</button>
-    </div>
-
-    <!-- 推荐卡片列表（黑色背景） -->
-    <div class="xuziran_recommend_section">
-      <div class="xuziran_recommend_card">
-        <img src="images/post-3.jpg" alt="推荐">
-        <div class="xuziran_recommend_title">转让｜（九鼎商铺）高新谷歌里80平面馆转让可24小时营业</div>
-      </div>
-    </div>
-
+    <!-- 滚动信息流：每条信息一个完整卡片，由 detail.js 渲染 -->
+    <div id="xuziran_detail_feed"></div>
   </div>
 
+  <script src="js/xzr_config.js"></script>
+  <script src="js/xzr_api.js"></script>
   <script src="js/common.js"></script>
   <script src="js/detail.js"></script>
 </body>
