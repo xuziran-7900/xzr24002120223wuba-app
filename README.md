@@ -8,6 +8,9 @@
 模仿「58同城」App 的移动端分类信息网站，使用**原生 HTML5 / CSS3 / JavaScript (ES6+)** 开发。
 后端采用**路径 B（BAAS）：Supabase 云端数据库**（PostgREST RESTful 接口），数据驱动渲染，前后端分离。
 
+**项目发布地址（GitHub 公开仓库）**：https://github.com/xuziran-7900/xzr24002120223wuba-app
+（发布方式：Git 持续推送，累计 90+ 次规范提交，`git clone https://github.com/xuziran-7900/xzr24002120223wuba-app.git` 可完整获取项目）
+
 - 前台页面 **15 个**（≥8 要求）：首页、列表页、详情页、登录页、注册页、个人中心、社区、消息、聊天、发布、AI客服、收藏、浏览历史、钱包、优惠券、设置
 - 后台管理 **1 套**：仪表盘（ECharts）+ 房产/招聘/二手/用户 4 实体增删改查
 - 不使用 Vue/React/jQuery/Bootstrap 及任何 UI 框架；图片、图标、字体、ECharts 全部本地，**无任何 CDN 引用**
