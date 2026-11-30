@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash · 注册页（图形验证码 + 注册接口） -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>注册 - 58同城 - 徐子然 24002120223</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/xuziran.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="xuziran_no_tabbar">
+  <div class="xuziran_page" id="xuziran_register_page">
+    <div class="xuziran_login_logo">58</div>
+    <div class="xuziran_login_slogan">注册新账号，免费发信息</div>
+
+    <form id="xuziran_reg_form" class="xuziran_login_form" novalidate>
+      <input type="text" id="xuziran_reg_nick" placeholder="给自己起个昵称" maxlength="12">
+      <input type="tel" id="xuziran_reg_phone" placeholder="请输入手机号" maxlength="11">
+      <input type="password" id="xuziran_reg_pwd" placeholder="设置密码（至少6位）" minlength="6">
+      <input type="password" id="xuziran_reg_pwd2" placeholder="确认密码" minlength="6">
+      <div class="xuziran_login_code">
+        <input type="text" id="xuziran_reg_captcha" placeholder="图形验证码" maxlength="4" autocomplete="off">
+        <canvas id="xuziran_captcha" class="xuziran_captcha" width="100" height="44" title="点击刷新验证码"></canvas>
+      </div>
+      <div id="xuziran_reg_error" class="xuziran_form_error"></div>
+      <button type="submit" class="xuziran_btn xuziran_btn_orange xuziran_btn_block" style="height:44px;border-radius:22px;margin-top:16px">注 册</button>
+    </form>
+
+    <div class="xuziran_login_links">
+      <a href="login.html">已有账号？去登录</a>
+    </div>
+    <div class="xuziran_login_agreement">注册即表示同意《用户协议》与《隐私政策》</div>
+  </div>
+
+  <script src="js/xzr_config.js"></script>
+  <script src="js/xzr_api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

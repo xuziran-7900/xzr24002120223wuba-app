@@ -6,9 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>我的收藏 - 徐子然 24002120223</title>
   <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/xuziran.css">
   <style>
-    .xuziran_sub_page { max-width: 480px; margin: 0 auto; min-height: 100vh; background: #f4f5f7; }
+    .xuziran_sub_page { max-width: 375px; margin: 0 auto; min-height: 100vh; background: #f4f5f7; box-shadow: 0 0 18px rgba(0,0,0,.08); }
+    @media (max-width: 480px) { .xuziran_sub_page { max-width: 100%; box-shadow: none; } }
     .xuziran_sub_header {
       display: flex; align-items: center; gap: 10px;
       padding: 12px 14px; background: #fff; border-bottom: 1px solid #eee;
@@ -38,27 +39,29 @@
     </header>
     <div class="xuziran_sub_list" id="xuziran_fav_list"></div>
   </div>
+  <script src="js/xzr_config.js"></script>
+  <script src="js/xzr_api.js"></script>
   <script src="js/common.js"></script>
   <script>
-    (function(){
-      const favs = JSON.parse(localStorage.getItem('xuziran_favs') || '[1,2,6]');
+    (async function(){
+      const favs = JSON.parse(localStorage.getItem('xuziran_favs') || '[]');
       const box = document.getElementById('xuziran_fav_list');
-      xuziranFetchJSON('data/posts.json').then(posts => {
-        const favPosts = posts.filter(p => favs.includes(p.id));
-        if (!favPosts.length) {
-          box.innerHTML = '<div style="text-align:center;padding:60px 20px;color:#999"><div style="font-size:40px;margin-bottom:10px">⭐</div>还没有收藏任何信息</div>';
-          return;
-        }
-        box.innerHTML = favPosts.map(p => `
-          <a class="xuziran_fav_item" href="detail.html?id=${p.id}">
-            <div class="xuziran_fav_cover"><img src="images/post-${p.id}.jpg" alt=""></div>
-            <div class="xuziran_fav_info">
-              <div class="xuziran_fav_title">${p.title}</div>
-              <div class="xuziran_fav_price">${p.price.replace(/[^0-9]/g,'')}</div>
-              <div class="xuziran_fav_meta">${p.location} · ${p.time}</div>
-            </div>
-          </a>`).join('');
-      });
+      // 收藏的是 uid（表名-id），逐个调详情接口取数据
+      const results = await Promise.all(favs.map(uid => xzrApi.getPostDetail(uid)));
+      const favPosts = results.filter(r => r.code === 0).map(r => r.data);
+      if (!favPosts.length) {
+        box.innerHTML = '<div style="text-align:center;padding:60px 20px;color:#999"><div style="font-size:40px;margin-bottom:10px">⭐</div>还没有收藏任何信息</div>';
+        return;
+      }
+      box.innerHTML = favPosts.map(p => `
+        <a class="xuziran_fav_item" href="detail.html?id=${p.uid}">
+          <div class="xuziran_fav_cover"><img src="${p.image}" alt=""></div>
+          <div class="xuziran_fav_info">
+            <div class="xuziran_fav_title">${p.title}</div>
+            <div class="xuziran_fav_price">${String(p.price).replace(/[^0-9.]/g,'')}</div>
+            <div class="xuziran_fav_meta">${p.location} · ${p.catName}</div>
+          </div>
+        </a>`).join('');
     })();
   </script>
 </body>

@@ -6,9 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>浏览历史 - 徐子然 24002120223</title>
   <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/xuziran.css">
   <style>
-    .xuziran_sub_page { max-width: 480px; margin: 0 auto; min-height: 100vh; background: #f4f5f7; }
+    .xuziran_sub_page { max-width: 375px; margin: 0 auto; min-height: 100vh; background: #f4f5f7; box-shadow: 0 0 18px rgba(0,0,0,.08); }
+    @media (max-width: 480px) { .xuziran_sub_page { max-width: 100%; box-shadow: none; } }
     .xuziran_sub_header {
       display: flex; align-items: center; gap: 10px;
       padding: 12px 14px; background: #fff; border-bottom: 1px solid #eee;
@@ -36,30 +37,29 @@
     <header class="xuziran_sub_header">
       <a href="mine.html" class="xuziran_sub_back">‹</a>
       <span class="xuziran_sub_title">浏览历史</span>
-      <span class="xuziran_sub_clear" onclick="localStorage.removeItem('xuziran_history');location.reload()">清空</span>
+      <span class="xuziran_sub_clear" onclick="localStorage.removeItem('xuziran_browse_hist');location.reload()">清空</span>
     </header>
     <div class="xuziran_sub_list" id="xuziran_history_list"></div>
   </div>
   <script src="js/common.js"></script>
   <script>
     (function(){
-      const history = JSON.parse(localStorage.getItem('xuziran_history') || '[1,3,5,8]');
+      // 浏览历史：详情页写入 xuziran_browse_hist（本地存储）
+      let items = [];
+      try { items = JSON.parse(localStorage.getItem('xuziran_browse_hist') || '[]'); } catch(e) {}
       const box = document.getElementById('xuziran_history_list');
-      xuziranFetchJSON('data/posts.json').then(posts => {
-        const items = posts.filter(p => history.includes(p.id));
-        if (!items.length) {
-          box.innerHTML = '<div style="text-align:center;padding:60px 20px;color:#999"><div style="font-size:40px;margin-bottom:10px">🕐</div>暂无浏览记录</div>';
-          return;
-        }
-        box.innerHTML = '<div class="xuziran_history_date">今天</div>' + items.map(p => `
-          <a class="xuziran_fav_item" href="detail.html?id=${p.id}">
-            <div class="xuziran_fav_cover"><img src="images/post-${p.id}.jpg" alt=""></div>
-            <div class="xuziran_fav_info">
-              <div class="xuziran_fav_title">${p.title}</div>
-              <div class="xuziran_fav_price">${p.price.replace(/[^0-9]/g,'')}</div>
-            </div>
-          </a>`).join('');
-      });
+      if (!items.length) {
+        box.innerHTML = '<div style="text-align:center;padding:60px 20px;color:#999"><div style="font-size:40px;margin-bottom:10px">🕐</div>暂无浏览记录</div>';
+        return;
+      }
+      box.innerHTML = '<div class="xuziran_history_date">最近浏览</div>' + items.map(p => `
+        <a class="xuziran_fav_item" href="detail.html?id=${p.uid}">
+          <div class="xuziran_fav_cover"><img src="${p.image}" alt=""></div>
+          <div class="xuziran_fav_info">
+            <div class="xuziran_fav_title">${p.title}</div>
+            <div class="xuziran_fav_meta">${new Date(p.time).toLocaleString('zh-CN')}</div>
+          </div>
+        </a>`).join('');
     })();
   </script>
 </body>
