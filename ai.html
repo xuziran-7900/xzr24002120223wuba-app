@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<!-- 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash · AI智能客服（LLM功能：界面+模拟流式调用，支持真实数据查询） -->
+<!-- 徐子然 24002120223 · 2026-12-02 · GLM-5.3-Flash · AI智能客服（LLM功能：硅基流动真实流式调用 + 平台数据上下文，失败降级本地应答） -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -32,6 +32,8 @@
 
     /* ---------- 消息区 ---------- */
     .xuziran_ai_body { flex: 1; overflow-y: auto; padding: 16px 12px 12px; }
+    .xzr_ai_links { margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,.35); font-size: 12px; line-height: 1.8; }
+    .xzr_ai_links a { color: #ffe3cf; text-decoration: none; }
     .xuziran_ai_row { display: flex; gap: 8px; margin-bottom: 14px; }
     .xuziran_ai_row.me { flex-direction: row-reverse; }
     .xuziran_ai_avatar {
@@ -102,9 +104,9 @@
     </div>
   </div>
 
-  <script src="js/xzr_config.js"></script>
-  <script src="js/xzr_api.js"></script>
-  <script src="js/common.js"></script>
-  <script src="js/ai.js"></script>
+  <script src="js/xzr_config.js?v=7"></script>
+  <script src="js/xzr_api.js?v=7"></script>
+  <script src="js/common.js?v=7"></script>
+  <script src="js/ai.js?v=7"></script>
 </body>
 </html>

@@ -12,3 +12,9 @@ const XZR_TABLES = {
   secondhand: 'xzr_secondhand',
   users: 'xzr_users'
 };
+
+/* ---------- LLM 配置（硅基流动 SiliconFlow，OpenAI 兼容接口） ----------
+ * 指导书允许前端直连调用大模型；此处为免费额度 Key，正式上线应由后端代理转发 */
+const XZR_LLM_API = 'https://api.siliconflow.cn/v1/chat/completions';
+const XZR_LLM_KEY = 'sk-vffyulclfdkwsaqzzqsaqxjjuqfibqmcphkpzbpxjvddcjxj';
+const XZR_LLM_MODEL = 'zai-org/GLM-5.3-Flash';
