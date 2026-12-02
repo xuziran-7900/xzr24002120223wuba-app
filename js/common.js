@@ -84,7 +84,7 @@ function xuziranRenderTabbar(active, messageUnread) {
     { key: 'index',    label: '推荐',   iconClass: 'icon-a-504362923', href: 'index.html' },
     { key: 'category', label: '社区',   iconClass: 'icon-a-504362922', href: 'category.html' },
     { key: 'publish',  label: '发布',   publish: true,                 href: 'publish.html' },
-    { key: 'message',   label: '消息',   iconClass: 'icon-a-504362920', href: 'message.html', badge: messageUnread },
+    { key: 'message',   label: '消息',   iconClass: 'icon-a-504362920', href: 'message.html', badge: 'hi' },
     { key: 'mine',      label: '我的',   iconClass: 'icon-a-504362921', href: 'mine.html' }
   ];
   const html = items.map(it => {
@@ -97,34 +97,17 @@ function xuziranRenderTabbar(active, messageUnread) {
         <a class="xuziran_publish_btn" href="${it.href}" aria-label="${it.label}">${inner}</a>
       </div>`;
     }
+    /* 消息tab固定显示红色 hi 气泡（还原参考图） */
     return `<a class="xuziran_tabbar_item ${it.key === active ? 'xuziran_active' : ''}" href="${it.href}" data-key="${it.key}">
       <span class="iconfont ${it.iconClass}"></span>
       <span class="xuziran_tabbar_label">${it.label}</span>
-      ${it.badge ? `<span class="xuziran_tabbar_badge">${it.badge > 99 ? '99+' : it.badge}</span>` : ''}
+      ${it.badge ? `<span class="xuziran_tabbar_badge">${it.badge}</span>` : ''}
     </a>`;
   }).join('');
   const bar = document.createElement('nav');
   bar.className = 'xuziran_tabbar';
   bar.innerHTML = html;
   document.body.appendChild(bar);
-
-  /* 消息已读联动：未读数变化时更新/移除tabbar红点 */
-  document.addEventListener('xzr:unread-change', e => {
-    const n = e.detail && e.detail.count;
-    const msgItem = bar.querySelector('[data-key="message"]');
-    if (!msgItem) return;
-    let b = msgItem.querySelector('.xuziran_tabbar_badge');
-    if (n > 0) {
-      if (!b) {
-        b = document.createElement('span');
-        b.className = 'xuziran_tabbar_badge';
-        msgItem.appendChild(b);
-      }
-      b.textContent = n > 99 ? '99+' : n;
-    } else if (b) {
-      b.remove();
-    }
-  });
 }
 
 /* ---------- 回到顶部 ---------- */
