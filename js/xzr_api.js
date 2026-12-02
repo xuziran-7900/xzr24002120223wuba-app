@@ -142,8 +142,11 @@
     const cached = cacheGet(ckey);
     if (cached) return cached;
     try {
+      /* 性能优化：多表合并只需每表前 page*size 行（按时间倒序），合并后取全局前 N 条即可保证分页正确，
+         避免每次拉 3×1000 行导致页面加载缓慢 */
+      const need = Math.min(page * size, 1000);
       const lists = await Promise.all(tables.map(async t => {
-        const res = await xzrRequest('GET', XZR_TABLES[t] + '?select=' + XZR_TABLE_COLS[t] + '&order=created_at.desc&limit=1000');
+        const res = await xzrRequest('GET', XZR_TABLES[t] + '?select=' + XZR_TABLE_COLS[t] + '&order=created_at.desc&limit=' + need);
         const rows = await res.json();
         return (Array.isArray(rows) ? rows : []).map(r => xzrRowToPost(t, r));
       }));

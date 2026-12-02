@@ -59,19 +59,19 @@
           <div class="xuziran_sk_line w40"></div>
         </div>
       </div>`).join('');
-    /* 全量取回后置顶样式图两张卡（houses-1/2 是最旧数据，必须全量取再排序） */
-    const res = await xzrApi.getPostList({ page: 1, size: 1000 });
-    if (res.code !== 0 || !res.data.list.length) {
+    /* 性能优化：只拉前6条信息流 + 置顶两张卡按 id 精确获取（houses-1/2 是最旧数据，
+       无需全量拉取后再排序，数据量从 ~3000 行降到 ~20 行，刷新明显加快） */
+    const [res, p1, p2] = await Promise.all([
+      xzrApi.getPostList({ page: 1, size: 6 }),
+      xzrApi.getPostDetail('houses-1'),
+      xzrApi.getPostDetail('houses-2')
+    ]);
+    const pinned = [p1, p2].filter(p => p && p.code === 0).map(p => p.data);
+    const list = res.code === 0 ? res.data.list : [];
+    if (!pinned.length && !list.length) {
       box.innerHTML = '<div class="xuziran_empty" style="grid-column:1/-1">加载失败，请刷新重试</div>';
       return;
     }
-    const list = res.data.list.slice();
-    /* 样式图前两张卡固定：旺铺转让(post-1) / 科创大厦餐饮铺(post-2)，跳转后详情用同一张图 */
-    const pinned = ['houses-1', 'houses-2'];
-    list.sort((a, b) => {
-      const ia = pinned.indexOf(a.uid), ib = pinned.indexOf(b.uid);
-      return (ia > -1 ? ia : 99) - (ib > -1 ? ib : 99);
-    });
-    box.innerHTML = list.slice(0, 8).map(renderCard).join('');
+    box.innerHTML = pinned.concat(list).slice(0, 8).map(renderCard).join('');
   })();
 })();
