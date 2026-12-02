@@ -181,7 +181,21 @@ document.addEventListener('DOMContentLoaded', function () {
     xuziranRenderTabbar(activeKey, unread);
   }
   xuziranInitBacktop();
+  xuziranInitFooter();
 });
+
+/* ---------- 页脚（每页 页头/主体/页脚 结构完整，指导书要求） ---------- */
+function xuziranInitFooter() {
+  const page = document.querySelector('.xuziran_page') || document.querySelector('.xuziran_detail_wrap');
+  if (!page || page.querySelector('.xuziran_footer')) return;
+  const footer = document.createElement('footer');
+  footer.className = 'xuziran_footer';
+  footer.innerHTML =
+    '<div class="xuziran_footer_brand">58同城 <em>·</em> 你的生活万能圈</div>' +
+    '<div class="xuziran_footer_meta">高级网页设计I 三级项目 · 徐子然 24002120223</div>' +
+    '<div class="xuziran_footer_meta">本页面仅用于课程作业演示，非商业用途</div>';
+  page.appendChild(footer);
+}
 
 /* ---------- 公共：过滤后台已下架的商品 ---------- */
 function xuziranFilterOffline(list) {

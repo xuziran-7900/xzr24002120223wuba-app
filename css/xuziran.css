@@ -212,3 +212,15 @@ body {
   display: flex; align-items: center; justify-content: space-between;
 }
 .xuziran_section_more { font-size: 12px; color: var(--xuziran-muted); font-weight: normal; }
+
+/* ---------- 页脚（tabbar 页留出底栏高度） ---------- */
+.xuziran_footer {
+  background: #f7f8fa; border-top: 1px solid var(--xuziran-line);
+  text-align: center;
+  padding: 18px 14px calc(24px + env(safe-area-inset-bottom));
+  margin-bottom: 0;
+}
+body[data-tabbar-active] .xuziran_footer { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+.xuziran_footer_brand { font-size: 14px; font-weight: 700; color: #444; }
+.xuziran_footer_brand em { font-style: normal; color: #ff6600; margin: 0 4px; }
+.xuziran_footer_meta { font-size: 11px; color: #aaa; margin-top: 6px; }
