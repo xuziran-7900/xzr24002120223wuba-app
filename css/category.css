@@ -1,114 +1,158 @@
-/* 社区卡片入场动画（CSS3 animation，切换选项卡时触发） */
+/* ============================================
+ * category.css · 徐子然 24002120223 · 2026-12-02 · GLM-5.3-Flash
+ * 社区页：58社区头部（绿色手绘下划线）、搜索框、tab、双列瀑布流（严格还原参考图）
+ * ============================================ */
+
+/* 卡片入场动画（CSS3 animation，切换选项卡时触发） */
 @keyframes xzrCardIn {
   from { opacity: 0; transform: translateY(14px) scale(.97); }
   to { opacity: 1; transform: none; }
 }
+.xuziran_shequ_card { animation: xzrCardIn .4s ease backwards; }
+.xuziran_shequ_col .xuziran_shequ_card:nth-child(2) { animation-delay: .06s; }
+.xuziran_shequ_col .xuziran_shequ_card:nth-child(3) { animation-delay: .12s; }
 
-/* ============================================
- * category.css · 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash
- * 社区页：58社区头部、搜索框、tab、双列瀑布流
- * ============================================ */
-
-/* 顶部 */
+/* ---------- 顶部 ---------- */
 .xuziran_shequ_header {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 16px 14px 12px;
+  padding: 16px 14px 10px;
 }
-.xuziran_shequ_title { display: flex; align-items: baseline; gap: 8px; }
+.xuziran_shequ_title { display: flex; align-items: center; gap: 8px; }
 .xuziran_shequ_logo {
-  font-size: 26px; font-weight: 900; color: #222;
-  position: relative;
+  font-size: 27px; font-weight: 900; color: #1a1a1a;
+  position: relative; letter-spacing: .5px; line-height: 1.2;
 }
+/* 绿色手绘波浪下划线 */
 .xuziran_shequ_logo::after {
-  content: ''; position: absolute; left: 0; bottom: -2px;
-  width: 100%; height: 3px; background: #66bb6a; border-radius: 2px;
+  content: ''; position: absolute; left: -2px; right: -2px; bottom: -3px;
+  height: 7px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 7' preserveAspectRatio='none'><path d='M2 5 Q 25 1.5 50 4 T 98 2.5' fill='none' stroke='%2337b46a' stroke-width='2.4' stroke-linecap='round'/></svg>") no-repeat center / 100% 100%;
 }
-.xuziran_shequ_slogan { font-size: 14px; color: #66bb6a; font-weight: 500; }
-.xuziran_shequ_icons { display: flex; align-items: center; gap: 16px; }
-.xuziran_bell { position: relative; font-size: 22px; }
+.xuziran_shequ_slogan {
+  font-size: 13px; color: #37b46a; font-weight: 600;
+  position: relative; padding: 3px 6px; white-space: nowrap;
+}
+/* 口号外的绿色椭圆手绘圈 */
+.xuziran_shequ_slogan::after {
+  content: ''; position: absolute; inset: -1px -3px;
+  border: 1.6px solid #37b46a; border-radius: 50%;
+  transform: rotate(-1.5deg);
+  opacity: .9;
+}
+.xuziran_shequ_icons { display: flex; align-items: center; gap: 14px; }
+.xuziran_bell { position: relative; display: flex; }
+.xuziran_bell svg { width: 24px; height: 24px; }
 .xuziran_bell_dot {
-  position: absolute; top: -4px; right: -6px;
+  position: absolute; top: -5px; right: -7px;
   background: #ff3b30; color: #fff; font-size: 10px;
-  width: 16px; height: 16px; border-radius: 50%;
+  width: 15px; height: 15px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
 }
 .xuziran_user_avatar {
-  width: 36px; height: 36px; border-radius: 50%;
-  background: #ffe0b2; display: flex; align-items: center; justify-content: center;
-  font-size: 20px;
+  width: 34px; height: 34px; border-radius: 50%;
+  overflow: hidden; background: #ffe0b2;
 }
+.xuziran_user_avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-/* 标语 */
-.xuziran_shequ_motto {
-  text-align: center; font-size: 13px; color: #999;
-  margin: 2px 0 10px; letter-spacing: 1px;
-}
-
-/* 搜索框 */
+/* ---------- 搜索框 ---------- */
 .xuziran_shequ_search {
   display: flex; align-items: center; gap: 8px;
-  margin: 0 14px 16px; padding: 0 16px;
-  height: 44px; background: #fff; border: 2px solid #222;
-  border-radius: 24px;
+  margin: 2px 14px 14px; padding: 0 16px;
+  height: 42px; background: #fff; border: 2px solid #1a1a1a;
+  border-radius: 22px;
 }
-.xuziran_shequ_search svg { width: 20px; height: 20px; flex-shrink: 0; }
+.xuziran_shequ_search svg { width: 18px; height: 18px; flex-shrink: 0; }
 .xuziran_shequ_search input { flex: 1; background: transparent; font-size: 13px; }
+.xuziran_shequ_search input::placeholder { color: #bbb; }
 
-/* tab */
+/* ---------- 分类tab ---------- */
 .xuziran_shequ_tabs {
-  display: flex; gap: 24px; padding: 0 14px 16px;
-  overflow-x: auto;
+  display: flex; gap: 26px; padding: 0 14px 14px;
+  overflow-x: auto; align-items: baseline;
 }
 .xuziran_shequ_tab { font-size: 16px; color: #999; white-space: nowrap; cursor: pointer; }
 .xuziran_shequ_tab.xuziran_active {
-  font-size: 18px; font-weight: 700; color: #222;
+  font-size: 19px; font-weight: 800; color: #1a1a1a;
 }
 
-/* 双列瀑布流 */
+/* ---------- 双列瀑布流 ---------- */
 .xuziran_shequ_feed {
   display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
-  padding: 0 10px 20px;
+  padding: 0 10px 20px; align-items: start;
 }
 .xuziran_shequ_col { display: flex; flex-direction: column; gap: 10px; }
 .xuziran_shequ_card {
-  background: #fff; border-radius: 12px; overflow: hidden;
-}
-.xuziran_card_thumb {
-  height: 180px; background: #f0f0f0; position: relative;
-  display: flex; align-items: center; justify-content: center; font-size: 60px;
-}
-.xuziran_card_photo_img { background: #ffecd2; }
-.xuziran_card_door { background: #8d6e63; color: #fff; }
-.xuziran_play {
-  position: absolute; top: 8px; right: 8px;
-  background: rgba(0,0,0,.5); color: #fff; font-size: 12px;
-  padding: 2px 8px; border-radius: 10px;
-}
-.xuziran_video_label {
-  position: absolute; left: 0; right: 0; top: 50px;
-  font-size: 24px; font-weight: 900; color: #fff; text-align: center;
-  background: rgba(0,0,0,.4); padding: 8px 0;
-}
-.xuziran_video_money {
-  position: absolute; bottom: 40px; left: 0; right: 0;
-  font-size: 22px; font-weight: 700; color: #ffeb3b; text-align: center;
-}
-.xuziran_card_title {
-  padding: 10px 12px; font-size: 14px; color: #222; line-height: 1.4;
-}
-.xuziran_card_meta {
-  display: flex; justify-content: space-between;
-  padding: 0 12px 10px; font-size: 12px; color: #999;
+  background: #fff; border-radius: 14px; overflow: hidden;
 }
 
-/* 浅色卡片 */
-.xuziran_card_light { background: #fff8e1; padding: 16px; }
-.xuziran_card_head { font-size: 22px; font-weight: 900; color: #222; }
-.xuziran_card_sub { font-size: 13px; color: #999; margin: 6px 0 12px; }
-.xuziran_card_img { font-size: 60px; text-align: center; margin: 10px 0; }
-.xuziran_card_btn {
-  background: #222; color: #fff; font-size: 14px;
-  padding: 8px 20px; border-radius: 20px; margin-top: 8px;
+/* 照片卡 */
+.xuziran_card_thumb { position: relative; background: #f5f5f5; }
+.xuziran_card_thumb img { width: 100%; height: 200px; object-fit: cover; display: block; }
+.xuziran_daily_tag {
+  position: absolute; left: 8px; bottom: 8px;
+  background: rgba(255,255,255,.92); color: #333; font-size: 11px;
+  padding: 3px 9px; border-radius: 13px;
 }
-.xuziran_card_orange { background: #ff6600; padding: 30px 16px; }
-.xuziran_card_title_big { font-size: 24px; font-weight: 900; color: #fff; }
+.xuziran_daily_specs {
+  position: absolute; right: 8px; bottom: 8px;
+  background: rgba(0,0,0,.45); color: #fff; font-size: 10px;
+  padding: 2px 7px; border-radius: 4px;
+}
+.xuziran_card_title {
+  padding: 10px 12px 4px; font-size: 14px; color: #222; line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+/* meta：小头像+昵称 左，人数 右 */
+.xuziran_card_meta {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 12px 12px; font-size: 12px; color: #999;
+}
+.xuziran_meta_user { display: flex; align-items: center; gap: 5px; color: #666; }
+.xuziran_meta_user img {
+  width: 18px; height: 18px; border-radius: 50%; object-fit: cover;
+}
+.xuziran_meta_count { color: #999; }
+
+/* 奶油色闲置入口卡 */
+.xuziran_card_light { background: #fdf3d8; padding: 16px 14px; }
+.xuziran_card_head { font-size: 21px; font-weight: 900; color: #1a1a1a; }
+.xuziran_card_sub { font-size: 12px; color: #a08c5a; margin-top: 6px; }
+.xuziran_card_img { margin: 12px 0; border-radius: 10px; overflow: hidden; }
+.xuziran_card_img img { width: 100%; height: 120px; object-fit: cover; display: block; }
+.xuziran_card_btn {
+  background: #1a1a1a; color: #fff; font-size: 13px;
+  padding: 8px 18px; border-radius: 18px; border: none;
+}
+
+/* 黄绿色引用文案卡 */
+.xuziran_card_quote { background: #f2f5d3; padding: 14px 14px 12px; }
+.xuziran_quote_mark { font-size: 26px; color: #6b7a2f; line-height: 1; font-weight: 900; }
+.xuziran_quote_end { text-align: right; margin-top: 6px; }
+.xuziran_quote_text {
+  font-size: 21px; font-weight: 800; color: #2c2c2c;
+  line-height: 1.65; margin: 8px 2px;
+}
+.xuziran_quote_text em {
+  font-style: normal;
+  background: linear-gradient(transparent 62%, #b8d94e 62%);
+}
+.xuziran_quote_body { font-size: 13px; color: #555; line-height: 1.5; margin-top: 8px; }
+
+/* 黑色视频卡 */
+.xuziran_card_video {
+  background: #111; min-height: 120px; position: relative;
+  display: flex; align-items: center; padding: 18px 14px;
+}
+.xuziran_play {
+  position: absolute; top: 10px; right: 10px;
+  background: rgba(255,255,255,.18); color: #fff; font-size: 11px;
+  width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.xuziran_video_text {
+  font-size: 18px; font-weight: 900; color: #fff; line-height: 1.6;
+}
+.xuziran_video_text em {
+  font-style: normal; color: #ffd43b;
+  background: linear-gradient(transparent 60%, rgba(255,212,63,.35) 60%);
+}

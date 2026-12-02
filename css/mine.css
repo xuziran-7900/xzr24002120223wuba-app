@@ -4,13 +4,17 @@
  * ============================================ */
 
 .xuziran_mine_header {
-  background: linear-gradient(180deg, #fff5e6 0%, #ffffff 100%);
-  padding: 14px;
+  /* 暖色日落渐变（还原参考图顶部橙黄氛围） */
+  background:
+    radial-gradient(130% 90% at 12% 0%, #ffb36b 0%, rgba(255,179,107,0) 55%),
+    radial-gradient(120% 80% at 88% 6%, #ffd98a 0%, rgba(255,217,138,0) 50%),
+    linear-gradient(180deg, #ffdf9e 0%, #ffeed3 55%, #ffffff 100%);
+  padding: 14px 14px 26px;
 }
-.xuziran_mine_tools { display: flex; justify-content: flex-end; gap: 24px; margin-bottom: 20px; }
+.xuziran_mine_tools { display: flex; justify-content: flex-end; gap: 26px; margin-bottom: 18px; }
 .xuziran_tool {
   display: flex; flex-direction: column; align-items: center; gap: 4px;
-  font-size: 12px; color: #333; cursor: pointer;
+  font-size: 11px; color: #333; cursor: pointer; text-decoration: none;
 }
 .xuziran_tool a { color: #333; }
 
@@ -18,54 +22,56 @@
 .xuziran_user_row { display: flex; align-items: center; gap: 12px; }
 .xuziran_avatar {
   width: 56px; height: 56px; border-radius: 50%;
-  overflow: hidden;
+  overflow: hidden; border: 2px solid rgba(255,255,255,.9);
 }
 .xuziran_avatar img { width: 100%; height: 100%; object-fit: cover; }
 .xuziran_user_info { flex: 1; }
-.xuziran_user_name { font-size: 20px; font-weight: 700; color: #222; }
-.xuziran_user_stats { font-size: 13px; color: #999; margin-top: 4px; }
-.xuziran_user_stats span { margin: 0 4px; color: #ddd; }
+.xuziran_user_name { font-size: 21px; font-weight: 800; color: #1a1a1a; }
+.xuziran_user_stats { font-size: 13px; color: #8c6b4f; margin-top: 4px; }
+.xuziran_user_stats span { margin: 0 4px; color: #d8b894; }
 .xuziran_realname_btn {
-  background: #f4f5f7; border: none; padding: 6px 14px;
-  border-radius: 16px; font-size: 13px; color: #333; cursor: pointer;
+  background: rgba(255,255,255,.92); border: none; padding: 7px 14px;
+  border-radius: 17px; font-size: 13px; color: #333; cursor: pointer;
+  box-shadow: 0 2px 6px rgba(200,120,40,.12);
 }
 
 /* 钱包卡片 */
 .xuziran_wallet_card {
-  background: #fff; margin: 0 14px 10px; border-radius: 12px;
+  background: #fff; margin: 0 14px 10px; border-radius: 14px;
   padding: 18px 0; display: flex; align-items: center;
 }
-.xuziran_wallet_item { flex: 1; text-align: center; }
-.xuziran_wallet_num { font-size: 20px; font-weight: 700; color: #222; }
-.xuziran_wallet_label { font-size: 12px; color: #999; margin-top: 4px; }
-.xuziran_wallet_divider { width: 1px; height: 30px; background: #eee; }
+.xuziran_wallet_item { flex: 1; text-align: center; text-decoration: none; }
+.xuziran_wallet_num { font-size: 21px; font-weight: 800; color: #1a1a1a; }
+.xuziran_wallet_label { font-size: 12px; color: #666; margin-top: 5px; }
+.xuziran_wallet_divider { width: 1px; height: 30px; background: #f0f0f0; }
 
 /* 功能五宫格 */
 .xuziran_func_grid {
-  background: #fff; margin: 0 14px 10px; border-radius: 12px;
-  padding: 18px 0; display: flex;
+  background: #fff; margin: 0 14px 10px; border-radius: 14px;
+  padding: 16px 0; display: flex;
 }
 .xuziran_func_item {
-  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px;
-  font-size: 12px; color: #333; cursor: pointer;
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px;
+  font-size: 12px; color: #333; cursor: pointer; text-decoration: none;
 }
 .xuziran_func_icon {
-  width: 40px; height: 40px; border-radius: 10px;
-  display: flex; align-items: center; justify-content: center; font-size: 20px;
+  width: 42px; height: 42px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; font-size: 21px;
 }
 
-/* 分类tab */
+/* 分类tab：商业地产/求职/生活服务…（激活项带橙色弧形笔刷下划线） */
 .xuziran_mine_tabs {
-  display: flex; gap: 18px; padding: 4px 14px 12px;
-  overflow-x: auto;
+  display: flex; gap: 18px; padding: 6px 14px 14px;
+  overflow-x: auto; align-items: baseline;
 }
 .xuziran_mine_tab { font-size: 15px; color: #999; white-space: nowrap; cursor: pointer; }
 .xuziran_mine_tab.xuziran_active {
-  font-size: 17px; font-weight: 700; color: #222; position: relative;
+  font-size: 17px; font-weight: 800; color: #1a1a1a; position: relative;
 }
 .xuziran_mine_tab.xuziran_active::after {
-  content: ''; position: absolute; left: 0; bottom: -4px;
-  width: 24px; height: 3px; background: #ff6600; border-radius: 2px;
+  content: ''; position: absolute; left: -1px; right: -1px; bottom: -3px;
+  height: 5px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 5' preserveAspectRatio='none'><path d='M1 3.5 Q 15 1 30 3 T 59 2' fill='none' stroke='%23ff6600' stroke-width='2.4' stroke-linecap='round'/></svg>") no-repeat center / 100% 100%;
 }
 
 /* 简历banner */
@@ -104,28 +110,34 @@
 .xuziran_other_item:last-child { border-bottom: none; }
 .xuziran_other_item span:last-child { color: #ccc; font-size: 18px; }
 
-/* ---------- 商业地产：我的房源卡（还原真机） ---------- */
+/* ---------- 商业地产：我的房源卡（还原真机：4列两行 + 分隔线 + 橙色线性图标） ---------- */
 .xuziran_biz_panel { padding: 0 12px; }
 .xuziran_house_card {
-  background: #fff; border-radius: 14px; padding: 16px 14px;
+  background: #fff; border-radius: 14px; padding: 18px 14px;
   box-shadow: 0 2px 8px rgba(0,0,0,.04);
 }
-.xuziran_house_head { display: flex; align-items: center; gap: 6px; margin-bottom: 14px; }
-.xuziran_house_num { font-size: 20px; font-weight: 800; color: #222; }
+.xuziran_house_head { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.xuziran_house_num { font-size: 22px; font-weight: 800; color: #1a1a1a; }
 .xuziran_house_title { font-size: 14px; color: #333; font-weight: 600; }
-.xuziran_house_grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
-.xuziran_house_item {
-  display: flex; flex-direction: column; align-items: center; gap: 5px;
-  text-decoration: none; color: #444; font-size: 11px; text-align: center;
+.xuziran_house_grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 8px;
+  border-top: 1px solid #f5f5f5; padding-top: 18px;
 }
-.xuziran_house_item i { font-style: normal; font-size: 20px; }
+.xuziran_house_item {
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  text-decoration: none; color: #444; font-size: 12px; text-align: center;
+}
+.xuziran_house_item svg { width: 26px; height: 26px; }
 .xuziran_house_item:active { opacity: .7; }
 
-/* ---------- 猜你喜欢 ---------- */
+/* ---------- 猜你喜欢（激活项为橙色胶囊） ---------- */
 .xuziran_guess { margin-top: 14px; background: #fff; border-radius: 14px 14px 0 0; padding: 12px; }
-.xuziran_guess_tabs { display: flex; gap: 18px; margin-bottom: 12px; }
-.xuziran_guess_tab { font-size: 15px; color: #999; cursor: pointer; transition: color .2s ease; }
-.xuziran_guess_tab.xuziran_active { color: #ff6600; font-weight: 700; }
+.xuziran_guess_tabs { display: flex; gap: 10px; margin-bottom: 12px; align-items: center; }
+.xuziran_guess_tab { font-size: 14px; color: #999; cursor: pointer; transition: color .2s ease; padding: 4px 12px; }
+.xuziran_guess_tab.xuziran_active {
+  color: #ff6600; font-weight: 800;
+  background: #fff0e6; border-radius: 16px;
+}
 .xuziran_guess_grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
   transition: opacity .25s ease;

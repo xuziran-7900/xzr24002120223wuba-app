@@ -12,7 +12,8 @@
     try { user = JSON.parse(localStorage.getItem('xzr_user') || 'null'); } catch (e) {}
     const logged = !!(user && xuziranGetToken());
     if (nameEl) {
-      nameEl.textContent = logged ? user.nickname : '未登录用户';
+      /* 未登录时保留页面默认昵称（还原参考图），登录后显示真实昵称 */
+      if (logged) nameEl.textContent = user.nickname;
     }
     /* 登录/退出入口文案 */
     if (otherBox) {

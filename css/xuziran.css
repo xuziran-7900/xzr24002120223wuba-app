@@ -14,15 +14,16 @@ body {
   margin: 0 auto; background: #fff; position: relative;
   box-shadow: 0 0 18px rgba(0,0,0,.08);
 }
-/* 手机端自适应：真实手机屏幕（≤480px）全屏铺满，去掉手机框阴影与灰边 */
+/* 手机端自适应：真实手机屏幕（≤480px）全屏铺满，去掉手机框阴影与灰边
+   选择器加 body 前缀提高优先级，防止各页面 css 的 max-width:375px 覆盖导致手机端出现右侧空条 */
 @media (max-width: 480px) {
   body { background: #fff; }
-  .xuziran_page, .xuziran_detail_wrap {
-    max-width: 100%; box-shadow: none;
+  body .xuziran_page, body .xuziran_detail_wrap {
+    max-width: 100%; width: 100%; box-shadow: none;
   }
-  .xuziran_tabbar, .xuziran_detail_actionbar, .xuziran_city_panel,
-  .xuziran_admin_modal { max-width: 100%; }
-  .xuziran_backtop { right: 16px; }
+  body .xuziran_tabbar, body .xuziran_detail_actionbar, body .xuziran_city_panel,
+  body .xuziran_admin_modal, body .xuziran_admin_sidebar { max-width: 100%; }
+  body .xuziran_backtop { right: 16px; }
 }
 
 /* ---------- 顶部导航栏 ---------- */
@@ -112,6 +113,9 @@ body {
   line-height: 1;
 }
 .xuziran_publish_btn:active { transform: scale(.92); }
+/* 全能发（社区页）：相机图标+文字 竖排 */
+.xuziran_publish_btn svg { width: 20px; height: 20px; }
+.xuziran_publish_btn i { font-style: normal; font-size: 10px; letter-spacing: 1px; line-height: 1; }
 
 /* ---------- 信息流卡片（左图右文） ---------- */
 .xuziran_feed { background: #fff; }

@@ -89,8 +89,12 @@ function xuziranRenderTabbar(active, messageUnread) {
   ];
   const html = items.map(it => {
     if (it.publish) {
+      /* 社区页中间按钮为「全能发」（相机图标+文字），其余页为「发布」 */
+      const inner = active === 'category'
+        ? `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.2"/></svg><i>全能发</i>`
+        : it.label;
       return `<div class="xuziran_tabbar_publish">
-        <a class="xuziran_publish_btn" href="${it.href}" aria-label="发布">${it.label}</a>
+        <a class="xuziran_publish_btn" href="${it.href}" aria-label="${it.label}">${inner}</a>
       </div>`;
     }
     return `<a class="xuziran_tabbar_item ${it.key === active ? 'xuziran_active' : ''}" href="${it.href}" data-key="${it.key}">
