@@ -119,7 +119,18 @@
     listEl.className = isJobCat ? 'xuziran_job_list' : 'xuziran_feed_grid';
     listEl.innerHTML = shown.map(isJobCat ? jobCard : normalCard).join('');
     moreBtn.style.display = shown.length < allPosts.length ? 'block' : 'none';
-    document.getElementById('xuziran_list_empty').style.display = allPosts.length ? 'none' : 'block';
+    const emptyEl = document.getElementById('xuziran_list_empty');
+    emptyEl.style.display = allPosts.length ? 'none' : 'block';
+    /* 搜索无结果时在空状态下方展示"为你推荐"（还原真实58：搜不到也给内容看） */
+    if (!allPosts.length && kw) {
+      xzrApi.getPostList({ page: 1, size: 4 }).then(res => {
+        if (res.code === 0 && res.data.list.length) {
+          listEl.className = 'xuziran_feed_grid';
+          listEl.innerHTML = '<div class="xuziran_rec_title">为你推荐</div>' +
+            res.data.list.map(normalCard).join('');
+        }
+      });
+    }
   }
 
   /* 排序选项卡 */

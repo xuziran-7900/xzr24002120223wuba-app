@@ -213,8 +213,11 @@
     if (!kw) return getPostList({ page: page, size: size });
     try {
       const tables = ['houses', 'jobs', 'secondhand'];
+      /* 注意：or=() 内的值不能再手动 encodeURIComponent——fetch 会对整个 URL 统一编码一次，
+         二次编码会导致中文关键词匹配失败（PostgREST 收到的是编码串而非原文） */
+      kw = kw.replace(/[(),"\\']/g, '');
       const lists = await Promise.all(tables.map(async t => {
-        const orExpr = XZR_SEARCH_COLS[t].map(c => c + '.ilike.*' + encodeURIComponent(kw) + '*').join(',');
+        const orExpr = XZR_SEARCH_COLS[t].map(c => c + '.ilike.*' + kw + '*').join(',');
         const res = await xzrRequest('GET', XZR_TABLES[t] + '?select=' + XZR_TABLE_COLS[t] +
           '&status=eq.on&or=(' + orExpr + ')&limit=1000');
         const rows = await res.json();

@@ -125,3 +125,8 @@
   text-align: center; padding: 12px 0 20px; color: #999; font-size: 13px; cursor: pointer;
 }
 .xuziran_list_more:active { color: #ff6600; }
+/* 搜索无结果时的推荐标题 */
+.xuziran_rec_title {
+  grid-column: 1 / -1; font-size: 16px; font-weight: 700; color: #222;
+  padding: 6px 2px 10px;
+}
