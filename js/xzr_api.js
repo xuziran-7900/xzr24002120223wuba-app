@@ -86,7 +86,18 @@
   };
 
   /* ---------- 行数据 → 统一信息体 ---------- */
+  /* 指定房源/职位/商铺的真实配图（按内容精确匹配，未命中的走 post-N 轮换） */
+  const XZR_IMG_OVERRIDES = {
+    'houses-13': 'images/shop-1.jpg',
+    'houses-14': 'images/shop-2.jpg',
+    'jobs-13': 'images/shop-3.jpg',
+    'jobs-14': 'images/shop-4.jpg',
+    'secondhand-14': 'images/shop-5.jpg',
+    'houses-15': 'images/shop-6.jpg'
+  };
   function xzrImageOf(table, id) {
+    const uid = table + '-' + id;
+    if (XZR_IMG_OVERRIDES[uid]) return XZR_IMG_OVERRIDES[uid];
     const n = ((parseInt(id, 10) || 1) - 1) % 20 + 1;
     return 'images/post-' + n + '.jpg';
   }

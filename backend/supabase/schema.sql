@@ -95,8 +95,9 @@ INSERT INTO public.xzr_houses (id,title,district,layout,area_sqm,rent_month,cont
 INSERT INTO public.xzr_houses (id,title,district,layout,area_sqm,rent_month,contact,created_at) VALUES (1,'转让｜13年旺铺转让。客源稳定接受赚钱。','中山-友好广场','社区底商',100,10000,'房东张女士','2026-11-27T06:19:32.042625+00:00');
 INSERT INTO public.xzr_houses (id,title,district,layout,area_sqm,rent_month,contact,created_at) VALUES (2,'转让｜科创大厦南侧临停车场50平餐饮铺出租','中山-友好广场','商业街店铺',50,NULL,'管家小李','2026-11-27T06:19:32.315347+00:00');
 /* 2026-12-04 补充：写字楼类测试数据（保证"写字楼"等常用关键词可搜索到） */
-INSERT INTO public.xzr_houses (title,district,layout,area_sqm,rent_month,contact,status) VALUES ('星海广场写字楼出租 精装100平 拎包办公','沙河口-星海广场','开间',100,8000,'李经理','on');
-INSERT INTO public.xzr_houses (title,district,layout,area_sqm,rent_month,contact,status) VALUES ('青泥洼桥写字楼合租工位 适合初创团队','中山-青泥洼桥','工位',30,1500,'陈经理','on');
+INSERT INTO public.xzr_houses (title,district,layout,area_sqm,rent_month,contact,status) VALUES ('出租｜星海广场写字楼 精装100平拎包办公','沙河口-星海广场','开间',100,8000,'李经理','on');
+INSERT INTO public.xzr_houses (title,district,layout,area_sqm,rent_month,contact,status) VALUES ('出租｜青泥洼桥写字楼工位 合租适合初创团队','中山-青泥洼桥','工位',30,1500,'陈经理','on');
+INSERT INTO public.xzr_houses (title,district,layout,area_sqm,rent_month,contact,status) VALUES ('转让｜三八广场临街35㎡餐馆 紧邻学校医院','中山-三八广场','临街门面',35,4500,'孙女士','on');
 
 -- ---------- 测试数据：xzr_jobs（12 条） ----------
 INSERT INTO public.xzr_jobs (id,title,company,salary,job_type,district,contact,created_at) VALUES (1,'周末促销员','万达广场商户','150元/天','兼职','朝阳区','李经理 13800000001','2026-11-27T06:19:34.914717+00:00');
@@ -111,7 +112,7 @@ INSERT INTO public.xzr_jobs (id,title,company,salary,job_type,district,contact,c
 INSERT INTO public.xzr_jobs (id,title,company,salary,job_type,district,contact,created_at) VALUES (10,'外卖骑手 多劳多得 时间自由','美团大连站点','6000-9000元','全职','甘井子','刘站长 13440071234','2026-11-30T05:31:57.883601+00:00');
 INSERT INTO public.xzr_jobs (id,title,company,salary,job_type,district,contact,created_at) VALUES (11,'兼职传单派发 日结 当天结算','大连华臣影城','120元/天','兼职','中山区','张经理 13340084567','2026-11-30T05:31:57.883601+00:00');
 INSERT INTO public.xzr_jobs (id,title,company,salary,job_type,district,contact,created_at) VALUES (12,'少儿英语老师 周末双休 带薪培训','大连励步英语培训学校','5000-7000元','全职','高新园','王老师 13240097788','2026-11-30T05:31:57.883601+00:00');
-INSERT INTO public.xzr_jobs (title,company,salary,job_type,district,contact,status) VALUES ('写字楼保洁员 五险 双休','大连洁士物业','3500-4500元/月','全职','中山-人民路','王主管','on');
+INSERT INTO public.xzr_jobs (title,company,salary,job_type,district,contact,status) VALUES ('写字楼保洁员 五险 双休 周末休息','大连洁士物业','3500-4500元/月','全职','中山-人民路','王主管','on');
 INSERT INTO public.xzr_jobs (title,company,salary,job_type,district,contact,status) VALUES ('写字楼前台接待 形象好气质佳','大连鑫诚商贸','4000-5000元/月','全职','沙河口-西安路','刘经理','on');
 
 -- ---------- 测试数据：xzr_secondhand（12 条） ----------
@@ -127,7 +128,7 @@ INSERT INTO public.xzr_secondhand (id,title,category,price,item_condition,distri
 INSERT INTO public.xzr_secondhand (id,title,category,price,item_condition,district,contact,created_at) VALUES (10,'雅马哈电钢琴88键重锤 成色好','乐器图书',1800,'9成新','沙河口','林先生 15740129876','2026-11-30T05:31:57.883601+00:00');
 INSERT INTO public.xzr_secondhand (id,title,category,price,item_condition,district,contact,created_at) VALUES (11,'婴儿车 可坐可躺 轻便折叠','母婴用品',150,'9成新','中山区','陈女士 15640135566','2026-11-30T05:31:57.883601+00:00');
 INSERT INTO public.xzr_secondhand (id,title,category,price,item_condition,district,contact,created_at) VALUES (12,'山地自行车 美利达勇士500','运动户外',420,'8成新','高新园','小吴 15540147788','2026-11-30T05:31:57.883601+00:00');
-INSERT INTO public.xzr_secondhand (title,category,price,item_condition,district,contact,status) VALUES ('商铺写字楼转租 60平带装修 随时看房','商铺写字楼',2000,'九成新','中山-青泥洼桥','赵先生','on');
+INSERT INTO public.xzr_secondhand (title,category,price,item_condition,district,contact,status) VALUES ('转让｜商铺写字楼转租 60平带装修 随时看房','商铺写字楼',2000,'九成新','中山-青泥洼桥','赵先生','on');
 
 -- ---------- 测试数据：xzr_users（4 条） ----------
 INSERT INTO public.xzr_users (id,phone,password_hash,nickname,avatar,created_at) VALUES (1,'13800001234','8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92','搓汤圆的手艺人','images/avatars/avatar-me.jpg','2026-11-30T05:31:12.862683+00:00');
