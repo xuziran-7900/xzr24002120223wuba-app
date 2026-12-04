@@ -66,15 +66,28 @@
     if (res.code !== 0) { showError(res.message); drawCaptcha(); return; }
     // token 已由接口层写入 localStorage，登录态保持
     xuziranToast('登录成功');
-    /* 跳转目标页；600ms 后跳转，另有兜底：1.5s 内若仍在登录页则强制跳转，
-       避免个别浏览器环境下定时器/导航异常导致登录成功却不跳转 */
-    const goBack = function () { location.replace(back || 'mine.html'); };
+    /* 可视化跳转提示：页面上直接显示，便于确认脚本版本与跳转目标 */
+    const tip = document.createElement('div');
+    tip.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:9999;background:#1faa5c;color:#fff;' +
+      'padding:14px;font-size:15px;text-align:center;font-weight:600';
+    tip.textContent = '✓ 登录成功，正在跳转…';
+    document.body.appendChild(tip);
+    const target = back || 'mine.html';
+    const goBack = function () { location.replace(target); };
     setTimeout(goBack, 600);
+    /* 双重兜底：个别浏览器定时器/导航异常时强制离开登录页 */
     setTimeout(function () {
       if (location.pathname.indexOf('login.html') > -1) {
-        console.warn('登录跳转兜底触发');
+        tip.textContent = '✓ 登录成功，正在跳转到 ' + target + '（兜底）…';
         goBack();
       }
     }, 1500);
+    setTimeout(function () {
+      if (location.pathname.indexOf('login.html') > -1) {
+        tip.style.background = '#ff552e';
+        tip.textContent = '跳转异常！请按 Cmd+Shift+R 强制刷新后重试';
+        try { location.href = target; } catch (e) {}
+      }
+    }, 3000);
   });
 })();
