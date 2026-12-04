@@ -10,9 +10,15 @@
   function refresh() {
     let user = null;
     try { user = JSON.parse(localStorage.getItem('xzr_user') || 'null'); } catch (e) {}
-    const logged = !!(user && xuziranGetToken());
+    const logged = !!(user && xzrApi.getToken());
+    /* 未登录：整页只显示"去登录"空状态，不显示头像/昵称/钱包等任何内容 */
+    const content = document.getElementById('xuziran_mine_content');
+    const guest = document.getElementById('xuziran_mine_guest');
+    if (content && guest) {
+      content.style.display = logged ? '' : 'none';
+      guest.style.display = logged ? 'none' : '';
+    }
     if (nameEl) {
-      /* 未登录时保留页面默认昵称（还原参考图），登录后显示真实昵称 */
       if (logged) nameEl.textContent = user.nickname;
     }
     /* 登录/退出入口文案 */
@@ -43,7 +49,7 @@
     }
   }
   if (userRow) userRow.addEventListener('click', () => {
-    if (!xuziranGetToken()) location.href = 'login.html';
+    if (!xzrApi.getToken()) location.href = 'login.html';
   });
 
   /* ---------- 分类tab切换：商业地产/求职面板 ---------- */

@@ -11,6 +11,7 @@
 </head>
 <body data-tabbar-active="mine">
   <div class="xuziran_page">
+    <div id="xuziran_mine_content">
 
     <!-- 顶部工具 -->
     <header class="xuziran_mine_header">
@@ -172,6 +173,20 @@
         <span>›</span>
       </a>
     </section>
+
+    </div>
+
+    <!-- 未登录空状态：未登录时整个页面只显示登录引导 -->
+    <div id="xuziran_mine_guest" style="display:none">
+      <div class="xuziran_guest_box">
+        <div class="xuziran_guest_avatar">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#c0c4cc" stroke-width="1.8"><circle cx="12" cy="8.2" r="4.2"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        </div>
+        <div class="xuziran_guest_tip">登录后可查看钱包、收藏和发布的信息</div>
+        <a class="xuziran_guest_btn" href="login.html?back=mine.html">去登录</a>
+        <a class="xuziran_guest_reg" href="register.html">新用户注册 ›</a>
+      </div>
+    </div>
 
   </div>
 
