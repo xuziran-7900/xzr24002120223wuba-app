@@ -11,19 +11,32 @@
     let user = null;
     try { user = JSON.parse(localStorage.getItem('xzr_user') || 'null'); } catch (e) {}
     const logged = !!(user && xzrApi.getToken());
-    /* 未登录：整页只显示"去登录"空状态，不显示头像/昵称/钱包等任何内容 */
-    const content = document.getElementById('xuziran_mine_content');
-    const guest = document.getElementById('xuziran_mine_guest');
-    if (content && guest) {
-      content.style.display = logged ? '' : 'none';
-      guest.style.display = logged ? 'none' : '';
+    /* 未登录按真机（IMG_2292）还原：头像换成占位吉祥物 + "点击登录"，钱包/功能区照常展示 */
+    const statsEl = document.querySelector('.xuziran_user_stats');
+    const avatarEl = document.querySelector('.xuziran_avatar');
+    const realBtn = document.querySelector('.xuziran_realname_btn');
+    if (avatarEl) {
+      avatarEl.innerHTML = logged
+        ? '<img src="images/avatars/avatar-me.jpg" alt="用户头像">'
+        : '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#b9c4d4" stroke-width="1.8"><circle cx="12" cy="8.2" r="4.2"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>';
     }
-    if (nameEl) {
-      if (logged) {
-        nameEl.textContent = user.nickname;
-        /* 已登录后隐藏"去实名认证"入口 */
-        const realBtn = document.querySelector('.xuziran_realname_btn');
-        if (realBtn) realBtn.style.display = 'none';
+    if (nameEl) nameEl.textContent = logged ? user.nickname : '点击登录';
+    if (statsEl) statsEl.style.display = logged ? '' : 'none';
+    if (realBtn) realBtn.style.display = logged ? 'none' : '';
+    if (!logged) {
+      /* 未登录默认选中"求职"tab（还原真机默认态） */
+      const tabs = document.querySelectorAll('.xuziran_mine_tab');
+      let jobTab = null;
+      tabs.forEach(t => { if (t.dataset.panel === 'job' && !jobTab) jobTab = t; });
+      if (jobTab) {
+        tabs.forEach(t => t.classList.remove('xuziran_active'));
+        jobTab.classList.add('xuziran_active');
+        const biz = document.getElementById('xuziran_panel_biz');
+        const job = document.getElementById('xuziran_panel_job');
+        const jobFunc = document.querySelector('.xuziran_job_func');
+        if (biz) biz.style.display = 'none';
+        if (job) job.style.display = '';
+        if (jobFunc) jobFunc.style.display = '';
       }
     }
     /* 登录/退出入口文案 */

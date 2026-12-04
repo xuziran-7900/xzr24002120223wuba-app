@@ -94,7 +94,11 @@ function xuziranRenderTabbar(active, messageUnread) {
     { key: 'message',   label: '消息',   icon: ICONS.message,   href: 'message.html', badge: 'hi' },
     { key: 'mine',      label: '我的',   icon: ICONS.mine,      href: 'mine.html' }
   ];
-  const html = items.map(it => {
+  /* 未登录时最后一个tab按真机显示为"未登录"（还原IMG_2292参考图） */
+  let notLogged = false;
+  try { notLogged = !localStorage.getItem('xzr_token'); } catch (e) {}
+  const items2 = items.map(it => (notLogged && it.key === 'mine') ? Object.assign({}, it, { label: '未登录' }) : it);
+  const html = items2.map(it => {
     if (it.publish) {
       /* 社区页中间按钮为「全能发」（相机图标+文字），其余页为「发布」 */
       const inner = active === 'category'
