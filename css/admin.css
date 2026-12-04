@@ -19,7 +19,7 @@
 .xuziran_admin_section_title { font-size: 14px; font-weight: 600; padding: 4px 12px 8px; }
 .xuziran_admin_charts { padding: 6px 12px 12px; }
 .xuziran_chart_box {
-  background: #fff; border-radius: 10px; height: 200px; margin-bottom: 10px;
+  background: #fff; border-radius: 10px; height: 250px; margin-bottom: 10px;
   transition: opacity .3s ease;
 }
 

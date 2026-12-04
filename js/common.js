@@ -78,14 +78,21 @@ function xuziranToggleFav(id) {
   return f.includes(id);
 }
 
-/* ---------- 底部 TabBar ---------- */
+/* ---------- 底部 TabBar（图标全部为本文件内手写的内联 SVG，无任何第三方字体/图标库） ---------- */
 function xuziranRenderTabbar(active, messageUnread) {
+  /* 手绘线性图标：stroke 继承 currentColor，激活态自动变橙 */
+  const ICONS = {
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>',
+    community: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8"/><path d="M17.5 14.4c2 .7 3 2.4 3 5.1"/></svg>',
+    message: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16a1 1 0 0 1 1 1V17a1 1 0 0 1-1 1H9l-4.2 3.2a.5.5 0 0 1-.8-.4V6.5a1 1 0 0 1 1-1z"/><circle cx="9" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="13" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="17" cy="11.5" r="1" fill="currentColor" stroke="none"/></svg>',
+    mine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c0-4.1 3.4-6.5 7.5-6.5s7.5 2.4 7.5 6.5"/></svg>'
+  };
   const items = [
-    { key: 'index',    label: '推荐',   iconClass: 'icon-a-504362923', href: 'index.html' },
-    { key: 'category', label: '社区',   iconClass: 'icon-a-504362922', href: 'category.html' },
-    { key: 'publish',  label: '发布',   publish: true,                 href: 'publish.html' },
-    { key: 'message',   label: '消息',   iconClass: 'icon-a-504362920', href: 'message.html', badge: 'hi' },
-    { key: 'mine',      label: '我的',   iconClass: 'icon-a-504362921', href: 'mine.html' }
+    { key: 'index',    label: '推荐',   icon: ICONS.home,      href: 'index.html' },
+    { key: 'category', label: '社区',   icon: ICONS.community, href: 'category.html' },
+    { key: 'publish',  label: '发布',   publish: true,          href: 'publish.html' },
+    { key: 'message',   label: '消息',   icon: ICONS.message,   href: 'message.html', badge: 'hi' },
+    { key: 'mine',      label: '我的',   icon: ICONS.mine,      href: 'mine.html' }
   ];
   const html = items.map(it => {
     if (it.publish) {
@@ -99,7 +106,7 @@ function xuziranRenderTabbar(active, messageUnread) {
     }
     /* 消息tab固定显示红色 hi 气泡（还原参考图） */
     return `<a class="xuziran_tabbar_item ${it.key === active ? 'xuziran_active' : ''}" href="${it.href}" data-key="${it.key}">
-      <span class="iconfont ${it.iconClass}"></span>
+      <span class="xuziran_tabbar_icon">${it.icon}</span>
       <span class="xuziran_tabbar_label">${it.label}</span>
       ${it.badge ? `<span class="xuziran_tabbar_badge">${it.badge}</span>` : ''}
     </a>`;

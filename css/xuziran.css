@@ -1,9 +1,8 @@
 /* ============================================
- * xuziran.css · 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash
+ * xuziran.css · 徐子然 24002120223 · 2026-12-04 · GLM-5.3-Flash
  * 公共样式（姓名全拼命名）：顶栏、tabbar、信息流卡片、按钮、弹层、统一移动端画布
+ * 图标全部使用 common.js 内手写内联 SVG，不依赖任何第三方字体/图标库
  * ============================================ */
-
-@import url('iconfont.css');
 
 /* ---------- 移动端统一画布：375px 手机宽度居中（桌面浏览时两侧留灰） ---------- */
 body {
@@ -74,10 +73,11 @@ body {
   flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 1px; position: relative; text-decoration: none;
 }
-.xuziran_tabbar_item .iconfont {
-  font-size: 26px; color: #333; line-height: 1;
-  transition: color .2s ease;
+.xuziran_tabbar_item .xuziran_tabbar_icon {
+  width: 26px; height: 26px; display: flex; align-items: center; justify-content: center;
+  color: #333; transition: color .2s ease;
 }
+.xuziran_tabbar_item .xuziran_tabbar_icon svg { width: 24px; height: 24px; }
 
 /* 未读徽标呼吸动画（CSS3 animation） */
 .xuziran_tabbar_badge { animation: xzrBadgeBreath 1.5s ease-in-out infinite; }
@@ -88,7 +88,7 @@ body {
 .xuziran_tabbar_item .xuziran_tabbar_label {
   font-size: 10px; color: #999; line-height: 1; margin-top: 2px;
 }
-.xuziran_tabbar_item.xuziran_active .iconfont { color: #ff6600; }
+.xuziran_tabbar_item.xuziran_active .xuziran_tabbar_icon { color: #ff6600; }
 .xuziran_tabbar_item.xuziran_active .xuziran_tabbar_label { color: #ff6600; font-weight: 600; }
 .xuziran_tabbar_badge {
   position: absolute; top: 2px; left: calc(50% + 8px);

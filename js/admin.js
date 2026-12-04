@@ -1,8 +1,9 @@
 /* ============================================================
- * admin.js · 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash
+ * admin.js · 徐子然 24002120223 · 2026-12-04 · GLM-5.3-Flash
  * 后台管理：
  * 1. 鉴权拦截：页面加载校验 token，未登录跳转登录页
- * 2. 仪表盘：ECharts 本地库，图表数据来自统计接口（getStats）
+ * 2. 仪表盘：手写 Canvas 图表（柱状图/折线图/饼图，无第三方库），
+ *    图表数据来自统计接口（getStats）
  * 3. 实体管理：房产/招聘/二手/用户 4 个实体，各含列表、搜索、分页、增、改、删
  * 所有管理操作走 xzrApi.admin* 接口（未登录返回 401 统一拦截）
  * ============================================================ */
@@ -85,36 +86,146 @@
     $('xuziran_st_house').textContent = d.houseCount;
     $('xuziran_st_second').textContent = d.secondCount;
 
-    /* 柱状图：各分类信息数量 */
-    echarts.init($('xuziran_chart_cat')).setOption({
-      title: { text: '各分类信息数量', textStyle: { fontSize: 13 }, left: 10, top: 8 },
-      grid: { left: 50, right: 20, top: 45, bottom: 25 },
-      tooltip: {},
-      xAxis: { type: 'category', data: d.catCounts.map(c => c.name) },
-      yAxis: { type: 'value', minInterval: 1 },
-      series: [{ type: 'bar', data: d.catCounts.map(c => c.value), barWidth: 34, itemStyle: { color: '#ff6600', borderRadius: [4, 4, 0, 0] } }]
-    });
+    /* ---------- 手写 Canvas 图表（无第三方库） ---------- */
+    xzrBarChart($('xuziran_chart_cat'), '各分类信息数量', d.catCounts.map(c => c.name), d.catCounts.map(c => c.value));
+    xzrLineChart($('xuziran_chart_week'), '近7天新增信息', d.weekDays, d.weekCounts);
+    xzrPieChart($('xuziran_chart_dist'), '信息区域分布', d.districtData);
+  }
 
-    /* 折线图：近7天新增 */
-    echarts.init($('xuziran_chart_week')).setOption({
-      title: { text: '近7天新增信息', textStyle: { fontSize: 13 }, left: 10, top: 8 },
-      grid: { left: 40, right: 20, top: 45, bottom: 25 },
-      tooltip: { trigger: 'axis' },
-      xAxis: { type: 'category', data: d.weekDays },
-      yAxis: { type: 'value', minInterval: 1 },
-      series: [{ type: 'line', data: d.weekCounts, smooth: true, areaStyle: { opacity: .15 }, itemStyle: { color: '#ff6600' } }]
-    });
+  /* ---------- 3.5 自研图表绘制工具（Canvas 2D） ---------- */
+  /* 画布按容器宽度和 dpr 适配，返回 2D 上下文与逻辑尺寸 */
+  function xzrSetupCanvas(canvas, height) {
+    const cssW = canvas.parentNode.clientWidth || 340;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = cssW * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = cssW + 'px';
+    canvas.style.height = height + 'px';
+    canvas.style.display = 'block';
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    return { ctx: ctx, w: cssW, h: height };
+  }
+  const XZR_CHART_COLORS = ['#ff6600', '#3d90ff', '#27c26c', '#ffb400', '#a06bff', '#ff5b7f'];
 
-    /* 饼图：区域分布 */
-    echarts.init($('xuziran_chart_dist')).setOption({
-      title: { text: '信息区域分布', textStyle: { fontSize: 13 }, left: 10, top: 8 },
-      tooltip: {},
-      series: [{
-        type: 'pie', radius: ['32%', '62%'], center: ['50%', '58%'],
-        data: d.districtData,
-        label: { fontSize: 11 },
-        itemStyle: { borderRadius: 4 }
-      }]
+  /* 柱状图：标题 + 坐标轴 + 网格线 + 圆角柱 + 底部标签 */
+  function xzrBarChart(canvas, title, labels, values) {
+    const H = 240, { ctx, w } = xzrSetupCanvas(canvas, H);
+    ctx.font = '13px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillStyle = '#222'; ctx.textAlign = 'left';
+    ctx.fillText(title, 12, 20);
+    const left = 44, right = w - 16, top = 40, bottom = H - 30;
+    const maxV = Math.max.apply(null, values) || 1;
+    const yMax = Math.ceil(maxV * 1.2) || 1;
+    /* 横向网格 + y 轴刻度（整数） */
+    for (let i = 0; i <= 4; i++) {
+      const y = top + (bottom - top) * i / 4;
+      ctx.strokeStyle = '#eee'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
+      ctx.fillStyle = '#999'; ctx.font = '10px sans-serif'; ctx.textAlign = 'right';
+      ctx.fillText(String(Math.round(yMax * (4 - i) / 4)), left - 6, y + 3);
+    }
+    /* 坐标轴 */
+    ctx.strokeStyle = '#ccc';
+    ctx.beginPath(); ctx.moveTo(left, top); ctx.lineTo(left, bottom); ctx.lineTo(right, bottom); ctx.stroke();
+    /* 柱体（顶部圆角） */
+    const n = values.length, slot = (right - left) / n, bw = Math.min(34, slot * 0.55);
+    values.forEach((v, i) => {
+      const x = left + slot * i + (slot - bw) / 2;
+      const bh = (bottom - top) * v / yMax;
+      const y = bottom - bh, r = Math.min(4, bw / 2);
+      ctx.fillStyle = '#ff6600';
+      ctx.beginPath();
+      ctx.moveTo(x, bottom); ctx.lineTo(x, y + r);
+      ctx.arc(x + r, y + r, r, Math.PI, Math.PI * 1.5, false);
+      ctx.lineTo(x + bw - r, y); ctx.arc(x + bw - r, y + r, r, Math.PI * 1.5, 0, false);
+      ctx.lineTo(x + bw, bottom); ctx.closePath(); ctx.fill();
+      /* 数值 + 标签 */
+      ctx.fillStyle = '#ff6600'; ctx.textAlign = 'center'; ctx.font = '10px sans-serif';
+      if (v > 0) ctx.fillText(String(v), x + bw / 2, y - 5);
+      ctx.fillStyle = '#666';
+      const lb = String(labels[i]);
+      ctx.fillText(lb.length > 4 ? lb.slice(0, 4) : lb, x + bw / 2, bottom + 16);
+    });
+  }
+
+  /* 折线图：平滑曲线 + 渐变面积 + 数据点 */
+  function xzrLineChart(canvas, title, labels, values) {
+    const H = 240, { ctx, w } = xzrSetupCanvas(canvas, H);
+    ctx.font = '13px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillStyle = '#222'; ctx.textAlign = 'left';
+    ctx.fillText(title, 12, 20);
+    const left = 44, right = w - 16, top = 40, bottom = H - 30;
+    const maxV = Math.max.apply(null, values) || 1;
+    const yMax = Math.ceil(maxV * 1.2) || 1;
+    for (let i = 0; i <= 4; i++) {
+      const y = top + (bottom - top) * i / 4;
+      ctx.strokeStyle = '#eee'; ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke();
+      ctx.fillStyle = '#999'; ctx.font = '10px sans-serif'; ctx.textAlign = 'right';
+      ctx.fillText(String(Math.round(yMax * (4 - i) / 4)), left - 6, y + 3);
+    }
+    ctx.strokeStyle = '#ccc';
+    ctx.beginPath(); ctx.moveTo(left, top); ctx.lineTo(left, bottom); ctx.lineTo(right, bottom); ctx.stroke();
+    const n = values.length;
+    const px = i => left + (right - left) * i / Math.max(n - 1, 1);
+    const py = v => bottom - (bottom - top) * v / yMax;
+    /* 面积渐变（createLinearGradient） */
+    const grad = ctx.createLinearGradient(0, top, 0, bottom);
+    grad.addColorStop(0, 'rgba(255,102,0,.18)'); grad.addColorStop(1, 'rgba(255,102,0,0)');
+    ctx.beginPath();
+    ctx.moveTo(px(0), py(values[0]));
+    for (let i = 1; i < n; i++) {
+      const mx = (px(i - 1) + px(i)) / 2;
+      ctx.quadraticCurveTo(px(i - 1), py(values[i - 1]), mx, (py(values[i - 1]) + py(values[i])) / 2);
+    }
+    ctx.quadraticCurveTo(px(n - 1), py(values[n - 1]), px(n - 1), py(values[n - 1]));
+    ctx.lineTo(px(n - 1), bottom); ctx.lineTo(px(0), bottom); ctx.closePath();
+    ctx.fillStyle = grad; ctx.fill();
+    /* 曲线 */
+    ctx.beginPath();
+    ctx.moveTo(px(0), py(values[0]));
+    for (let i = 1; i < n; i++) {
+      const mx = (px(i - 1) + px(i)) / 2;
+      ctx.quadraticCurveTo(px(i - 1), py(values[i - 1]), mx, (py(values[i - 1]) + py(values[i])) / 2);
+    }
+    ctx.quadraticCurveTo(px(n - 1), py(values[n - 1]), px(n - 1), py(values[n - 1]));
+    ctx.strokeStyle = '#ff6600'; ctx.lineWidth = 2; ctx.stroke();
+    /* 数据点 + x 轴标签 */
+    values.forEach((v, i) => {
+      ctx.fillStyle = '#ff6600';
+      ctx.beginPath(); ctx.arc(px(i), py(v), 3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#666'; ctx.font = '10px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(String(labels[i]).slice(-5), px(i), bottom + 16);
+    });
+  }
+
+  /* 饼图：环形 + 图例（名称/数量/占比） */
+  function xzrPieChart(canvas, title, data) {
+    const H = 240, { ctx, w } = xzrSetupCanvas(canvas, H);
+    ctx.font = '13px -apple-system, "PingFang SC", sans-serif';
+    ctx.fillStyle = '#222'; ctx.textAlign = 'left';
+    ctx.fillText(title, 12, 20);
+    const total = data.reduce((s, it) => s + it.value, 0) || 1;
+    const cx = w * 0.32, cy = (H + 26) / 2, r1 = 30, r2 = 62;
+    let ang = -Math.PI / 2;
+    data.forEach((it, i) => {
+      const a = it.value / total * Math.PI * 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r2, ang + 0.02, ang + a - 0.02);
+      ctx.arc(cx, cy, r1, ang + a - 0.02, ang + 0.02, true);
+      ctx.closePath();
+      ctx.fillStyle = XZR_CHART_COLORS[i % XZR_CHART_COLORS.length];
+      ctx.fill();
+      ang += a;
+    });
+    /* 图例 */
+    const lx = w * 0.58;
+    data.forEach((it, i) => {
+      const ly = 56 + i * 22;
+      ctx.fillStyle = XZR_CHART_COLORS[i % XZR_CHART_COLORS.length];
+      ctx.fillRect(lx, ly - 8, 10, 10);
+      ctx.fillStyle = '#444'; ctx.font = '11px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText(String(it.name).slice(0, 6) + '  ' + it.value + ' (' + Math.round(it.value / total * 100) + '%)', lx + 16, ly + 1);
     });
   }
 
