@@ -78,9 +78,17 @@
   /* 单条信息卡片（图集 + 内容 + 操作栏） */
   function cardHtml(p, idx) {
     const f = typeFields(p);
-    const img2 = 'images/post-' + ((parseInt(p.uid.split('-')[1], 10) || idx) % 20 + 1) + '.jpg';
-    const img3 = 'images/post-' + ((parseInt(p.uid.split('-')[1], 10) + 7) % 20 + 1) + '.jpg';
-    const imgs = p.table === 'houses' ? [p.image, img2, img3] : [p.image, img2];
+    /* 图集：真实商铺照（shop-N）走 shop 组图；其余走 post-N 轮换组图（置顶原图卡不变） */
+    let imgs;
+    if (p.image && p.image.indexOf('images/shop-') === 0) {
+      const self = parseInt(p.image.replace(/\D/g, ''), 10) || 1;
+      const others = [1, 2, 3, 4, 5, 6].filter(x => x !== self);
+      imgs = [p.image].concat(others.slice(0, p.table === 'houses' ? 4 : 3).map(x => 'images/shop-' + x + '.jpg'));
+    } else {
+      const img2 = 'images/post-' + ((parseInt(p.uid.split('-')[1], 10) || idx) % 20 + 1) + '.jpg';
+      const img3 = 'images/post-' + ((parseInt(p.uid.split('-')[1], 10) + 7) % 20 + 1) + '.jpg';
+      imgs = p.table === 'houses' ? [p.image, img2, img3] : [p.image, img2];
+    }
     return `
       <section class="xuziran_dcard" data-uid="${p.uid}">
         <div class="xuziran_detail_gallery">
