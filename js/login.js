@@ -38,8 +38,14 @@
   canvas.addEventListener('click', drawCaptcha);
 
   /* 注册页跳转过来时预填手机号 */
+  const back = new URLSearchParams(location.search).get('back') || '';
   const prePhone = new URLSearchParams(location.search).get('phone');
   if (prePhone) $('xuziran_login_phone').value = prePhone;
+  /* 从后台跳转而来：预填演示管理员账号，输完验证码点登录即可进后台 */
+  if (back.includes('admin')) {
+    $('xuziran_login_phone').value = '13800001234';
+    $('xuziran_login_pwd').value = '123456';
+  }
 
   /* ---------- 2. 表单校验 + 登录接口 ---------- */
   function showError(msg) {
