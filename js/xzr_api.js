@@ -21,12 +21,30 @@
     'Content-Type': 'application/json'
   };
 
-  /* ---------- 底层请求：PostgREST ---------- */
+  /* ---------- 底层请求：PostgREST（带超时控制 + GET自动重试，弱网/SSL抖动时快速失败重连，避免页面长时间卡骨架屏） ---------- */
   function xzrRequest(method, path, options) {
     options = options || {};
     const conf = { method: method, headers: Object.assign({}, HEADERS, options.headers || {}) };
     if (options.body !== undefined) conf.body = JSON.stringify(options.body);
-    return fetch(BASE + path, conf);
+    /* GET 幂等可安全重试；POST/PATCH/DELETE 默认不重试，防止重复写入 */
+    const tries = options.retries !== undefined ? options.retries : (method === 'GET' ? 2 : 0);
+    function attempt(n) {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, options.timeout || 8000) : null;
+      if (ctrl) conf.signal = ctrl.signal;
+      return fetch(BASE + path, conf).then(function (res) {
+        if (timer) clearTimeout(timer);
+        return res;
+      }).catch(function (err) {
+        if (timer) clearTimeout(timer);
+        const msg = (err && err.name === 'AbortError') ? '请求超时' : (err && err.message ? err.message : '网络错误');
+        if (n > 0) {
+          return new Promise(function (r) { setTimeout(r, n === tries ? 300 : 800); }).then(function () { return attempt(n - 1); });
+        }
+        throw new Error(msg);
+      });
+    }
+    return attempt(tries);
   }
 
   function xzrOk(data, message) {

@@ -69,7 +69,7 @@
     const pinned = [p1, p2].filter(p => p && p.code === 0).map(p => p.data);
     const list = res.code === 0 ? res.data.list : [];
     if (!pinned.length && !list.length) {
-      box.innerHTML = '<div class="xuziran_empty" style="grid-column:1/-1">加载失败，请刷新重试</div>';
+      box.innerHTML = '<div class="xuziran_empty" style="grid-column:1/-1;cursor:pointer" onclick="location.reload()">加载失败，点击重试</div>';
       return;
     }
     box.innerHTML = pinned.concat(list).slice(0, 8).map(renderCard).join('');
