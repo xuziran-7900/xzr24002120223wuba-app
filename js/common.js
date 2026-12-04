@@ -1,7 +1,7 @@
 /* ============================================
  * xuziran-common.js · 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash
  * 公共脚本：图标库、底部 tabbar（中间发布）、toast、fetch、收藏、城市弹层
- * 注意：需通过 http://localhost 访问（fetch 跨文件协议限制），勿用 file:// 直接打开
+ * 注意：双击 index.html 即可直接打开（数据走 Supabase 云端接口，支持 file:// 协议）；start.command 为可选的本地服务器方式
  * ============================================ */
 
 /* ---------- SVG 图标库 ---------- */
@@ -179,14 +179,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const back = location.pathname.split('/').pop() + location.search;
     location.replace('login.html?back=' + encodeURIComponent(back));
     return;
-  }
-  /* file:// 直开检测：浏览器会拦截接口请求，必须用本地服务器打开 */
-  if (location.protocol === 'file:') {
-    const tip = document.createElement('div');
-    tip.style.cssText = 'position:sticky;top:0;z-index:9999;background:#ff552e;color:#fff;' +
-      'padding:10px 14px;font-size:13px;line-height:1.6;text-align:center';
-    tip.innerHTML = '检测到直接双击打开了文件，数据接口无法加载。<br>请关闭本页，双击项目里的 <b>start.command</b> 打开。';
-    document.body.insertBefore(tip, document.body.firstChild);
   }
   const activeKey = document.body.dataset.tabbarActive;
   if (activeKey) {

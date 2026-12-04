@@ -37,7 +37,8 @@ python3 -m http.server 8765
 http://localhost:8765/index.html
 ```
 
-> 注意：必须通过 http://localhost 访问（接口需要 http 环境），不要用 file:// 直接打开。
+> 注意：**双击 index.html 即可直接打开使用**（数据全部走 Supabase 云端接口，支持 file:// 协议直开）。
+> 也可用下方本地服务器方式访问，两种方式效果一致。
 > 演示账号：`13800001234` / 密码 `123456`（后台管理与发布需登录）。
 
 ## 四、目录结构
