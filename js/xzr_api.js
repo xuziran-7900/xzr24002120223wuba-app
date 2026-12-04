@@ -107,9 +107,9 @@
   }
 
   const XZR_TABLE_COLS = {
-    houses: 'id,title,district,layout,area_sqm,rent_month,contact,created_at',
-    jobs: 'id,title,company,salary,job_type,district,contact,created_at',
-    secondhand: 'id,title,category,price,item_condition,district,contact,created_at'
+    houses: 'id,title,district,layout,area_sqm,rent_month,contact,status,created_at',
+    jobs: 'id,title,company,salary,job_type,district,contact,status,created_at',
+    secondhand: 'id,title,category,price,item_condition,district,contact,status,created_at'
   };
 
   /* ---------- 会话级缓存：同参数请求5分钟内直接复用（加速返回/翻页，后台增删改会清除） ---------- */
@@ -146,7 +146,7 @@
          避免每次拉 3×1000 行导致页面加载缓慢 */
       const need = Math.min(page * size, 1000);
       const lists = await Promise.all(tables.map(async t => {
-        const res = await xzrRequest('GET', XZR_TABLES[t] + '?select=' + XZR_TABLE_COLS[t] + '&order=created_at.desc&limit=' + need);
+        const res = await xzrRequest('GET', XZR_TABLES[t] + '?select=' + XZR_TABLE_COLS[t] + '&status=eq.on&order=created_at.desc&limit=' + need);
         const rows = await res.json();
         return (Array.isArray(rows) ? rows : []).map(r => xzrRowToPost(t, r));
       }));
@@ -171,7 +171,10 @@
       for (const t of targets) {
         const res = await xzrRequest('GET', XZR_TABLES[t] + '?select=' + XZR_TABLE_COLS[t] + '&id=eq.' + encodeURIComponent(p.id));
         const rows = await res.json();
-        if (Array.isArray(rows) && rows.length) return xzrOk(xzrRowToPost(t, rows[0]));
+        if (Array.isArray(rows) && rows.length) {
+          if (rows[0].status === 'off') return xzrErr(404, '该信息已下架');
+          return xzrOk(xzrRowToPost(t, rows[0]));
+        }
       }
       return xzrErr(404, '信息不存在');
     } catch (e) {
@@ -195,7 +198,7 @@
       const lists = await Promise.all(tables.map(async t => {
         const orExpr = XZR_SEARCH_COLS[t].map(c => c + '.ilike.*' + encodeURIComponent(kw) + '*').join(',');
         const res = await xzrRequest('GET', XZR_TABLES[t] + '?select=' + XZR_TABLE_COLS[t] +
-          '&or=(' + orExpr + ')&limit=1000');
+          '&status=eq.on&or=(' + orExpr + ')&limit=1000');
         const rows = await res.json();
         return (Array.isArray(rows) ? rows : []).map(r => xzrRowToPost(t, r));
       }));

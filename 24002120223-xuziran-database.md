@@ -28,6 +28,7 @@ xzr_users（用户）1 ──▶ 登录 / 注册 / 个人中心
 | area_sqm | numeric | 可空 | 面积（㎡） |
 | rent_month | integer | 可空 | 月租金（元） |
 | contact | text | 可空 | 联系人/电话（详情页、打电话） |
+| status | text | NOT NULL default 'on' | 上架状态：on=上架中（移动端可见）/ off=已下架（移动端隐藏，后台可重新上架） |
 | created_at | timestamptz | default now() | 发布时间（排序、近7天图表） |
 
 ### xzr_jobs（招聘信息，12 条测试数据）
@@ -41,6 +42,7 @@ xzr_users（用户）1 ──▶ 登录 / 注册 / 个人中心
 | job_type | text | 可空 | 全职/兼职 |
 | district | text | 可空 | 工作区域 |
 | contact | text | 可空 | 联系方式 |
+| status | text | NOT NULL default 'on' | 上架状态：on/off（后台可下架与重新上架） |
 | created_at | timestamptz | default now() | 发布时间 |
 
 ### xzr_secondhand（二手物品，12 条测试数据）
@@ -54,6 +56,7 @@ xzr_users（用户）1 ──▶ 登录 / 注册 / 个人中心
 | item_condition | text | 可空 | 成色（95新） |
 | district | text | 可空 | 所在区域 |
 | contact | text | 可空 | 联系方式 |
+| status | text | NOT NULL default 'on' | 上架状态：on/off（后台可下架与重新上架） |
 | created_at | timestamptz | default now() | 发布时间 |
 
 ### xzr_users（用户，1 条测试账号）

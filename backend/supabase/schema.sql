@@ -13,6 +13,7 @@ create table if not exists public.xzr_houses (
   area_sqm numeric,
   rent_month integer,
   contact text,
+  status text not null default 'on',
   created_at timestamptz default now()
 );
 
@@ -24,6 +25,7 @@ create table if not exists public.xzr_jobs (
   job_type text,
   district text,
   contact text,
+  status text not null default 'on',
   created_at timestamptz default now()
 );
 
@@ -35,6 +37,7 @@ create table if not exists public.xzr_secondhand (
   item_condition text,
   district text,
   contact text,
+  status text not null default 'on',
   created_at timestamptz default now()
 );
 

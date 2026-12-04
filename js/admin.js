@@ -57,38 +57,41 @@
   const ENTITIES = {
     houses: {
       label: '房产',
-      cols: [['id', 'ID'], ['title', '标题'], ['district', '区域'], ['layout', '户型'], ['area_sqm', '面积㎡'], ['rent_month', '月租'], ['contact', '联系方式']],
+      cols: [['id', 'ID'], ['title', '标题'], ['district', '区域'], ['layout', '户型'], ['area_sqm', '面积㎡'], ['rent_month', '月租'], ['contact', '联系方式'], ['status', '状态']],
       form: [
         { key: 'title', label: '标题', required: true },
         { key: 'district', label: '区域', required: true },
         { key: 'layout', label: '户型（如 2室1厅）' },
         { key: 'area_sqm', label: '面积（㎡）', type: 'number' },
         { key: 'rent_month', label: '月租金（元）', type: 'number' },
-        { key: 'contact', label: '联系方式' }
+        { key: 'contact', label: '联系方式' },
+        { key: 'status', label: '上架状态', type: 'select', options: [['on', '上架中（移动端可见）'], ['off', '已下架（移动端隐藏）']] }
       ]
     },
     jobs: {
       label: '招聘',
-      cols: [['id', 'ID'], ['title', '职位'], ['company', '公司'], ['salary', '薪资'], ['job_type', '类型'], ['district', '区域'], ['contact', '联系方式']],
+      cols: [['id', 'ID'], ['title', '职位'], ['company', '公司'], ['salary', '薪资'], ['job_type', '类型'], ['district', '区域'], ['contact', '联系方式'], ['status', '状态']],
       form: [
         { key: 'title', label: '职位名称', required: true },
         { key: 'company', label: '公司名称', required: true },
         { key: 'salary', label: '薪资（如 3000-5000元）' },
         { key: 'job_type', label: '类型（全职/兼职）' },
         { key: 'district', label: '区域' },
-        { key: 'contact', label: '联系方式' }
+        { key: 'contact', label: '联系方式' },
+        { key: 'status', label: '上架状态', type: 'select', options: [['on', '上架中（移动端可见）'], ['off', '已下架（移动端隐藏）']] }
       ]
     },
     secondhand: {
       label: '二手',
-      cols: [['id', 'ID'], ['title', '标题'], ['category', '分类'], ['price', '价格'], ['item_condition', '成色'], ['district', '区域'], ['contact', '联系方式']],
+      cols: [['id', 'ID'], ['title', '标题'], ['category', '分类'], ['price', '价格'], ['item_condition', '成色'], ['district', '区域'], ['contact', '联系方式'], ['status', '状态']],
       form: [
         { key: 'title', label: '标题', required: true },
         { key: 'category', label: '分类' },
         { key: 'price', label: '价格（元）', type: 'number' },
         { key: 'item_condition', label: '成色（如 95新）' },
         { key: 'district', label: '区域' },
-        { key: 'contact', label: '联系方式' }
+        { key: 'contact', label: '联系方式' },
+        { key: 'status', label: '上架状态', type: 'select', options: [['on', '上架中（移动端可见）'], ['off', '已下架（移动端隐藏）']] }
       ]
     },
     users: {
@@ -321,6 +324,9 @@
     if (col === 'created_at') v = (v || '').slice(0, 10);
     if (col === 'password_hash') v = '***';
     if (col === 'id') return '#' + xzrEsc(v);
+    if (col === 'status') return v === 'off'
+      ? '<span class="xuziran_st_off">已下架</span>'
+      : '<span class="xuziran_st_on">上架中</span>';
     return (v == null || v === '') ? '-' : xzrEsc(v);
   }
 
@@ -339,9 +345,13 @@
     } else {
       tbody.innerHTML = rows.map(r => {
         const tds = ENTITIES[entity].cols.map(c => `<td>${cellText(c[0], r)}</td>`).join('');
+        const stBtn = r.status === 'off'
+          ? '<button class="xuziran_op_up" data-act="up">重新上架</button>'
+          : '<button class="xuziran_op_down" data-act="down">下架</button>';
         return `<tr data-id="${r.id}">${tds}
           <td class="xuziran_td_ops">
             <button class="xuziran_op_edit" data-act="edit">编辑</button>
+            ${stBtn}
             <button class="xuziran_op_del" data-act="del">删除</button>
           </td>
         </tr>`;
@@ -379,6 +389,14 @@
       if (res.code !== 0) return xzrToast(res.message);
       xzrToast('删除成功');
       loadList(); loadStats();
+    } else if (btn.dataset.act === 'down' || btn.dataset.act === 'up') {
+      /* 下架 / 重新上架：只改 status，不删数据，移动端实时同步 */
+      const to = btn.dataset.act === 'down' ? 'off' : 'on';
+      const res = await xzrApi.adminUpdate(entity, id, { status: to });
+      if (res.code === 401) return location.replace('login.html?back=admin.html');
+      if (res.code !== 0) return xzrToast(res.message);
+      xzrToast(to === 'off' ? '已下架，移动端不再显示' : '已重新上架，移动端恢复显示');
+      loadList();
     } else if (btn.dataset.act === 'edit') {
       openModal(id);
     }
@@ -386,6 +404,17 @@
 
   /* ---------- 7. 新增 / 编辑（居中模态对话框） ---------- */
   function fieldHtml(f, value) {
+    if (f.type === 'select') {
+      const opts = f.options.map(o => {
+        const sel = (value == null ? o[0] === 'on' : value === o[0]) ? ' selected' : '';
+        return `<option value="${o[0]}"${sel}>${o[1]}</option>`;
+      }).join('');
+      return `
+        <div class="xuziran_modal_field">
+          <label>${f.label}</label>
+          <select data-key="${f.key}">${opts}</select>
+        </div>`;
+    }
     return `
       <div class="xuziran_modal_field">
         <label>${f.label}${f.required ? ' *' : ''}</label>
@@ -422,7 +451,7 @@
   $('xuziran_admin_add').addEventListener('click', () => openModal(null));
 
   $('xuziran_modal_save').addEventListener('click', async () => {
-    const inputs = document.querySelectorAll('#xuziran_modal_fields input');
+    const inputs = document.querySelectorAll('#xuziran_modal_fields input, #xuziran_modal_fields select');
     const row = {};
     for (const inp of inputs) row[inp.dataset.key] = inp.value.trim();
     for (const f of ENTITIES[entity].form) {

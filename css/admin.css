@@ -173,6 +173,18 @@ body {
 .xuziran_op_edit:hover { background: var(--xzr_orange); color: #fff; }
 .xuziran_op_del { color: #e5484d; border: 1px solid #ffd6d4; background: #fff; }
 .xuziran_op_del:hover { background: #e5484d; color: #fff; }
+/* 下架 / 重新上架 */
+.xuziran_op_down { color: #8a6d00; border: 1px solid #ffe7a3; background: #fff; }
+.xuziran_op_down:hover { background: #f5a623; color: #fff; border-color: #f5a623; }
+.xuziran_op_up { color: #1faa5c; border: 1px solid #bfe8d2; background: #fff; }
+.xuziran_op_up:hover { background: #1faa5c; color: #fff; border-color: #1faa5c; }
+/* 状态徽标 */
+.xuziran_st_on, .xuziran_st_off {
+  display: inline-block; padding: 2px 10px; border-radius: 10px;
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.xuziran_st_on { background: #e6f7ee; color: #1faa5c; }
+.xuziran_st_off { background: #fff1e3; color: #c76a00; }
 .xuziran_admin_empty { text-align: center !important; padding: 46px 0 !important; color: #98a2b3; font-size: 13px; }
 
 /* ---------- 分页 ---------- */
@@ -214,6 +226,11 @@ body {
   transition: border-color .15s ease, box-shadow .15s ease;
 }
 .xuziran_modal_field input:focus { border-color: var(--xzr_orange); box-shadow: 0 0 0 3px rgba(255,85,46,.12); }
+.xuziran_modal_field select {
+  width: 100%; padding: 9px 12px; border: 1px solid #ddd; border-radius: 8px;
+  font-size: 14px; background: #fff; outline: none;
+}
+.xuziran_modal_field select:focus { border-color: var(--xzr_orange); box-shadow: 0 0 0 3px rgba(255,85,46,.12); }
 .xuziran_admin_modal_btns { display: flex; gap: 12px; margin-top: 20px; }
 .xuziran_admin_modal_btns button { flex: 1; height: 40px; border-radius: 8px; font-size: 14px; transition: filter .15s ease; }
 .xuziran_admin_modal_btns button:hover { filter: brightness(1.03); }
