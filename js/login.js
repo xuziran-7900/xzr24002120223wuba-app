@@ -66,9 +66,15 @@
     if (res.code !== 0) { showError(res.message); drawCaptcha(); return; }
     // token 已由接口层写入 localStorage，登录态保持
     xuziranToast('登录成功');
-    setTimeout(() => {
-      const back = new URLSearchParams(location.search).get('back');
-      location.href = back || 'mine.html';
-    }, 800);
+    /* 跳转目标页；600ms 后跳转，另有兜底：1.5s 内若仍在登录页则强制跳转，
+       避免个别浏览器环境下定时器/导航异常导致登录成功却不跳转 */
+    const goBack = function () { location.replace(back || 'mine.html'); };
+    setTimeout(goBack, 600);
+    setTimeout(function () {
+      if (location.pathname.indexOf('login.html') > -1) {
+        console.warn('登录跳转兜底触发');
+        goBack();
+      }
+    }, 1500);
   });
 })();
