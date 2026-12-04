@@ -174,6 +174,12 @@ function xuziranRenderFeedItem(p) {
 
 /* ---------- DOMContentLoaded 通用初始化 ---------- */
 document.addEventListener('DOMContentLoaded', function () {
+  /* 未登录访问限制：标记 data-require-login="1" 的页面必须登录后才能查看 */
+  if (document.body.dataset.requireLogin === '1' && !(window.xzrApi && xzrApi.getToken())) {
+    const back = location.pathname.split('/').pop() + location.search;
+    location.replace('login.html?back=' + encodeURIComponent(back));
+    return;
+  }
   /* file:// 直开检测：浏览器会拦截接口请求，必须用本地服务器打开 */
   if (location.protocol === 'file:') {
     const tip = document.createElement('div');

@@ -179,7 +179,12 @@
     }
   }
 
-  /* ---------- 接口3：搜索（关键词过滤 + 分页） ---------- */
+  /* ---------- 接口3：搜索（关键词过滤 + 分页，按表扩展搜索列） ---------- */
+  const XZR_SEARCH_COLS = {
+    houses: ['title', 'district', 'layout'],
+    jobs: ['title', 'company', 'job_type', 'district'],
+    secondhand: ['title', 'category', 'district']
+  };
   async function searchPosts(kw, page, size) {
     kw = (kw || '').trim();
     page = Math.max(1, parseInt(page, 10) || 1);
@@ -188,8 +193,9 @@
     try {
       const tables = ['houses', 'jobs', 'secondhand'];
       const lists = await Promise.all(tables.map(async t => {
+        const orExpr = XZR_SEARCH_COLS[t].map(c => c + '.ilike.*' + encodeURIComponent(kw) + '*').join(',');
         const res = await xzrRequest('GET', XZR_TABLES[t] + '?select=' + XZR_TABLE_COLS[t] +
-          '&or=(title.ilike.*' + encodeURIComponent(kw) + '*,district.ilike.*' + encodeURIComponent(kw) + '*)&limit=1000');
+          '&or=(' + orExpr + ')&limit=1000');
         const rows = await res.json();
         return (Array.isArray(rows) ? rows : []).map(r => xzrRowToPost(t, r));
       }));
@@ -257,8 +263,19 @@
     const size = parseInt(opt.size, 10) || 6;
     const kw = (opt.kw || '').trim();
     try {
+      /* 每实体按自身列搜索（users 表无 title，按手机号/昵称搜，修复后台搜索不到的问题） */
+      const XZR_ADMIN_SEARCH_COLS = {
+        houses: ['title', 'district', 'contact'],
+        jobs: ['title', 'company', 'district'],
+        secondhand: ['title', 'category', 'district'],
+        users: ['phone', 'nickname']
+      };
       let query = table + '?select=*';
-      if (kw) query += '&title.ilike.*' + encodeURIComponent(kw) + '*';
+      if (kw) {
+        const orExpr = (XZR_ADMIN_SEARCH_COLS[entity] || ['title'])
+          .map(c => c + '.ilike.*' + encodeURIComponent(kw) + '*').join(',');
+        query += '&or=(' + orExpr + ')';
+      }
       const head = await xzrRequest('GET', query.replace('select=*', 'select=id') + '&limit=1000');
       const allRows = await head.json();
       const total = Array.isArray(allRows) ? allRows.length : 0;
