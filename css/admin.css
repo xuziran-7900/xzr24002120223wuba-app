@@ -1,111 +1,234 @@
 /* ============================================================
- * admin.css · 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash
- * 后台管理：概览卡片、ECharts 图表容器、实体选项卡、列表、分页、弹层
+ * admin.css · 徐子然 24002120223 · 2026-12-04 · GLM-5.3-Flash
+ * 后台管理（PC端独立管理后台，不依赖 xuziran.css 移动画布）：
+ * 左侧固定深色侧边栏 + 顶栏 + 统计卡片 + Canvas图表卡片
+ * + 全宽数据表格（斑马纹/悬停高亮）+ 分页 + 居中模态对话框 + Toast
  * ============================================================ */
 
-.xuziran_admin_page { background: #f4f5f7; min-height: 100vh; padding-bottom: 30px; }
-
-/* ---------- 概览卡片 ---------- */
-.xuziran_admin_overview {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 12px;
+:root {
+  --xzr_orange: #ff552e;        /* 项目主题橙 */
+  --xzr_orange_deep: #e8431c;
+  --xzr_side_bg1: #1f2a36;      /* 侧边栏深色 */
+  --xzr_side_bg2: #18212b;
+  --xzr_text: #1f2937;
+  --xzr_text_sub: #6b7280;
+  --xzr_line: #eef0f3;
 }
+
+html, body { height: 100%; }
+body {
+  min-width: 1100px;            /* PC 端整体最小宽度 */
+  background: #f0f2f5;
+  color: var(--xzr_text);
+  font-size: 14px;
+  display: flex;
+  align-items: stretch;
+}
+
+/* ---------- 左侧固定侧边栏 ---------- */
+.xuziran_side {
+  width: 224px; flex-shrink: 0;
+  background: linear-gradient(180deg, var(--xzr_side_bg1), var(--xzr_side_bg2));
+  color: #aeb8c4;
+  display: flex; flex-direction: column;
+  position: sticky; top: 0; height: 100vh;
+}
+.xuziran_side_logo {
+  display: flex; align-items: center; gap: 10px;
+  padding: 20px 16px 18px; border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.xuziran_side_mark {
+  width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+  background: linear-gradient(135deg, #ff7a45, var(--xzr_orange));
+  color: #fff; font-size: 17px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.xuziran_side_logo_name { font-size: 14px; font-weight: 700; color: #fff; line-height: 1.35; }
+.xuziran_side_logo_sub { font-size: 11px; color: #7c8794; letter-spacing: .5px; }
+
+.xuziran_side_nav { flex: 1; padding: 14px 12px; overflow-y: auto; }
+.xuziran_side_item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; margin-bottom: 6px; border-radius: 8px;
+  font-size: 14px; color: #aeb8c4; cursor: pointer; white-space: nowrap;
+  transition: background .2s ease, color .2s ease;
+}
+.xuziran_side_item svg { width: 17px; height: 17px; flex-shrink: 0; }
+.xuziran_side_item:hover { background: rgba(255,255,255,.07); color: #fff; }
+.xuziran_side_item.xuziran_active {
+  background: linear-gradient(135deg, #ff7a45, var(--xzr_orange));
+  color: #fff; font-weight: 600;
+  box-shadow: 0 6px 14px rgba(255,85,46,.35);
+}
+
+.xuziran_side_foot { padding: 16px 16px; border-top: 1px solid rgba(255,255,255,.08); }
+.xuziran_side_logout {
+  display: flex; align-items: center; gap: 8px;
+  color: #c6cfda; font-size: 13px; cursor: pointer; transition: color .2s ease;
+}
+.xuziran_side_logout svg { width: 15px; height: 15px; }
+.xuziran_side_logout:hover { color: #fff; }
+.xuziran_side_copy { font-size: 11px; color: #5f6b78; margin-top: 12px; }
+
+/* ---------- 右侧主区：顶栏 + 内容 ---------- */
+.xuziran_main { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 100vh; }
+.xuziran_topbar {
+  height: 60px; flex-shrink: 0;
+  background: #fff; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 26px; box-shadow: 0 1px 4px rgba(15,23,42,.06);
+  position: sticky; top: 0; z-index: 10;
+}
+.xuziran_topbar_title { font-size: 17px; font-weight: 700; }
+.xuziran_topbar_right { display: flex; align-items: center; gap: 16px; }
+.xuziran_topbar_admin { display: flex; align-items: center; gap: 7px; color: var(--xzr_text_sub); font-size: 13px; }
+.xuziran_topbar_admin svg { width: 16px; height: 16px; color: var(--xzr_orange); }
+.xuziran_topbar_logout {
+  height: 32px; padding: 0 16px; border-radius: 16px;
+  border: 1px solid #ffd2c4; background: #fff7f4; color: var(--xzr_orange);
+  font-size: 13px; transition: background .2s ease, color .2s ease;
+}
+.xuziran_topbar_logout:hover { background: var(--xzr_orange); color: #fff; }
+
+.xuziran_content { padding: 22px 26px 30px; flex: 1; }
+
+/* ---------- 视图切换 ---------- */
+.xuziran_view { display: none; }
+.xuziran_view.xuziran_active { display: block; animation: xzrViewIn .25s ease; }
+@keyframes xzrViewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 统计卡片 ---------- */
+.xuziran_admin_overview { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
 .xuziran_ao_card {
-  background: #fff; border-radius: 10px; padding: 14px 4px; text-align: center;
+  background: #fff; border-radius: 12px; padding: 20px 22px;
+  box-shadow: 0 1px 4px rgba(15,23,42,.06);
+  position: relative; overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease;
 }
-.xuziran_ao_num { font-size: 20px; font-weight: 700; color: #ff6600; }
-.xuziran_ao_label { font-size: 11px; color: #999; margin-top: 4px; }
+.xuziran_ao_card:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(15,23,42,.1); }
+.xuziran_ao_card::after {
+  content: ''; position: absolute; right: -18px; top: -18px;
+  width: 64px; height: 64px; border-radius: 50%; background: rgba(255,85,46,.07);
+}
+.xuziran_ao_num { font-size: 30px; font-weight: 800; color: var(--xzr_orange); line-height: 1.1; }
+.xuziran_ao_label { font-size: 13px; color: var(--xzr_text_sub); margin-top: 8px; }
 
-/* ---------- 图表区 ---------- */
-.xuziran_admin_section_title { font-size: 14px; font-weight: 600; padding: 4px 12px 8px; }
-.xuziran_admin_charts { padding: 6px 12px 12px; }
-.xuziran_chart_box {
-  background: #fff; border-radius: 10px; height: 250px; margin-bottom: 10px;
-  transition: opacity .3s ease;
+/* ---------- 图表卡片（Canvas 无内边距，绘制区自适应卡宽） ---------- */
+.xuziran_admin_charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.xuziran_chart_card {
+  background: #fff; border-radius: 12px; overflow: hidden; min-height: 246px;
+  box-shadow: 0 1px 4px rgba(15,23,42,.06);
 }
-
-/* ---------- 实体选项卡 ---------- */
-.xuziran_admin_tabs {
-  display: flex; background: #fff; margin: 0 12px; border-radius: 10px; overflow: hidden;
-}
-.xuziran_admin_tab {
-  flex: 1; text-align: center; padding: 11px 0; font-size: 13px; color: #555; cursor: pointer;
-  transition: color .2s ease, background .2s ease;
-}
-.xuziran_admin_tab.xuziran_active { color: #fff; background: #ff6600; font-weight: 600; }
+.xuziran_chart_wide { grid-column: 1 / -1; }
 
 /* ---------- 工具栏（搜索 + 新增） ---------- */
-.xuziran_admin_toolbar { display: flex; gap: 8px; padding: 10px 12px; }
+.xuziran_admin_toolbar { display: flex; gap: 12px; margin-bottom: 14px; }
 .xuziran_admin_searchbox {
-  flex: 1; display: flex; align-items: center; gap: 6px;
-  background: #fff; border-radius: 18px; padding: 0 12px; height: 36px;
+  flex: 1; max-width: 420px; display: flex; align-items: center; gap: 8px;
+  background: #fff; border: 1px solid var(--xzr_line); border-radius: 8px;
+  padding: 0 14px; height: 38px; transition: border-color .2s ease, box-shadow .2s ease;
 }
-.xuziran_admin_searchbox input { flex: 1; border: none; font-size: 13px; background: transparent; }
+.xuziran_admin_searchbox:focus-within { border-color: var(--xzr_orange); box-shadow: 0 0 0 3px rgba(255,85,46,.1); }
+.xuziran_admin_searchbox svg { width: 15px; height: 15px; flex-shrink: 0; }
+.xuziran_admin_searchbox input { flex: 1; font-size: 13px; background: transparent; color: var(--xzr_text); }
+.xuziran_btn_ghost {
+  height: 38px; padding: 0 20px; border-radius: 8px;
+  border: 1px solid #ffd2c4; background: #fff7f4; color: var(--xzr_orange);
+  font-size: 13px; transition: background .2s ease, color .2s ease;
+}
+.xuziran_btn_ghost:hover { background: var(--xzr_orange); color: #fff; }
 .xuziran_admin_add_btn {
-  background: linear-gradient(135deg, #ff7a45, #ff552e); color: #fff; border: none;
-  border-radius: 18px; padding: 0 14px; font-size: 13px; height: 36px; cursor: pointer;
+  height: 38px; padding: 0 20px; border-radius: 8px;
+  background: linear-gradient(135deg, #ff7a45, var(--xzr_orange));
+  color: #fff; font-size: 13px; font-weight: 600;
+  box-shadow: 0 4px 10px rgba(255,85,46,.3); transition: filter .2s ease;
 }
+.xuziran_admin_add_btn:hover { filter: brightness(1.06); }
 
-/* ---------- 列表 ---------- */
-.xuziran_admin_list { margin: 0 12px; background: #fff; border-radius: 10px; overflow: hidden; }
-.xuziran_admin_row {
-  padding: 12px; border-bottom: 1px solid #f0f0f0;
+/* ---------- 全宽数据表格 ---------- */
+.xuziran_admin_card {
+  background: #fff; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 1px 4px rgba(15,23,42,.06);
 }
-.xuziran_admin_row:last-child { border-bottom: none; }
-.xuziran_row_top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.xuziran_row_title { font-size: 14px; font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.xuziran_row_id { font-size: 11px; color: #bbb; flex-shrink: 0; }
-.xuziran_row_meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: #888; margin-top: 6px; }
-.xuziran_admin_ops { display: flex; gap: 8px; margin-top: 8px; }
-.xuziran_admin_ops button {
-  font-size: 12px; padding: 4px 12px; border-radius: 4px; border: 1px solid #f0f0f0;
-  background: #fff; color: #333; cursor: pointer; transition: opacity .2s ease;
+.xuziran_admin_table { width: 100%; }
+.xuziran_admin_table thead th {
+  background: #f7f8fa; color: #667085; font-size: 12px; font-weight: 600; text-align: left;
+  padding: 12px 16px; border-bottom: 1px solid var(--xzr_line); white-space: nowrap;
 }
-.xuziran_admin_ops button:active { opacity: .7; }
-.xuziran_admin_ops .xuziran_op_edit { color: #ff6600; border-color: #ffcf9e; }
-.xuziran_admin_ops .xuziran_op_del { color: #ff3b30; border-color: #ffd0cc; }
-.xuziran_admin_empty { text-align: center; padding: 40px 0; color: #999; font-size: 13px; }
+.xuziran_admin_table thead th.xuziran_th_ops { text-align: right; }
+.xuziran_admin_table tbody td {
+  padding: 12px 16px; font-size: 13px; color: #374151;
+  border-bottom: 1px solid #f3f4f6; white-space: nowrap;
+  max-width: 260px; overflow: hidden; text-overflow: ellipsis;
+}
+.xuziran_admin_table tbody tr:nth-child(even) { background: #fafbfc; }  /* 斑马纹 */
+.xuziran_admin_table tbody tr { transition: background .15s ease; }
+.xuziran_admin_table tbody tr:hover { background: #fff4ef; }            /* 悬停高亮 */
+.xuziran_admin_table tbody tr:last-child td { border-bottom: none; }
+.xuziran_admin_table tbody td.xuziran_td_ops { text-align: right; }
+.xuziran_td_ops button {
+  font-size: 12px; padding: 5px 14px; border-radius: 6px; margin-left: 8px;
+  transition: background .15s ease, color .15s ease;
+}
+.xuziran_op_edit { color: var(--xzr_orange); border: 1px solid #ffd2c4; background: #fff; }
+.xuziran_op_edit:hover { background: var(--xzr_orange); color: #fff; }
+.xuziran_op_del { color: #e5484d; border: 1px solid #ffd6d4; background: #fff; }
+.xuziran_op_del:hover { background: #e5484d; color: #fff; }
+.xuziran_admin_empty { text-align: center !important; padding: 46px 0 !important; color: #98a2b3; font-size: 13px; }
 
 /* ---------- 分页 ---------- */
-.xuziran_admin_pager {
-  display: flex; align-items: center; justify-content: center; gap: 14px; padding: 14px 0;
-}
+.xuziran_admin_pager { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 18px 0 4px; }
 .xuziran_admin_pager button {
-  font-size: 12px; padding: 6px 12px; border-radius: 14px; border: 1px solid #e0e0e0;
-  background: #fff; color: #333; cursor: pointer;
+  height: 32px; padding: 0 16px; border-radius: 8px;
+  border: 1px solid var(--xzr_line); background: #fff; color: #374151; font-size: 13px;
+  transition: border-color .15s ease, color .15s ease;
 }
-.xuziran_admin_pager button:disabled { color: #ccc; border-color: #eee; }
-.xuziran_pg_info { font-size: 12px; color: #666; }
+.xuziran_admin_pager button:hover:not(:disabled) { border-color: var(--xzr_orange); color: var(--xzr_orange); }
+.xuziran_admin_pager button:disabled { color: #c2c9d2; border-color: #eceff2; cursor: not-allowed; }
+.xuziran_pg_info { font-size: 13px; color: var(--xzr_text_sub); }
 
-/* ---------- 新增/编辑弹层 ---------- */
+/* ---------- 遮罩 + 居中模态对话框（PC样式） ---------- */
 .xuziran_mask {
-  position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 100;
+  position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 100;
   opacity: 0; pointer-events: none; transition: opacity .25s ease;
 }
 .xuziran_mask.xuziran_show { opacity: 1; pointer-events: auto; }
 .xuziran_admin_modal {
-  position: fixed; left: 50%; bottom: 0; transform: translate(-50%, 100%);
-  width: 100%; max-width: 375px; background: #fff;
-  border-radius: 16px 16px 0 0; z-index: 101; padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
-  transition: transform .3s cubic-bezier(.22,.61,.36,1);
+  position: fixed; left: 50%; top: 50%;
+  width: 560px; max-height: 82vh; overflow: auto;
+  background: #fff; border-radius: 14px; padding: 22px 24px 20px;
+  box-shadow: 0 20px 50px rgba(15,23,42,.25);
+  opacity: 0; pointer-events: none;
+  transform: translate(-50%, -46%) scale(.96);
+  transition: opacity .25s ease, transform .25s cubic-bezier(.22,.61,.36,1);
 }
-.xuziran_admin_modal.xuziran_show { transform: translate(-50%, 0); }
-.xuziran_admin_modal_title { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
-.xuziran_modal_field { margin-bottom: 10px; }
-.xuziran_modal_field label { display: block; font-size: 12px; color: #888; margin-bottom: 4px; }
+.xuziran_admin_modal.xuziran_show { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+.xuziran_admin_modal_head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.xuziran_admin_modal_title { font-size: 16px; font-weight: 700; }
+.xuziran_modal_close { font-size: 22px; color: #98a2b3; line-height: 1; transition: color .15s ease; }
+.xuziran_modal_close:hover { color: #374151; }
+.xuziran_modal_fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+.xuziran_modal_field label { display: block; font-size: 12px; color: #667085; margin-bottom: 6px; }
 .xuziran_modal_field input {
-  width: 100%; height: 38px; border: 1px solid #e5e5e5; border-radius: 8px; padding: 0 10px; font-size: 13px;
+  width: 100%; height: 38px; border: 1px solid #e3e6ea; border-radius: 8px;
+  padding: 0 12px; font-size: 13px; color: var(--xzr_text);
+  transition: border-color .15s ease, box-shadow .15s ease;
 }
-.xuziran_admin_modal_btns { display: flex; gap: 10px; margin-top: 14px; }
-.xuziran_admin_modal_btns button {
-  flex: 1; height: 40px; border-radius: 20px; font-size: 14px; border: none; cursor: pointer;
+.xuziran_modal_field input:focus { border-color: var(--xzr_orange); box-shadow: 0 0 0 3px rgba(255,85,46,.12); }
+.xuziran_admin_modal_btns { display: flex; gap: 12px; margin-top: 20px; }
+.xuziran_admin_modal_btns button { flex: 1; height: 40px; border-radius: 8px; font-size: 14px; transition: filter .15s ease; }
+.xuziran_admin_modal_btns button:hover { filter: brightness(1.03); }
+.xuziran_admin_modal_btns #xuziran_modal_cancel { background: #f2f3f5; color: #374151; }
+.xuziran_admin_modal_btns #xuziran_modal_save {
+  background: linear-gradient(135deg, #ff7a45, var(--xzr_orange)); color: #fff; font-weight: 600;
 }
-.xuziran_admin_modal_btns #xuziran_modal_cancel { background: #f2f3f5; color: #333; }
-.xuziran_admin_modal_btns #xuziran_modal_save { background: linear-gradient(135deg, #ff7a45, #ff552e); color: #fff; }
 
-/* ---------- 登出按钮 ---------- */
-.xuziran_admin_logout { color: #999; font-size: 13px; }
-
-/* 手机端自适应：≤480px 全屏铺满 */
-@media (max-width: 480px) {
-  .xuziran_admin_modal { max-width: 100%; }
+/* ---------- Toast（后台独立实现，不依赖 common.js） ---------- */
+.xuziran_admin_toast {
+  position: fixed; left: 50%; top: 38px; transform: translate(-50%, -16px);
+  background: rgba(31,42,54,.92); color: #fff; font-size: 13px;
+  padding: 10px 22px; border-radius: 8px; z-index: 200;
+  opacity: 0; pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+  box-shadow: 0 8px 20px rgba(15,23,42,.25);
 }
+.xuziran_admin_toast.xuziran_show { opacity: 1; transform: translate(-50%, 0); }

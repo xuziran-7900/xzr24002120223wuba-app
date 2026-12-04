@@ -1,83 +1,131 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<!-- 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash · 后台管理（鉴权拦截 + 4实体CRUD + ECharts仪表盘） -->
+<!-- 徐子然 24002120223 · 2026-12-04 · GLM-5.3-Flash · 后台管理（PC端独立管理后台：左侧固定侧边栏 + 顶栏 + 数据仪表盘 + 4实体CRUD表格） -->
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>后台管理 - 58同城 - 徐子然 24002120223</title>
   <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/xuziran.css">
   <link rel="stylesheet" href="css/admin.css">
 </head>
-<body class="xuziran_no_tabbar">
-  <div class="xuziran_page xuziran_admin_page">
+<body>
 
-    <header class="xuziran_nav">
-      <a class="xuziran_nav_back" href="mine.html">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
-      </a>
-      <div class="xuziran_nav_title" style="flex:1;text-align:center">后台管理</div>
-      <a class="xuziran_nav_right xuziran_admin_logout" id="xuziran_admin_logout">退出</a>
-    </header>
+  <!-- 左侧固定侧边栏（深色） -->
+  <aside class="xuziran_side">
+    <div class="xuziran_side_logo">
+      <span class="xuziran_side_mark">58</span>
+      <div class="xuziran_side_logo_text">
+        <div class="xuziran_side_logo_name">58同城 · 后台管理系统</div>
+        <div class="xuziran_side_logo_sub">Admin Console</div>
+      </div>
+    </div>
 
-    <!-- 仪表盘统计卡片（统计接口真实数据） -->
-    <section class="xuziran_admin_overview" id="xuziran_admin_overview">
-      <div class="xuziran_ao_card"><div class="xuziran_ao_num" id="xuziran_st_total">-</div><div class="xuziran_ao_label">信息总量</div></div>
-      <div class="xuziran_ao_card"><div class="xuziran_ao_num" id="xuziran_st_users">-</div><div class="xuziran_ao_label">注册用户</div></div>
-      <div class="xuziran_ao_card"><div class="xuziran_ao_num" id="xuziran_st_house">-</div><div class="xuziran_ao_label">房产信息</div></div>
-      <div class="xuziran_ao_card"><div class="xuziran_ao_num" id="xuziran_st_second">-</div><div class="xuziran_ao_label">二手信息</div></div>
-    </section>
-
-    <!-- 仪表盘图表（ECharts · 本地库 · 统计接口驱动） -->
-    <section class="xuziran_admin_charts">
-      <div class="xuziran_admin_section_title">数据仪表盘</div>
-      <div class="xuziran_chart_box"><canvas id="xuziran_chart_cat"></canvas></div>
-      <div class="xuziran_chart_box"><canvas id="xuziran_chart_week"></canvas></div>
-      <div class="xuziran_chart_box"><canvas id="xuziran_chart_dist"></canvas></div>
-    </section>
-
-    <!-- 实体管理选项卡 -->
-    <nav class="xuziran_admin_tabs" id="xuziran_admin_tabs">
-      <span class="xuziran_admin_tab xuziran_active" data-entity="houses">房产</span>
-      <span class="xuziran_admin_tab" data-entity="jobs">招聘</span>
-      <span class="xuziran_admin_tab" data-entity="secondhand">二手</span>
-      <span class="xuziran_admin_tab" data-entity="users">用户</span>
+    <nav class="xuziran_side_nav" id="xuziran_side_nav">
+      <span class="xuziran_side_item xuziran_active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="4.5" height="9" rx="1"/><rect x="9.75" y="7" width="4.5" height="14" rx="1"/><rect x="16.5" y="3" width="4.5" height="18" rx="1"/></svg>
+        数据仪表盘
+      </span>
+      <span class="xuziran_side_item" data-view="houses">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+        房产管理
+      </span>
+      <span class="xuziran_side_item" data-view="jobs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7.5" width="18" height="13" rx="2"/><path d="M9 7.5V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2M3 12.5h18"/></svg>
+        招聘管理
+      </span>
+      <span class="xuziran_side_item" data-view="secondhand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+        二手管理
+      </span>
+      <span class="xuziran_side_item" data-view="users">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M15.5 5a3.5 3.5 0 0 1 0 6.4M17.5 14.3c2.4.9 4 2.9 4 5.7"/></svg>
+        用户管理
+      </span>
     </nav>
 
-    <!-- 搜索 + 新增 -->
-    <section class="xuziran_admin_toolbar">
-      <div class="xuziran_admin_searchbox">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="text" id="xuziran_admin_kw" placeholder="按标题/手机号搜索">
+    <div class="xuziran_side_foot">
+      <span class="xuziran_side_logout" id="xuziran_admin_logout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        退出登录
+      </span>
+      <div class="xuziran_side_copy">徐子然 24002120223 · 三级项目</div>
+    </div>
+  </aside>
+
+  <!-- 右侧主区域：顶栏 + 内容区 -->
+  <main class="xuziran_main">
+    <header class="xuziran_topbar">
+      <div class="xuziran_topbar_title" id="xuziran_topbar_title">数据仪表盘</div>
+      <div class="xuziran_topbar_right">
+        <span class="xuziran_topbar_admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+          <span id="xuziran_admin_name">管理员</span>
+        </span>
+        <button class="xuziran_topbar_logout" id="xuziran_topbar_logout">退 出</button>
       </div>
-      <button class="xuziran_admin_add_btn" id="xuziran_admin_add">+ 新增</button>
-    </section>
+    </header>
 
-    <!-- 列表 -->
-    <section class="xuziran_admin_list" id="xuziran_admin_list"></section>
+    <div class="xuziran_content">
 
-    <!-- 分页 -->
-    <section class="xuziran_admin_pager" id="xuziran_admin_pager">
-      <button id="xuziran_pg_prev">‹ 上一页</button>
-      <span id="xuziran_pg_info">-/-</span>
-      <button id="xuziran_pg_next">下一页 ›</button>
-    </section>
-  </div>
+      <!-- 视图：数据仪表盘（统计卡片 + 手写Canvas图表） -->
+      <section class="xuziran_view xuziran_active" id="xuziran_view_dashboard">
+        <div class="xuziran_admin_overview" id="xuziran_admin_overview">
+          <div class="xuziran_ao_card"><div class="xuziran_ao_num" id="xuziran_st_total">-</div><div class="xuziran_ao_label">信息总量</div></div>
+          <div class="xuziran_ao_card"><div class="xuziran_ao_num" id="xuziran_st_users">-</div><div class="xuziran_ao_label">注册用户</div></div>
+          <div class="xuziran_ao_card"><div class="xuziran_ao_num" id="xuziran_st_house">-</div><div class="xuziran_ao_label">房产信息</div></div>
+          <div class="xuziran_ao_card"><div class="xuziran_ao_num" id="xuziran_st_second">-</div><div class="xuziran_ao_label">二手信息</div></div>
+        </div>
+        <div class="xuziran_admin_charts">
+          <div class="xuziran_chart_card xuziran_chart_wide"><canvas id="xuziran_chart_cat"></canvas></div>
+          <div class="xuziran_chart_card"><canvas id="xuziran_chart_week"></canvas></div>
+          <div class="xuziran_chart_card"><canvas id="xuziran_chart_dist"></canvas></div>
+        </div>
+      </section>
 
-  <!-- 新增/编辑弹层 -->
+      <!-- 视图：实体管理（4实体共用表格骨架，切换实体时重绘表头与数据） -->
+      <section class="xuziran_view" id="xuziran_view_manage">
+        <div class="xuziran_admin_toolbar">
+          <div class="xuziran_admin_searchbox">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#98a2b3" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="text" id="xuziran_admin_kw" placeholder="按标题 / 手机号搜索">
+          </div>
+          <button class="xuziran_btn_ghost" id="xuziran_admin_search">搜索</button>
+          <button class="xuziran_admin_add_btn" id="xuziran_admin_add">＋ 新增</button>
+        </div>
+
+        <div class="xuziran_admin_card">
+          <table class="xuziran_admin_table">
+            <thead id="xuziran_table_head"></thead>
+            <tbody id="xuziran_admin_list"></tbody>
+          </table>
+        </div>
+
+        <div class="xuziran_admin_pager" id="xuziran_admin_pager">
+          <button id="xuziran_pg_prev">‹ 上一页</button>
+          <span id="xuziran_pg_info">- / -</span>
+          <button id="xuziran_pg_next">下一页 ›</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 新增/编辑 居中模态对话框 -->
   <div class="xuziran_mask" id="xuziran_admin_mask"></div>
   <div class="xuziran_admin_modal" id="xuziran_admin_modal">
-    <div class="xuziran_admin_modal_title" id="xuziran_modal_title">新增</div>
-    <div id="xuziran_modal_fields"></div>
+    <div class="xuziran_admin_modal_head">
+      <div class="xuziran_admin_modal_title" id="xuziran_modal_title">新增</div>
+      <button class="xuziran_modal_close" id="xuziran_modal_close">×</button>
+    </div>
+    <div class="xuziran_modal_fields" id="xuziran_modal_fields"></div>
     <div class="xuziran_admin_modal_btns">
-      <button id="xuziran_modal_cancel">取消</button>
-      <button id="xuziran_modal_save">保存</button>
+      <button id="xuziran_modal_cancel">取 消</button>
+      <button id="xuziran_modal_save">保 存</button>
     </div>
   </div>
 
-  <script src="js/xzr_config.js?v=9"></script>
-  <script src="js/xzr_api.js?v=9"></script>
-  <script src="js/common.js?v=9"></script>
-  <script src="js/admin.js?v=9"></script>
+  <script src="js/xzr_config.js?v=10"></script>
+  <script src="js/xzr_api.js?v=10"></script>
+  <script src="js/admin.js?v=10"></script>
 </body>
 </html>
