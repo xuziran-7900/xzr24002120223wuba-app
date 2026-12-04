@@ -19,7 +19,12 @@
       guest.style.display = logged ? 'none' : '';
     }
     if (nameEl) {
-      if (logged) nameEl.textContent = user.nickname;
+      if (logged) {
+        nameEl.textContent = user.nickname;
+        /* 已登录后隐藏"去实名认证"入口 */
+        const realBtn = document.querySelector('.xuziran_realname_btn');
+        if (realBtn) realBtn.style.display = 'none';
+      }
     }
     /* 登录/退出入口文案 */
     if (otherBox) {
@@ -29,7 +34,7 @@
         loginItem.onclick = function (e) {
           if (logged) {
             e.preventDefault();
-            xuziranApi.logout();
+            xzrApi.logout();
             xuziranToast('已退出登录');
             setTimeout(refresh, 500);
           }
