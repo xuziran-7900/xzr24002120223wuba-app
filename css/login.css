@@ -1,19 +1,39 @@
 /* ============================================
  * login.css · 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash
- * 登录/注册页
+ * 登录/注册页（整页暖色渐变铺满 + 表单卡片垂直居中）
  * ============================================ */
+/* 登录/注册专属背景：暖橙渐变铺满整个视口，消除四周灰白空带 */
+body:has(#xuziran_login_page),
+body:has(#xuziran_register_page) {
+  background: linear-gradient(180deg, #ffefe2 0%, #ffe7d3 42%, #fff7f0 100%);
+  min-height: 100vh;
+}
+body:has(#xuziran_login_page) .xuziran_page,
+body:has(#xuziran_register_page) .xuziran_page {
+  background: transparent; box-shadow: none;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 28px 0 20px; box-sizing: border-box;
+}
 .xuziran_login_logo {
-  width: 80px; height: 80px; border-radius: 20px; margin: 60px auto 10px;
-  background: var(--xuziran-orange, #ff6600); color: #fff;
+  width: 80px; height: 80px; border-radius: 20px; margin: 0 auto 10px;
+  background: linear-gradient(160deg, #ff7a1a, #ff552e); color: #fff;
   font-size: 36px; font-weight: 800;
   display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 20px rgba(255, 85, 46, .30);
 }
-.xuziran_login_slogan { text-align: center; color: var(--xuziran-muted); font-size: 13px; margin-bottom: 40px; }
-.xuziran_login_form { padding: 0 24px; }
+.xuziran_login_slogan { text-align: center; color: #9a6a4a; font-size: 13px; margin-bottom: 26px; }
+/* 表单做成白色圆角卡片，与渐变背景分层 */
+.xuziran_login_form {
+  margin: 0 22px; padding: 22px 18px 10px;
+  background: #fff; border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(214, 116, 61, .18);
+}
 .xuziran_login_form input {
-  width: 100%; height: 44px; border: 1px solid var(--xuziran-line); border-radius: 22px;
-  padding: 0 16px; font-size: 14px; margin-bottom: 12px; background: #fff;
+  width: 100%; height: 44px; border: 1px solid #f0e2d6; border-radius: 22px;
+  padding: 0 16px; font-size: 14px; margin-bottom: 12px;
+  background: #faf7f4; transition: border-color .2s ease, background .2s ease;
 }
+.xuziran_login_form input:focus { border-color: #ff6600; background: #fff; outline: none; }
 .xuziran_login_code { display: flex; gap: 10px; align-items: center; }
 .xuziran_login_code input { flex: 1; }
 .xuziran_captcha { border-radius: 10px; cursor: pointer; transition: transform .2s ease; }
@@ -21,6 +41,18 @@
 .xuziran_form_error { color: #e64d3d; font-size: 12px; min-height: 18px; margin: -4px 0 4px 8px; }
 .xuziran_login_links { text-align: center; margin-top: 18px; font-size: 13px; }
 .xuziran_login_links a { color: #ff6600; text-decoration: none; }
-.xuziran_login_links span { color: #ddd; margin: 0 10px; }
-.xuziran_login_tip { text-align: center; color: #999; font-size: 12px; margin-top: 14px; }
-.xuziran_login_agreement { text-align: center; color: var(--xuziran-muted); font-size: 11px; margin-top: 20px; }
+.xuziran_login_links span { color: #e8cdb8; margin: 0 10px; }
+.xuziran_login_tip { text-align: center; color: #b08d72; font-size: 12px; margin-top: 14px; }
+.xuziran_login_agreement { text-align: center; color: #c2a186; font-size: 11px; margin-top: 16px; }
+/* 登录/注册页页脚融入渐变背景 */
+body:has(#xuziran_login_page) .xuziran_footer,
+body:has(#xuziran_register_page) .xuziran_footer {
+  background: transparent; border-top: none; margin-top: 18px;
+}
+body:has(#xuziran_login_page) .xuziran_footer_brand,
+body:has(#xuziran_register_page) .xuziran_footer_brand { color: #9a6a4a; }
+/* 真机（≤480px）同样保持渐变铺满与居中 */
+@media (max-width: 480px) {
+  body:has(#xuziran_login_page) .xuziran_page,
+  body:has(#xuziran_register_page) .xuziran_page { max-width: 100%; }
+}
