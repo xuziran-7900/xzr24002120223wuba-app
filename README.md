@@ -32,9 +32,9 @@
 ```bash
 # 方式1（macOS）：双击 start.command
 # 方式2：项目根目录执行
-python3 -m http.server 8765
+python3 -m http.server 8223
 # 浏览器访问
-http://localhost:8765/index.html
+http://localhost:8223/index.html
 ```
 
 > 注意：**双击 index.html 即可直接打开使用**（数据全部走 Supabase 云端接口，支持 file:// 协议直开）。
