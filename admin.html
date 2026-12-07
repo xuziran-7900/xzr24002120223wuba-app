@@ -5,17 +5,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>后台管理 - 58同城 - 徐子然 24002120223</title>
-  <script>
-    /* 演示模式自动登录：无登录态时以演示管理员身份直接进入后台（登录鉴权与401拦截逻辑保留） */
-    (function () {
-      try {
-        if (!localStorage.getItem('xzr_token')) {
-          localStorage.setItem('xzr_token', btoa(unescape(encodeURIComponent(JSON.stringify({ uid: 1, phone: '13800001234', t: Date.now() })))));
-          localStorage.setItem('xzr_user', JSON.stringify({ nickname: '徐子然管理员', phone: '13800001234', avatar: '' }));
-        }
-      } catch (e) { /* localStorage 不可用时走正常登录流程 */ }
-    })();
-  </script>
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/admin.css">
 </head>
