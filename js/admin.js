@@ -469,6 +469,8 @@
   });
 
   /* ---------- 8. 初始化 ---------- */
-  xzrShowView('dashboard');
+  // 支持 hash 深链直达实体视图（如 admin.html#houses / #users），便于演示与截图
+  const xzrHashView = (location.hash || '').replace('#', '');
+  xzrShowView(ENTITIES[xzrHashView] ? xzrHashView : 'dashboard');
   loadStats();
 })();
