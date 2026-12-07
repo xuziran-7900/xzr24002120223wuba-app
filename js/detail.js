@@ -97,6 +97,9 @@
           </div>
           <div class="xuziran_gallery_update">${dateStr}</div>
           <div class="xuziran_gallery_count">1/${imgs.length}</div>
+          <div class="xuziran_gdots">
+            ${imgs.map((_, k) => `<span class="xuziran_gdot${k === 0 ? ' xuziran_gdot_on' : ''}"></span>`).join('')}
+          </div>
         </div>
         <div class="xuziran_detail_main">
           <h1 class="xuziran_detail_h1">${p.title}</h1>
@@ -137,14 +140,34 @@
       </section>`;
   }
 
-  /* 图集滑动 → 更新计数角标（JS效果：滚动监听） */
+  /* 图集轮播：scroll-snap 吸附滑动 + 指示点 + 点击左右切换 + 自动循环播放（JS效果：轮播图） */
   function bindStrips() {
     document.querySelectorAll('.xuziran_gstrip').forEach(strip => {
-      const count = strip.parentElement.querySelector('.xuziran_gallery_count');
-      strip.addEventListener('scroll', () => {
-        const i = Math.round(strip.scrollLeft / strip.clientWidth) + 1;
-        if (count) count.textContent = i + '/' + strip.children.length;
-      }, { passive: true });
+      const card = strip.parentElement;
+      const count = card.querySelector('.xuziran_gallery_count');
+      const dots = Array.prototype.slice.call(card.querySelectorAll('.xuziran_gdot'));
+      const N = strip.children.length;
+      let timer = null;
+      const idx = () => Math.round(strip.scrollLeft / strip.clientWidth);
+      function sync() {
+        const i = idx();
+        if (count) count.textContent = (i + 1) + '/' + N;
+        dots.forEach((d, k) => d.classList.toggle('xuziran_gdot_on', k === i));
+      }
+      function go(i) {
+        const t = ((i % N) + N) % N;
+        strip.scrollTo({ left: t * strip.clientWidth, behavior: 'smooth' });
+      }
+      function restart() { clearInterval(timer); timer = setInterval(() => go(idx() + 1), 5000); }
+      strip.addEventListener('scroll', sync, { passive: true });
+      /* 点击图片左半屏切上一张、右半屏切下一张 */
+      strip.addEventListener('click', e => {
+        const r = strip.getBoundingClientRect();
+        go(idx() + (e.clientX - r.left < r.width / 2 ? -1 : 1));
+        restart();
+      });
+      dots.forEach((d, k) => d.addEventListener('click', e => { e.stopPropagation(); go(k); restart(); }));
+      sync(); restart();
     });
   }
 

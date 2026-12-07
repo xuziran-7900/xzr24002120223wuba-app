@@ -76,6 +76,23 @@ body {
   background: rgba(0,0,0,.5); color: #fff;
   font-size: 12px; padding: 2px 10px; border-radius: 12px;
 }
+/* 图集轮播指示点（激活点呼吸动画） */
+.xuziran_gdots {
+  position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 6px; z-index: 3;
+}
+.xuziran_gdot {
+  width: 6px; height: 6px; border-radius: 999px;
+  background: rgba(255,255,255,.5); transition: width .3s ease, background .3s ease;
+}
+.xuziran_gdot_on {
+  width: 16px; background: #fff;
+  animation: xzrGdotBreath 1.5s ease-in-out infinite;
+}
+@keyframes xzrGdotBreath {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,.45); }
+  50% { box-shadow: 0 0 0 4px rgba(255,255,255,0); }
+}
 
 /* 内容卡片 */
 .xuziran_detail_main {

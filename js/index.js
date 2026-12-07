@@ -74,36 +74,4 @@
     }
     box.innerHTML = pinned.concat(list).slice(0, 8).map(renderCard).join('');
   })();
-
-  /* ---------- 轮播图：自动播放 + 点击指示点 + 触摸滑动切换 ---------- */
-  (function banner() {
-    const wrap = $('#xuziran_banner');
-    const track = $('#xuziran_banner_track');
-    const dots = Array.prototype.slice.call(wrap.querySelectorAll('.xuziran_bdot'));
-    const N = dots.length;
-    let cur = 0, timer = null;
-    function go(i) {
-      cur = (i + N) % N;
-      track.style.transform = 'translateX(' + (-cur * 100) + '%)';
-      dots.forEach(function (d, k) { d.classList.toggle('xuziran_bdot_on', k === cur); });
-    }
-    function stop() { clearInterval(timer); }
-    function play() { timer = setInterval(function () { go(cur + 1); }, 4000); }
-    dots.forEach(function (d, k) {
-      d.addEventListener('click', function () { go(k); stop(); play(); });
-    });
-    /* 移动端触摸滑动（>40px 判定为切换手势） */
-    let sx = 0;
-    track.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; stop(); }, { passive: true });
-    track.addEventListener('touchend', function (e) {
-      const dx = e.changedTouches[0].clientX - sx;
-      if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
-      play();
-    }, { passive: true });
-    /* 页面切到后台时暂停轮播，回到前台恢复 */
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) { stop(); } else { stop(); play(); }
-    });
-    go(0); play();
-  })();
 })();
