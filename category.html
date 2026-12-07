@@ -46,14 +46,14 @@
       <!-- 左列 -->
       <div class="xuziran_shequ_col">
         <!-- 闲置好物入口卡 -->
-        <div class="xuziran_shequ_card xuziran_card_light">
+        <div class="xuziran_shequ_card xuziran_card_light" data-tab="service">
           <div class="xuziran_card_head">个人二手闲置</div>
           <div class="xuziran_card_sub">同城好物 低价急出</div>
           <div class="xuziran_card_img"><img src="images/post-3.jpg" alt="闲置好物"></div>
           <button class="xuziran_card_btn">去逛逛 ↴</button>
         </div>
         <!-- 引用文案卡 -->
-        <div class="xuziran_shequ_card xuziran_card_quote">
+        <div class="xuziran_shequ_card xuziran_card_quote" data-tab="service">
           <div class="xuziran_quote_mark">❝</div>
           <div class="xuziran_quote_text">高邮城南<br><em>兴区路到底</em><br><em>照顾70岁</em></div>
           <div class="xuziran_quote_mark xuziran_quote_end">❞</div>
@@ -64,15 +64,40 @@
           </div>
         </div>
         <!-- 黑色视频卡 -->
-        <div class="xuziran_shequ_card xuziran_card_video">
+        <div class="xuziran_shequ_card xuziran_card_video" data-tab="service">
           <span class="xuziran_play">▶</span>
           <div class="xuziran_video_text">宁可在家躺平<br>这三个岗位也<em>不要去</em></div>
+        </div>
+        <!-- 出租信息卡（买房租房） -->
+        <div class="xuziran_shequ_card xuziran_card_photo" data-tab="house">
+          <div class="xuziran_card_thumb">
+            <img src="images/post-2.jpg" alt="出租两室">
+            <span class="xuziran_daily_tag">🏠 日常分享</span>
+          </div>
+          <div class="xuziran_card_title">出租｜星海广场两室一厅 2800/月 拎包入住</div>
+          <div class="xuziran_card_meta">
+            <span class="xuziran_meta_user"><img src="images/avatars/avatar-2.jpg" alt="">房东小王</span>
+            <span class="xuziran_meta_count">👥 892人</span>
+          </div>
+        </div>
+        <!-- 二手车出售卡（卖车买车） -->
+        <div class="xuziran_shequ_card xuziran_card_photo" data-tab="car">
+          <div class="xuziran_card_thumb">
+            <img src="images/index/car.jpg" alt="二手速腾">
+            <span class="xuziran_daily_tag">🚗 日常分享</span>
+            <span class="xuziran_daily_specs">19年速腾 1.4T 豪华版</span>
+          </div>
+          <div class="xuziran_card_title">个人一手车，6万公里全程4S保养，急出</div>
+          <div class="xuziran_card_meta">
+            <span class="xuziran_meta_user"><img src="images/avatars/avatar-3.jpg" alt="">车友老李</span>
+            <span class="xuziran_meta_count">👥 2168人</span>
+          </div>
         </div>
       </div>
       <!-- 右列 -->
       <div class="xuziran_shequ_col">
         <!-- 精装新房照片卡 -->
-        <div class="xuziran_shequ_card xuziran_card_photo">
+        <div class="xuziran_shequ_card xuziran_card_photo" data-tab="house">
           <div class="xuziran_card_thumb">
             <img src="images/post-8.jpg" alt="精装新房">
             <span class="xuziran_daily_tag">🏠 日常分享</span>
@@ -84,7 +109,7 @@
           </div>
         </div>
         <!-- 二手相机照片卡 -->
-        <div class="xuziran_shequ_card xuziran_card_photo">
+        <div class="xuziran_shequ_card xuziran_card_photo" data-tab="service">
           <div class="xuziran_card_thumb">
             <img src="images/post-15.jpg" alt="二手相机">
             <span class="xuziran_daily_tag">📷 日常分享</span>
@@ -96,6 +121,29 @@
             <span class="xuziran_meta_count">👥 3546人</span>
           </div>
         </div>
+        <!-- 搬家服务卡（生活服务） -->
+        <div class="xuziran_shequ_card xuziran_card_photo" data-tab="service">
+          <div class="xuziran_card_thumb">
+            <img src="images/post-5.jpg" alt="搬家搬场">
+            <span class="xuziran_daily_tag">🚚 日常分享</span>
+          </div>
+          <div class="xuziran_card_title">同城搬家搬场 居民企业搬迁 拆装家具 纯人力搬运</div>
+          <div class="xuziran_card_meta">
+            <span class="xuziran_meta_user"><img src="images/avatars/avatar-5.jpg" alt="">搬家小哥</span>
+            <span class="xuziran_meta_count">👥 1273人</span>
+          </div>
+        </div>
+        <!-- 卖车估价卡（卖车买车） -->
+        <div class="xuziran_shequ_card xuziran_card_quote" data-tab="car">
+          <div class="xuziran_quote_mark">❝</div>
+          <div class="xuziran_quote_text">高价收车<br><em>免费上门估价</em><br><em>当天打款</em></div>
+          <div class="xuziran_quote_mark xuziran_quote_end">❞</div>
+          <div class="xuziran_quote_body">车贩子绕道，个人卖车必看：先查4S保养记录，再约3家上门估价，谁给高价给谁，全程不见面交易也...</div>
+          <div class="xuziran_card_meta">
+            <span class="xuziran_meta_user"><img src="images/avatars/avatar-7.jpg" alt="">卖车避坑君</span>
+            <span class="xuziran_meta_count">👥 4382人</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -105,15 +153,22 @@
   <script src="js/xzr_api.js?v=20261204c"></script>
   <script src="js/common.js?v=20261204c"></script>
   <script>
-    /* 社区页：分类选项卡切换（JS效果：选项卡） + 卡片入场动画（CSS3 animation） */
-    document.querySelectorAll('.xuziran_shequ_tab').forEach(function (tab) {
+    /* 社区页：分类选项卡切换（JS效果：选项卡）——按 data-tab 过滤内容 + 卡片入场动画 */
+    var shequMap = ['推荐', '生活服务', '买房租房', '卖车买车'];
+    document.querySelectorAll('.xuziran_shequ_tab').forEach(function (tab, ti) {
       tab.addEventListener('click', function () {
         document.querySelectorAll('.xuziran_shequ_tab').forEach(function (t) { t.classList.remove('xuziran_active'); });
         tab.classList.add('xuziran_active');
-        document.querySelectorAll('.xuziran_shequ_card').forEach(function (card, i) {
-          card.style.animation = 'none';
-          void card.offsetWidth; /* 重置动画 */
-          card.style.animation = 'xzrCardIn .4s ease ' + (i * 0.05) + 's backwards';
+        var key = ['all', 'service', 'house', 'car'][ti]; /* 推荐=全部 */
+        var shown = 0;
+        document.querySelectorAll('.xuziran_shequ_card').forEach(function (card) {
+          var hit = key === 'all' || card.dataset.tab === key;
+          card.style.display = hit ? '' : 'none';
+          if (hit) {
+            card.style.animation = 'none';
+            void card.offsetWidth; /* 重置动画 */
+            card.style.animation = 'xzrCardIn .4s ease ' + (shown++ * 0.05) + 's backwards';
+          }
         });
       });
     });
