@@ -97,7 +97,7 @@ wuba-app/
 
 1. 实际调用大模型能力支持至少 1 项功能（现：AI 智能客服真实流式调用），调用方式合理、可运行。
 2. 页面须说明调用目的、实现方式与效果（报告中附运行与请求截图）。
-3. 密钥安全：前端只允许 Supabase 匿名 publishable key 与 LLM 免费额度 key；service_role 等私密密钥不得出现在任何代码文件；报告中说明正式上线应由后端代理转发。
+3. 密钥安全：**硅基流动 LLM 密钥仅存于 Supabase Edge Function（backend/supabase/functions/ai-proxy），前端任何代码文件不得出现 LLM 密钥**；前端仅持有 Supabase 匿名 publishable key（公开密钥可放前端）；service_role 等私密密钥不得出现在任何代码文件。
 
 ## 十、文档规范（评分项 2/15）
 

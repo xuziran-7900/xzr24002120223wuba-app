@@ -13,8 +13,7 @@ const XZR_TABLES = {
   users: 'xzr_users'
 };
 
-/* ---------- LLM 配置（硅基流动 SiliconFlow，OpenAI 兼容接口） ----------
- * 指导书允许前端直连调用大模型；此处为免费额度 Key，正式上线应由后端代理转发 */
-const XZR_LLM_API = 'https://api.siliconflow.cn/v1/chat/completions';
-const XZR_LLM_KEY = 'sk-vffyulclfdkwsaqzzqsaqxjjuqfibqmcphkpzbpxjvddcjxj';
-const XZR_LLM_MODEL = 'zai-org/GLM-5.3-Flash';
+/* ---------- LLM 配置（经 Supabase Edge Function 服务端代理转发硅基流动） ----------
+ * AI 客服前端只调用本项目云端 ai-proxy 函数（ai.html → functions/v1/ai-proxy），
+ * 硅基流动密钥仅存于云端函数，前端代码零密钥，不在任何前端文件中出现 */
+const XZR_LLM_API = XZR_SUPABASE_URL + '/functions/v1/ai-proxy';

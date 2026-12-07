@@ -99,7 +99,27 @@
   "weekCounts": [0,0,0,8,0,0,28],
   "districtData": [ { "name": "甘井子", "value": 4 }, { "name": "沙河口", "value": 4 } ] } }
 ```
-- **用途**：admin.html 仪表盘三个 ECharts 图表的数据源（真实数据，不写死）
+- **用途**：admin.html 仪表盘三个手写 Canvas 图表的数据源（真实数据，不写死）
+
+## 11. AI 客服（LLM 服务端代理）
+
+- **路径**：`POST /functions/v1/ai-proxy`（Supabase Edge Function，密钥不暴露在前端）
+- **前端封装**：`js/ai.js callLLM(messages, onDelta)`（ai.html AI 智能客服）
+- **请求头**：`apikey: <Supabase publishable key>`、`Content-Type: application/json`
+- **请求参数**（JSON）：
+```json
+{ "messages": [ { "role": "system", "content": "你是58同城的智能客服……" },
+                { "role": "user", "content": "我想在大连租个两室的房子" } ],
+  "stream": true, "max_tokens": 2048, "temperature": 0.7 }
+```
+- **实现方式**：Edge Function 校验 apikey 后，在服务端转发硅基流动 `zai-org/GLM-5.3-Flash`（OpenAI 兼容接口），SSE 流式透传；硅基流动密钥仅存于云端函数实例，前端代码零密钥
+- **响应示例**（SSE 流，每行一个 data chunk）：
+```json
+data: {"id":"01a24f…","object":"chat.completion.chunk","model":"zai-org/GLM-5.3-Flash","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+data: {"choices":[{"delta":{"content":"可以为您推荐以下在租房源…"}}]}
+```
+- **异常**：缺少/错误 apikey 返回 `401 {"code":401,"message":"未授权：缺少有效 apikey"}`；缺少 messages 返回 `400`
+- **用途**：ai.html 智能客服真实问答 + 结合房源数据（xzr_houses 在租房源）推荐
 
 ## 接口测试方式
 

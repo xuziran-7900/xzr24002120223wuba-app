@@ -65,16 +65,15 @@
     return { ctx: ctx, links: links };
   }
 
-  /* ---------- 真实 LLM 调用：硅基流动流式接口（SSE），失败返回 null ---------- */
+  /* ---------- 真实 LLM 调用：经 Supabase Edge Function（ai-proxy）转发硅基流动，SSE 流式，密钥仅存云端 ---------- */
   async function callLLM(messages, onDelta) {
     const res = await fetch(XZR_LLM_API, {
       method: 'POST',
       headers: {
-        'Authorization': 'Bearer ' + XZR_LLM_KEY,
+        'apikey': XZR_SUPABASE_KEY,
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        model: XZR_LLM_MODEL,
         messages: messages,
         stream: true,
         max_tokens: 2048, /* GLM-5.3 为推理模型，tokens 需覆盖 reasoning_content + 正式回答 */
