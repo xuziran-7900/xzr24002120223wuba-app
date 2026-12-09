@@ -116,13 +116,11 @@
   }
 
   const listEl = document.getElementById('xuziran_list');
-  const moreBtn = document.getElementById('xuziran_list_more');
 
   function render(append) {
-    const shown = sorted(allPosts).slice(0, page * SIZE);
+    const shown = sorted(allPosts);
     listEl.className = isJobCat ? 'xuziran_job_list' : 'xuziran_feed_grid';
     listEl.innerHTML = shown.map(isJobCat ? jobCard : normalCard).join('');
-    moreBtn.style.display = shown.length < allPosts.length ? 'block' : 'none';
     const emptyEl = document.getElementById('xuziran_list_empty');
     emptyEl.style.display = allPosts.length ? 'none' : 'block';
     /* 搜索无结果时在空状态下方展示"为你推荐"（还原真实58：搜不到也给内容看） */
@@ -166,9 +164,6 @@
   const jobBtn = document.getElementById('xuziran_job_searchbtn');
   if (jobBtn) jobBtn.addEventListener('click', () => doSearch());
   if (normKw) normKw.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(e.target.value); });
-
-  /* 分页：加载更多 */
-  moreBtn.addEventListener('click', () => { page++; render(true); });
 
   /* 首次加载 */
   (async function init() {
