@@ -17,9 +17,11 @@
 }
 
 /* ---------- 找工作专属：标题行/搜索行/chips（样式图） ---------- */
-/* 职位模式：头部淡蓝渐变背景（参考真机），向下过渡到列表灰底 */
+/* 职位模式：头部左橙右蓝横向渐变+向下淡出（真机配色） */
 #xuziran_list_page.xuziran_jobmode {
-  background: linear-gradient(180deg, #eaf2fc 0, #f0f6fd 140px, #f5f6f7 220px);
+  background:
+    linear-gradient(180deg, rgba(245,246,247,0) 0, rgba(245,246,247,0) 130px, #f5f6f7 230px),
+    linear-gradient(100deg, #fce2d2 0%, #f9ecd8 38%, #e4effc 72%, #eaf3fd 100%);
   /* 头部固定：页面自身不滚动，只有职位卡片列表内部滚动（真机交互） */
   height: 100vh; overflow: hidden;
   display: flex; flex-direction: column;
@@ -53,9 +55,8 @@
 }
 .xuziran_job_searchbox {
   display: flex; align-items: center; gap: 6px;
-  border: none; border-radius: 20px;
+  border: 1.5px solid #222; border-radius: 20px;
   background: #fff; height: 40px; padding: 0 4px 0 14px;
-  box-shadow: 0 1px 4px rgba(30,80,160,.08);
 }
 .xuziran_job_city {
   display: flex; align-items: center; gap: 4px;
