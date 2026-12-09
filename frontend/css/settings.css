@@ -7,6 +7,9 @@
 #xuziran_settings_page { background: #f3f3f5; }
 /* 还原真机：蓝色协议链接就是页面最后内容，隐藏课程页脚 */
 #xuziran_settings_page .xuziran_footer { display: none; }
+/* 导航：标题加粗加大、去掉底部细线（原图导航与内容白底连成一体） */
+#xuziran_settings_page .xuziran_nav { border-bottom: none; }
+#xuziran_settings_page .xuziran_nav_title { font-size: 18px; font-weight: 700; }
 
 /* 分组：全宽白底，组间 10px 灰缝 */
 .xuziran_set_group {
