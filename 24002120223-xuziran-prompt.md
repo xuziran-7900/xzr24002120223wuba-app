@@ -359,3 +359,9 @@ AI辅助开发与LLM调用：（1）规范使用AI，提示词记录不少于10�
 删除我的钱包，我的收藏，优惠卷这三个页面
 ```
 产出：删除 wallet.html、favorites.html、coupons.html 三个扩展页；mine.html 删除钱包三栏入口卡片与"我的收藏"宫格项，css/mine.css 移除钱包卡片样式；agents.md/README.md 目录树同步改为 history/settings.html 扩展页、前台页面数 16→13；前台剩余页面：首页/列表/详情/我的/登录/注册/社区/消息/聊天/发布/AI客服/浏览历史/设置。
+
+**提示词 57**
+```
+你把这个页面给我删了（附 mine.html 截图）→ 澄清：他这不是我求职的功能吗？你把这个求职的功能给删了，就是按求职，他不能跳转
+```
+产出：mine.html 删除简历banner（#xuziran_panel_job）与求职功能宫格（.xuziran_job_func）两个板块，"求职/生活服务"tab 改为 data-panel="biz"；js/mine.js 移除求职面板切换逻辑与未登录默认选"求职"逻辑，tab 仅高亮不切换内容；css/mine.css 删除 .xuziran_resume_*、.xuziran_job_* 无用样式。

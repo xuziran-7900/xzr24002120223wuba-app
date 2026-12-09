@@ -23,22 +23,6 @@
     if (nameEl) nameEl.textContent = logged ? user.nickname : '点击登录';
     if (statsEl) statsEl.style.display = logged ? '' : 'none';
     if (realBtn) realBtn.style.display = logged ? 'none' : '';
-    if (!logged) {
-      /* 未登录默认选中"求职"tab（还原真机默认态） */
-      const tabs = document.querySelectorAll('.xuziran_mine_tab');
-      let jobTab = null;
-      tabs.forEach(t => { if (t.dataset.panel === 'job' && !jobTab) jobTab = t; });
-      if (jobTab) {
-        tabs.forEach(t => t.classList.remove('xuziran_active'));
-        jobTab.classList.add('xuziran_active');
-        const biz = document.getElementById('xuziran_panel_biz');
-        const job = document.getElementById('xuziran_panel_job');
-        const jobFunc = document.querySelector('.xuziran_job_func');
-        if (biz) biz.style.display = 'none';
-        if (job) job.style.display = '';
-        if (jobFunc) jobFunc.style.display = '';
-      }
-    }
     /* 登录/退出入口文案 */
     if (otherBox) {
       const loginItem = otherBox.querySelector('a[href="login.html"]');
@@ -70,7 +54,7 @@
     if (!xzrApi.getToken()) location.href = 'login.html';
   });
 
-  /* ---------- 分类tab切换：商业地产/求职面板 ---------- */
+  /* ---------- 分类tab切换（仅高亮，内容固定为商业地产面板） ---------- */
   const mineTabs = document.getElementById('xuziran_mine_tabs');
   if (mineTabs) {
     mineTabs.addEventListener('click', e => {
@@ -78,19 +62,7 @@
       if (!tab) return;
       mineTabs.querySelectorAll('.xuziran_mine_tab').forEach(t => t.classList.remove('xuziran_active'));
       tab.classList.add('xuziran_active');
-      const showBiz = tab.dataset.panel === 'biz';
-      const biz = document.getElementById('xuziran_panel_biz');
-      const job = document.getElementById('xuziran_panel_job');
-      const jobFunc = document.querySelector('.xuziran_job_func');
-      if (biz) biz.style.display = showBiz ? '' : 'none';
-      if (job) job.style.display = showBiz ? 'none' : '';
-      if (jobFunc) jobFunc.style.display = showBiz ? 'none' : '';
     });
-    /* 默认显示商业地产面板（还原真机） */
-    const job = document.getElementById('xuziran_panel_job');
-    const jobFunc = document.querySelector('.xuziran_job_func');
-    if (job) job.style.display = 'none';
-    if (jobFunc) jobFunc.style.display = 'none';
   }
 
   /* ---------- 猜你喜欢：接口渲染双列卡片（数据驱动） ---------- */
