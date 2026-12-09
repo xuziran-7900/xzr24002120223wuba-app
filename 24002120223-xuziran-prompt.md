@@ -413,3 +413,9 @@ AI辅助开发与LLM调用：（1）规范使用AI，提示词记录不少于10�
 （选中"实测发现云端 RLS 对匿名写并没有真正拦截…"的说明）你改啊
 ```
 产出：重写 backend/supabase/rls.sql——信息表写策略改为校验请求头登录令牌（Bearer eyJ1aWQ… base64 JSON）并通过 RLS 子查询校验令牌内手机号必须为 xzr_users 已注册用户，未携带/伪造令牌 42501 拒绝；用户表改/删需令牌格式、注册匿名插入保留（避免策略自查询递归）；frontend/js/xzr_api.js 三个后台写接口（adminAdd/adminUpdate/adminDelete）请求头改带 Authorization: Bearer <登录token>；接口文档/数据库文档同步；待 Supabase SQL Editor 执行后生效。
+
+**提示词 65**
+```
+（继续RLS收紧）实测发现 Supabase 网关把 Authorization 头按 JWT 强校验（Expected 3 parts in JWT; got 1），自定义 token 被拒 → 改用自定义头 x-admin-token 携带登录令牌
+```
+产出：rls.sql 的 xzr_token_ok() 与用户表策略改读 x-admin-token 头；frontend/js/xzr_api.js 三个后台写接口请求头改 x-admin-token: Bearer <token>（Authorization 保持匿名密钥）；接口文档同步；待用户在 Supabase SQL Editor 运行最新 rls.sql 后实测验证。

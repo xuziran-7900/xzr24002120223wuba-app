@@ -2,7 +2,7 @@
 -- rls.sql · 徐子然 24002120223 · 2026-12-09 · GLM-5.3-Flash
 -- Supabase RLS 行级安全策略（backend 部分：接口层在 js/xzr_api.js，数据层在本目录）
 -- 读操作：anon key 可读（前台列表/详情/搜索）
--- 写操作：请求必须携带登录令牌（Authorization: Bearer <自定义token>），
+-- 写操作：请求必须携带登录令牌（自定义头 x-admin-token: Bearer <token>），
 --         且令牌内手机号必须是 xzr_users 已注册用户（xzr_token_ok() 校验），
 --         未携带/伪造令牌一律 42501 权限拒绝 —— 未登录返回 401 由接口层统一前置拦截
 -- 用户表：注册接口需要匿名写入（密码为 SHA-256 哈希，不存明文）
@@ -18,15 +18,16 @@ CREATE POLICY "public_read_houses" ON xzr_houses FOR SELECT USING (true);
 CREATE POLICY "public_read_jobs" ON xzr_jobs FOR SELECT USING (true);
 CREATE POLICY "public_read_secondhand" ON xzr_secondhand FOR SELECT USING (true);
 
--- 令牌校验函数：Authorization 头格式 "Bearer <base64JSON>"（JS 端 btoa(JSON.stringify({uid,phone,t}))
+-- 令牌校验函数：自定义头 x-admin-token 格式 "Bearer <base64JSON>"（JS 端 btoa(JSON.stringify({uid,phone,t}))
 -- 恒以 eyJ1aWQ 开头），且 JSON 内 phone 必须是 xzr_users 已注册用户
+-- （注：不能放 Authorization 头，Supabase 网关会按 JWT 格式强校验导致 401）
 CREATE OR REPLACE FUNCTION public.xzr_token_ok() RETURNS boolean
 LANGUAGE sql STABLE AS $$
-  SELECT (current_setting('request.headers', true)::json->>'authorization') LIKE 'Bearer eyJ1aWQ%'
+  SELECT (current_setting('request.headers', true)::json->>'x-admin-token') LIKE 'Bearer eyJ1aWQ%'
     AND EXISTS (
       SELECT 1 FROM public.xzr_users u
       WHERE u.phone = convert_from(decode(
-        substring((current_setting('request.headers', true)::json->>'authorization') from 8), 'base64'
+        substring((current_setting('request.headers', true)::json->>'x-admin-token') from 8), 'base64'
       ), 'UTF8')::json->>'phone'
     );
 $$;
@@ -54,8 +55,8 @@ CREATE POLICY "public_read_users" ON xzr_users FOR SELECT USING (true);
 
 DROP POLICY IF EXISTS "admin_update_users" ON xzr_users;
 CREATE POLICY "admin_update_users" ON xzr_users FOR UPDATE TO anon
-  USING ((current_setting('request.headers', true)::json->>'authorization') LIKE 'Bearer eyJ1aWQ%')
-  WITH CHECK ((current_setting('request.headers', true)::json->>'authorization') LIKE 'Bearer eyJ1aWQ%');
+  USING ((current_setting('request.headers', true)::json->>'x-admin-token') LIKE 'Bearer eyJ1aWQ%')
+  WITH CHECK ((current_setting('request.headers', true)::json->>'x-admin-token') LIKE 'Bearer eyJ1aWQ%');
 DROP POLICY IF EXISTS "admin_delete_users" ON xzr_users;
 CREATE POLICY "admin_delete_users" ON xzr_users FOR DELETE TO anon
-  USING ((current_setting('request.headers', true)::json->>'authorization') LIKE 'Bearer eyJ1aWQ%');
+  USING ((current_setting('request.headers', true)::json->>'x-admin-token') LIKE 'Bearer eyJ1aWQ%');
