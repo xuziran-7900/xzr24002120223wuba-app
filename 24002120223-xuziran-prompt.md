@@ -377,3 +377,9 @@ AI辅助开发与LLM调用：（1）规范使用AI，提示词记录不少于10�
 发布页面也删了
 ```
 产出：删除 publish.html、css/publish.css、js/publish.js；js/common.js 底部导航移除中间"发布"大按钮（tabbar 5→4）及全能发分支、未用发布图标；css/xuziran.css 删除发布按钮样式；mine.html"我的帖子"改为仅展示、"发布房源"改 javascript:void(0)；agents.md/README.md 目录树与页面数同步 12→11；前台剩余页面：首页/列表/详情/我的/登录/注册/社区/消息/聊天/AI客服/设置。
+
+**提示词 60**
+```
+发布的这个按钮点进去为什么是这样的？你就按完之后无反应就行（附 publish.html 404 截图）
+```
+产出：底栏恢复中间橙色"发布"按钮（还原58样式，社区页为"全能发"相机图标），改用 span + 纯展示不可点，点击无任何反应不再跳转 publish.html；css/xuziran.css 补回发布按钮样式；发布页文件保持删除状态。

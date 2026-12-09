@@ -97,6 +97,24 @@ body {
   font-weight: 700; font-style: italic;
   border-radius: 8px; text-align: center;
 }
+/* 中间发布按钮（纯展示，点击无反应） */
+.xuziran_tabbar_publish {
+  flex: 1; display: flex; align-items: flex-end; justify-content: center; position: relative;
+}
+.xuziran_publish_btn {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: linear-gradient(135deg, #ff8833 0%, #ff5500 100%);
+  color: #fff; font-size: 16px; font-weight: 700; letter-spacing: 2px;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: -26px;
+  box-shadow: 0 6px 14px rgba(255,85,0,.4);
+  border: 3px solid #fff;
+  line-height: 1;
+}
+/* 全能发（社区页）：相机图标+文字 竖排 */
+.xuziran_publish_btn svg { width: 20px; height: 20px; }
+.xuziran_publish_btn i { font-style: normal; font-size: 10px; letter-spacing: 1px; line-height: 1; }
+
 /* ---------- 信息流卡片（左图右文） ---------- */
 .xuziran_feed { background: #fff; }
 .xuziran_feed_item {
