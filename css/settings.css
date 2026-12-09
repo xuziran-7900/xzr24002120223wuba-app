@@ -1,24 +1,55 @@
 /* ============================================
  * settings.css · 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash
- * 设置页
+ * 设置页（按58同城真机 1:1 还原：全宽白色分组 + 组间灰缝 + 右值箭头）
  * ============================================ */
-.xuziran_set_group { background: #fff; margin: 10px 12px; border-radius: 10px; overflow: hidden; }
+
+/* 页面底色改灰，让分组间的 8px 缝隙显色（仅设置页） */
+#xuziran_settings_page { background: #f3f3f5; }
+
+/* 分组：全宽白底，组间 8px 灰缝 */
+.xuziran_set_group {
+  background: #fff;
+  margin: 8px 0 0;
+  overflow: hidden;
+}
+.xuziran_set_group:first-of-type { margin-top: 0; }
+
+/* 行：左标签 + 右值箭头，行高约 62px */
 .xuziran_set_item {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 14px 12px; border-bottom: 1px solid var(--xuziran-line); font-size: 14px;
+  padding: 0 16px; height: 62px;
+  border-bottom: 1px solid #f4f4f4; cursor: pointer;
 }
 .xuziran_set_item:last-child { border-bottom: none; }
-.xuziran_set_right { color: var(--xuziran-muted); font-size: 13px; }
-.xuziran_switch {
-  width: 44px; height: 24px; border-radius: 12px; background: #ccc; position: relative;
-  transition: background .2s; cursor: pointer;
+.xuziran_set_label { font-size: 16px; color: #333; }
+.xuziran_set_right {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: #999; font-size: 14px;
 }
-.xuziran_switch::after {
-  content: ''; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px;
-  border-radius: 50%; background: #fff; transition: left .2s;
+
+/* 右侧箭头（手写 CSS 箭头，无第三方资源） */
+.xuziran_set_arrow {
+  display: inline-block; width: 8px; height: 8px;
+  border-right: 2px solid #c8c8c8; border-bottom: 2px solid #c8c8c8;
+  transform: rotate(-45deg); margin-left: 4px; flex: none;
 }
-.xuziran_switch.xuziran_on { background: var(--xuziran-blue); }
-.xuziran_switch.xuziran_on::after { left: 22px; }
-.xuziran_set_logout {
-  margin: 20px 12px; background: #fff; color: var(--xuziran-red); border: 1px solid #ffd0cc;
+
+/* 切换账号 / 退出登录 双行白底 */
+.xuziran_set_actions { margin-bottom: 0; }
+.xuziran_set_action {
+  height: 62px; display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: #333; cursor: pointer;
+  border-bottom: 1px solid #f4f4f4;
+}
+.xuziran_set_action:last-child { border-bottom: none; }
+.xuziran_set_logout { color: #999; }
+
+/* 底部灰底蓝色链接区 */
+.xuziran_set_footer {
+  background: transparent;
+  padding: 24px 0 44px; text-align: center;
+}
+.xuziran_set_footer a {
+  display: block; margin: 10px 0;
+  font-size: 13px; color: #4e6ef2; text-decoration: none;
 }

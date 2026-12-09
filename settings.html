@@ -1,51 +1,87 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<!-- 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash · 个人设置 -->
+<!-- 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash · 设置（按58同城真机样式1:1还原） -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>个人设置 - 徐子然 24002120223</title>
+  <title>设置 - 徐子然 24002120223</title>
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/xuziran.css">
   <link rel="stylesheet" href="css/settings.css">
 </head>
 <body class="xuziran_no_tabbar" data-require-login="1">
-  <div class="xuziran_page" id="xuziran_settings_page" style="padding-bottom:20px">
+  <div class="xuziran_page" id="xuziran_settings_page" style="padding-bottom:0">
     <header class="xuziran_nav">
       <a class="xuziran_nav_back" href="mine.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
       </a>
-      <div class="xuziran_nav_title" style="flex:1;text-align:center">个人设置</div>
+      <div class="xuziran_nav_title" style="flex:1;text-align:center">设置</div>
       <div style="width:32px"></div>
     </header>
 
+    <!-- 组1：账号/通知/隐私/清缓存 -->
     <section class="xuziran_set_group">
-      <div class="xuziran_set_item" id="xuziran_set_notify">
-        <span>消息通知</span>
-        <span class="xuziran_switch xuziran_on"></span>
+      <div class="xuziran_set_item">
+        <span class="xuziran_set_label">账号与安全</span>
+        <i class="xuziran_set_arrow"></i>
       </div>
-      <div class="xuziran_set_item" id="xuziran_set_privacy">
-        <span>隐私保护</span>
-        <span class="xuziran_switch xuziran_on"></span>
+      <div class="xuziran_set_item">
+        <span class="xuziran_set_label">通知与提醒</span>
+        <i class="xuziran_set_arrow"></i>
+      </div>
+      <div class="xuziran_set_item">
+        <span class="xuziran_set_label">隐私与权限</span>
+        <i class="xuziran_set_arrow"></i>
       </div>
       <div class="xuziran_set_item" id="xuziran_set_cache">
-        <span>清除缓存</span>
-        <span class="xuziran_set_right">12.6 MB ›</span>
+        <span class="xuziran_set_label">清空缓存</span>
+        <span class="xuziran_set_right">0.00M<i class="xuziran_set_arrow"></i></span>
       </div>
     </section>
 
+    <!-- 组2：长辈模式 -->
+    <section class="xuziran_set_group">
+      <div class="xuziran_set_item">
+        <span class="xuziran_set_label">长辈模式</span>
+        <span class="xuziran_set_right">未开启<i class="xuziran_set_arrow"></i></span>
+      </div>
+    </section>
+
+    <!-- 组3：评价/客服 -->
+    <section class="xuziran_set_group">
+      <div class="xuziran_set_item">
+        <span class="xuziran_set_label">给我们评价</span>
+        <i class="xuziran_set_arrow"></i>
+      </div>
+      <div class="xuziran_set_item">
+        <span class="xuziran_set_label">官方客服</span>
+        <i class="xuziran_set_arrow"></i>
+      </div>
+    </section>
+
+    <!-- 组4：关于/资质 -->
     <section class="xuziran_set_group">
       <div class="xuziran_set_item" id="xuziran_set_about">
-        <span>关于我们</span>
-        <span class="xuziran_set_right">v1.0.0 ›</span>
+        <span class="xuziran_set_label">关于我们</span>
+        <i class="xuziran_set_arrow"></i>
       </div>
       <div class="xuziran_set_item" id="xuziran_set_agreement">
-        <span>用户协议</span>
-        <span class="xuziran_set_right">›</span>
+        <span class="xuziran_set_label">资质协议</span>
+        <i class="xuziran_set_arrow"></i>
       </div>
     </section>
 
-    <button class="xuziran_btn xuziran_btn_block xuziran_set_logout" id="xuziran_logout">退出登录</button>
+    <!-- 切换账号 / 退出登录 -->
+    <section class="xuziran_set_group xuziran_set_actions">
+      <div class="xuziran_set_action" id="xuziran_set_switch">切换账号</div>
+      <div class="xuziran_set_action xuziran_set_logout" id="xuziran_logout">退出登录</div>
+    </section>
+
+    <footer class="xuziran_set_footer">
+      <a href="javascript:;">《隐私政策摘要》</a>
+      <a href="javascript:;">《已收集个人信息清单》</a>
+      <a href="javascript:;">《与第三方共享个人信息清单》</a>
+    </footer>
   </div>
 
   <script src="js/xzr_config.js?v=20261204c"></script>
