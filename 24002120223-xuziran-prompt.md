@@ -353,3 +353,9 @@ AI辅助开发与LLM调用：（1）规范使用AI，提示词记录不少于10�
 就用原先的key就行
 ```
 产出：部署 Supabase Edge Function ai-proxy（校验 publishable key 后服务端转发硅基流动 GLM-5.3-Flash，SSE 流式透传，密钥仅存云端函数实例）；前端 js/xzr_config.js 删除密钥改为调用 functions/v1/ai-proxy、js/ai.js 请求头改带 apikey；实测流式返回正常、无 apikey 返回 401；新增 backend/supabase/functions/ai-proxy/index.ts 存档（仓库存档不含密钥）；agents.md 密钥条款、接口文档新增"11. AI客服（LLM服务端代理）"、报告 2.2.7 同步更新。
+
+**提示词 56**
+```
+删除我的钱包，我的收藏，优惠卷这三个页面
+```
+产出：删除 wallet.html、favorites.html、coupons.html 三个扩展页；mine.html 删除钱包三栏入口卡片与"我的收藏"宫格项，css/mine.css 移除钱包卡片样式；agents.md/README.md 目录树同步改为 history/settings.html 扩展页、前台页面数 16→13；前台剩余页面：首页/列表/详情/我的/登录/注册/社区/消息/聊天/发布/AI客服/浏览历史/设置。

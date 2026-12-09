@@ -51,7 +51,7 @@ wuba-app/
 ├── login/register.html   登录/注册：图形验证码、SHA-256密码、token保持
 ├── mine.html             个人中心
 ├── category/message/chat/publish/ai.html  社区/消息/聊天/发布/AI客服
-├── favorites/history/wallet/coupons/settings.html  扩展页
+├── history/settings.html  扩展页
 ├── admin.html            后台管理：鉴权拦截+4实体CRUD+自研Canvas仪表盘
 ├── css/                  reset.css + xuziran.css（公共）+ 各页样式
 ├── js/                   xzr_config.js + xzr_api.js（接口层）+ common.js + 各页脚本
