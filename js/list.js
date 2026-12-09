@@ -22,7 +22,7 @@
     document.getElementById('xuziran_nav_spacer').style.display = 'none';
     document.getElementById('xuziran_norm_searchrow').style.display = 'none';
     document.getElementById('xuziran_job_banner').style.display = 'flex';
-    document.getElementById('xuziran_job_chips').style.display = 'flex';
+    document.getElementById('xuziran_job_toolbar').style.display = 'block';
     document.getElementById('xuziran_filter').style.display = 'none';
     document.title = '找工作 - 58同城 - 徐子然 24002120223';
     /* 职位chips排序（JS效果：选项卡） */
@@ -54,40 +54,43 @@
     return arr;
   }
 
-  /* ---------- 职位卡片（还原58找工作页） ---------- */
+  /* ---------- 职位卡片（按58找工作真机1:1还原） ---------- */
   function jobCard(p, i) {
     const hr = (p.contact || '招聘者').split(/\s+/);
     const hrName = hr[0] || '招聘者';
-    const hrPhone = hr[1] || '';
-    const actives = ['近期活跃', '今日活跃', '刚刚活跃'];
+    const actives = ['近期活跃', '今日活跃', '今日活跃'];
     const active = actives[i % actives.length];
-    const mins = 15 + (i * 7) % 40;
-    const dists = ['中山...', '高新...', '沙河...', '甘井...', '西岗...'];
-    const dist = p.location.split('·')[1] || dists[i % dists.length];
-    const slogans = ['无需经验可入职，放心投递', '门槛低职位，不要错过', '薪资月结，多劳多得', '包吃包住，五险齐全'];
-    const slogan = slogans[i % slogans.length];
+    const company = p.company || (p.tags || []).join('·') || '招聘企业';
+    const catName = (p.tags && p.tags[0]) || p.catName || '店员/营业员';
+    const welfares = ['做六休一', '包吃包住', '商场', '月结薪资', '医药'];
+    const welfare = welfares[i % welfares.length];
+    const famous = i % 3 === 2 ? '<em class="xuziran_jc_famous">名企优岗</em>' : '';
     return `
       <a class="xuziran_job_card" href="detail.html?id=${p.uid}">
         <div class="xuziran_jc_top">
-          <div class="xuziran_jc_title">${p.title}</div>
+          <div class="xuziran_jc_title">${famous}${p.title}</div>
           <div class="xuziran_jc_salary">${p.price}</div>
         </div>
-        <div class="xuziran_jc_company">${(p.tags || []).join('·')}</div>
-        <div class="xuziran_jc_tags">
-          <span class="xuziran_jc_tag_hot">🈴五险一金</span>
-          <span>${(p.desc || '').split('·')[0] || '全职'}</span>
+        <div class="xuziran_jc_company">${catName}·${company}</div>
+        <div class="xuziran_jc_midrow">
+          <div class="xuziran_jc_tags">
+            <span class="xuziran_jc_tag_hot"><i>今</i>五险一金</span>
+            <span>${welfare}</span>
+          </div>
+          <button class="xuziran_jc_apply" type="button">申请</button>
         </div>
-        <div class="xuziran_jc_slogan">${slogan}</div>
+        <div class="xuziran_jc_slogan">无需经验可入职，放心投递</div>
         <div class="xuziran_jc_footer">
           <div class="xuziran_jc_hr">
-            <img class="xuziran_jc_hrimg" src="images/avatars/avatar-${(i % 6) + 1}.jpg" alt="">
+            <span class="xuziran_jc_hrimg">
+              <svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="9" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z"/></svg>
+            </span>
             <div class="xuziran_jc_hrinfo">
               <div class="xuziran_jc_hrname">${hrName}</div>
               <div class="xuziran_jc_hract">${active}</div>
             </div>
-            <span class="xuziran_jc_dist">公交车${mins}分钟 ${dist}</span>
           </div>
-          <button class="xuziran_jc_apply" type="button">申请</button>
+          <span class="xuziran_jc_dist">${p.location} <i class="xuziran_jc_close">×</i></span>
         </div>
       </a>`;
   }
