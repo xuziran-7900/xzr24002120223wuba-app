@@ -22,28 +22,32 @@
 
 ```
 wuba-app/
-├── index.html          首页（一级）
-├── list.html           栏目/列表页（二级，URL 传参 cat/kw）
-├── detail.html         内容/详情页（三级，URL 传参 id）
-├── login.html          登录（图形验证码 + token）
-├── register.html       注册
-├── mine.html           个人中心（对应指导书 profile.html）
-├── category.html       社区（二级）
-├── message.html        消息
-├── chat.html           聊天
-├── ai.html             AI 智能客服（LLM 功能）
-├── admin.html          后台管理（鉴权 + 4实体CRUD + 自研Canvas仪表盘）
-├── settings.html         扩展页
+├── index.html         仓库根跳转页（自动进入 frontend/index.html，保证 GitHub Pages 根网址可用）
+├── frontend/          前端（静态站点根）
+│   ├── index.html     首页（一级）
+│   ├── list.html      栏目/列表页（二级，URL 传参 cat/kw）
+│   ├── detail.html    内容/详情页（三级，URL 传参 id）
+│   ├── login.html     登录（图形验证码 + token）
+│   ├── register.html  注册
+│   ├── mine.html      个人中心（对应指导书 profile.html）
+│   ├── category.html  社区（二级）
+│   ├── message.html   消息
+│   ├── chat.html      聊天
+│   ├── ai.html        AI 智能客服（LLM 功能）
+│   ├── admin.html     后台管理（鉴权 + 4实体CRUD + 自研Canvas仪表盘）
+│   ├── settings.html  扩展页
+│   ├── css/           reset.css + xuziran.css（公共，姓名全拼命名）+ 各页样式
+│   ├── js/            xzr_config.js + xzr_api.js（接口层）+ common.js + 各页脚本
+│   ├── images/        图片素材（必须自有）
+│   └── design-refs/   58同城原版样式参考截图（相似度评分依据）
+├── backend/           后端（BAAS 云端数据层）
+│   ├── supabase/      schema.sql（建表+测试数据）+ rls.sql（行级安全）+ functions/ai-proxy（LLM代理）
+│   └── 24002120223-xuziran.sql  数据库导出存档
 ├── agents.md / README.md  项目规则与说明（README 含项目概况、技术架构、本地运行步骤）
 ├── 24002120223-xuziran-prompt.md       AI 提示词记录（只追加不覆盖）
 ├── 24002120223-xuziran-interface.md    接口文档
 ├── 24002120223-xuziran-database.md     数据库文档
-├── backend/supabase/   schema.sql（建表+测试数据）+ rls.sql（行级安全）
-├── css/                reset.css + xuziran.css（公共，姓名全拼命名）+ 各页样式
-├── js/                 xzr_config.js + xzr_api.js（接口层）+ common.js + 各页脚本
-├── images/             图片素材（必须自有）
-├── design-refs/        58同城原版样式参考截图（相似度评分依据）
-└── start.command       双击启动本地服务器（macOS）
+└── start.command       双击启动本地服务器（服务 frontend/ 目录，localhost:8223 直达首页）
 ```
 
 禁止出现 node_modules、.env、日志、临时文件等无关文件；git 仓库必须有 .gitignore。

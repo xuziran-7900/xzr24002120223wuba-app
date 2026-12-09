@@ -100,9 +100,12 @@ function xuziranRenderTabbar(active, messageUnread) {
   const items2 = items.map(it => (notLogged && it.key === 'mine') ? Object.assign({}, it, { label: '未登录' }) : it);
   const html = items2.map(it => {
     if (it.publish) {
-      /* 发布按钮：所有页面统一显示"发布"，纯展示不可点（点击无反应） */
+      /* 发布按钮：仅还原 58 样式，纯展示不可点（点击无反应） */
+      const inner = active === 'category'
+        ? `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.2"/></svg><i>全能发</i>`
+        : it.label;
       return `<div class="xuziran_tabbar_publish">
-        <span class="xuziran_publish_btn" aria-label="${it.label}">${it.label}</span>
+        <span class="xuziran_publish_btn" aria-label="${it.label}">${inner}</span>
       </div>`;
     }
     /* 消息tab固定显示红色 hi 气泡（还原参考图） */

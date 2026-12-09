@@ -45,24 +45,28 @@ http://localhost:8223/index.html
 
 ```
 wuba-app/
-├── index.html            首页（一级）：金刚区15宫格、双列信息流
-├── list.html             列表页（二级）：分类筛选、卡片列表、分页加载
-├── detail.html           详情页（三级）：URL传参id、统计三栏、相关推荐
-├── login/register.html   登录/注册：图形验证码、SHA-256密码、token保持
-├── mine.html             个人中心
-├── category/message/chat/ai.html  社区/消息/聊天/AI客服
-├── settings.html         扩展页
-├── admin.html            后台管理：鉴权拦截+4实体CRUD+自研Canvas仪表盘
-├── css/                  reset.css + xuziran.css（公共）+ 各页样式
-├── js/                   xzr_config.js + xzr_api.js（接口层）+ common.js + 各页脚本
-├── backend/supabase/     数据层：schema.sql（建表+测试数据）+ rls.sql（行级安全策略）
-├── images/               帖子图20张 + 头像7张 + 金刚区图标（全部自有素材）
-├── design-refs/          58同城原版样式参考截图（页面相似度依据）
+├── index.html            仓库根跳转页（自动进入 frontend/index.html）
+├── frontend/             前端（静态站点根，本地服务器直接服务本目录）
+│   ├── index.html        首页（一级）：金刚区15宫格、双列信息流
+│   ├── list.html         列表页（二级）：分类筛选、卡片列表、分页加载
+│   ├── detail.html       详情页（三级）：URL传参id、统计三栏、相关推荐
+│   ├── login/register.html 登录/注册：图形验证码、SHA-256密码、token保持
+│   ├── mine.html         个人中心
+│   ├── category/message/chat/ai.html  社区/消息/聊天/AI客服
+│   ├── settings.html     扩展页
+│   ├── admin.html        后台管理：鉴权拦截+4实体CRUD+自研Canvas仪表盘
+│   ├── css/              reset.css + xuziran.css（公共）+ 各页样式
+│   ├── js/               xzr_config.js + xzr_api.js（接口层）+ common.js + 各页脚本
+│   ├── images/           帖子图20张 + 头像7张 + 金刚区图标（全部自有素材）
+│   └── design-refs/      58同城原版样式参考截图（页面相似度依据）
+├── backend/              后端（BAAS 云端数据层）
+│   ├── supabase/         schema.sql（建表+测试数据）+ rls.sql（行级安全）+ functions/ai-proxy
+│   └── 24002120223-xuziran.sql  数据库导出存档
 ├── agents.md             项目规则（命名/目录/代码风格约定）
 ├── 24002120223-xuziran-prompt.md         AI提示词记录（15条，含时间/模型）
 ├── 24002120223-xuziran-interface.md      接口文档（10个接口，含请求/响应示例）
-├── 24002120223-xuziran-database.md + backend/supabase/schema.sql  数据库文档与导出（建表+RLS+测试数据）
-└── start.command         双击启动本地服务器
+├── 24002120223-xuziran-database.md       数据库文档（建表+RLS+测试数据）
+└── start.command         双击启动本地服务器（服务 frontend/）
 ```
 
 ## 五、要求对照自检
