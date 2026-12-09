@@ -72,10 +72,13 @@
 }
 .xuziran_msg_weak span { cursor: pointer; color: #bbb; }
 
-/* 开启消息提醒横幅：浅粉底深色字 + 橙色胶囊按钮 */
+/* 开启消息提醒横幅：浅粉底深色字 + 橙色胶囊按钮（还原真机：固定钉在底部导航正上方） */
 .xuziran_msg_remind {
-  position: sticky; bottom: calc(60px + env(safe-area-inset-bottom));
-  margin: 12px 14px 0; padding: 10px 12px 10px 14px;
+  position: fixed; bottom: calc(50px + env(safe-area-inset-bottom));
+  left: 50%; transform: translateX(-50%);
+  width: calc(100% - 28px); max-width: 347px;
+  z-index: 5;
+  padding: 10px 12px 10px 14px;
   background: #fdecec; border-radius: 12px;
   color: #55221e; font-size: 12px;
   display: flex; align-items: center; gap: 8px;
@@ -87,6 +90,9 @@
 }
 .xuziran_remind_close { color: #c99; font-size: 14px; padding: 0 2px; cursor: pointer; }
 
+/* 消息页页脚隐藏（还原真机：提醒横幅贴底，与找工作页 jobmode 同一处理） */
+body[data-tabbar-active="message"] .xuziran_footer { display: none; }
+
 /* tab */
 .xuziran_msg_tabs {
   display: flex; gap: 24px; padding: 14px 14px 6px;
@@ -94,8 +100,8 @@
 .xuziran_msg_tab { font-size: 16px; color: #999; cursor: pointer; }
 .xuziran_msg_tab.xuziran_active { font-size: 18px; font-weight: 800; color: #1a1a1a; }
 
-/* 消息列表：大头像 + 大字昵称（还原参考图行高） */
-.xuziran_msg_list { background: #fff; padding-bottom: 90px; }
+/* 消息列表：大头像 + 大字昵称（还原参考图行高；列表后留白由提醒横幅贴底自然形成） */
+.xuziran_msg_list { background: #fff; }
 .xuziran_msg_item {
   display: flex; gap: 12px; padding: 12px 14px;
   align-items: center;

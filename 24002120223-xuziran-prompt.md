@@ -401,3 +401,9 @@ AI辅助开发与LLM调用：（1）规范使用AI，提示词记录不少于10�
 你整理完文件夹后，你把有bug的地方调整一下
 ```
 产出：全量扫描前端静态资源引用，修复两处 Bug：①category.html"卖车避坑君"引用不存在的 images/avatars/avatar-7.jpg → 改为 avatar-6.jpg（服务器日志长期 404）；②common.js 信息流封面 images/post-${p.id}.jpg 在后台新增数据 id>20 时会 404 → 改为 (p.id-1)%20+1 轮换映射到实际存在的 post-1~20.jpg。
+
+**提示词 63**
+```
+你这个页面底部排版的话还是不对（附 message.html 截图）
+```
+产出：对照 design-refs/message.png 修正消息页底部排版：①"打开消息提醒"横幅改 position:fixed 钉在底部导航正上方（bottom:50px，347px宽居中，z-index:5），不再被页脚顶起；②隐藏消息页课程页脚（与找工作页 jobmode 同一处理）；③消息列表去掉 90px 多余 padding-bottom；④tab 顺序按真机调整为"全部/未读"在上、弱化提示在下。浏览器实测：横幅底边与导航顶边 0px 间隙、左右边距 14px、页脚不可见。
