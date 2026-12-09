@@ -8,7 +8,6 @@
 const XUZIRAN_ICONS = {
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>',
   category: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
-  publish: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>',
   message: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/></svg>',
   mine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>',
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
@@ -90,7 +89,6 @@ function xuziranRenderTabbar(active, messageUnread) {
   const items = [
     { key: 'index',    label: '推荐',   icon: ICONS.home,      href: 'index.html' },
     { key: 'category', label: '社区',   icon: ICONS.community, href: 'category.html' },
-    { key: 'publish',  label: '发布',   publish: true,          href: 'publish.html' },
     { key: 'message',   label: '消息',   icon: ICONS.message,   href: 'message.html', badge: 'hi' },
     { key: 'mine',      label: '我的',   icon: ICONS.mine,      href: 'mine.html' }
   ];
@@ -99,15 +97,6 @@ function xuziranRenderTabbar(active, messageUnread) {
   try { notLogged = !localStorage.getItem('xzr_token'); } catch (e) {}
   const items2 = items.map(it => (notLogged && it.key === 'mine') ? Object.assign({}, it, { label: '未登录' }) : it);
   const html = items2.map(it => {
-    if (it.publish) {
-      /* 社区页中间按钮为「全能发」（相机图标+文字），其余页为「发布」 */
-      const inner = active === 'category'
-        ? `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.2"/></svg><i>全能发</i>`
-        : it.label;
-      return `<div class="xuziran_tabbar_publish">
-        <a class="xuziran_publish_btn" href="${it.href}" aria-label="${it.label}">${inner}</a>
-      </div>`;
-    }
     /* 消息tab固定显示红色 hi 气泡（还原参考图） */
     return `<a class="xuziran_tabbar_item ${it.key === active ? 'xuziran_active' : ''}" href="${it.href}" data-key="${it.key}">
       <span class="xuziran_tabbar_icon">${it.icon}</span>

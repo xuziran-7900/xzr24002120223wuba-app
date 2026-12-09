@@ -371,3 +371,9 @@ AI辅助开发与LLM调用：（1）规范使用AI，提示词记录不少于10�
 你把这个浏览记录页面给我删了
 ```
 产出：删除 history.html 页面；mine.html 功能宫格移除"浏览记录"入口（五格→四格）；js/detail.js 删除 pushHistory 浏览历史本地存储死代码及相关注释；agents.md/README.md 目录树改为 settings.html 扩展页、前台页面数 13→12；前台剩余页面：首页/列表/详情/我的/登录/注册/社区/消息/聊天/发布/AI客服/设置。
+
+**提示词 59**
+```
+发布页面也删了
+```
+产出：删除 publish.html、css/publish.css、js/publish.js；js/common.js 底部导航移除中间"发布"大按钮（tabbar 5→4）及全能发分支、未用发布图标；css/xuziran.css 删除发布按钮样式；mine.html"我的帖子"改为仅展示、"发布房源"改 javascript:void(0)；agents.md/README.md 目录树与页面数同步 12→11；前台剩余页面：首页/列表/详情/我的/登录/注册/社区/消息/聊天/AI客服/设置。
