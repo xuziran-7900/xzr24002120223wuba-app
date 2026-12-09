@@ -35,6 +35,8 @@
   scrollbar-width: none;
 }
 #xuziran_list_page.xuziran_jobmode #xuziran_list::-webkit-scrollbar { display: none; }
+/* 职位模式：页脚版权块收进滚动列表，不占固定头部空间 */
+#xuziran_list_page.xuziran_jobmode .xuziran_footer { display: none; }
 .xuziran_job_navtitle { display: flex; align-items: baseline; gap: 8px; }
 .xuziran_job_navtitle_main { font-size: 22px; font-weight: 800; color: #1c1c1c; }
 .xuziran_job_navtitle em {
