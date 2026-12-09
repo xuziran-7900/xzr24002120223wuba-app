@@ -4,28 +4,27 @@
  * ============================================ */
 
 body {
-  background: #f5f6f8;
+  background: #000;
 }
 
 .xuziran_detail_wrap {
   max-width: 375px; margin: 0 auto;
-  background: #f5f6f8;
+  background: #000;
   min-height: 100vh;
   position: relative;
-  box-shadow: 0 0 18px rgba(0,0,0,.08);
 }
 @media (max-width: 480px) {
   .xuziran_detail_wrap { max-width: 100%; box-shadow: none; }
 }
 
-/* 信息流卡片：白底圆角，左右留边（还原样式图） */
+/* 信息流卡片：白底圆角浮层浮于黑底，左右 12px、卡片间 12px 黑缝（真机实测 36px@3x） */
 .xuziran_dcard {
-  margin: 0 8px 10px;
+  margin: 0 12px 12px;
   background: #fff;
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
 }
-.xuziran_dcard:first-child { margin-top: 8px; }
+.xuziran_dcard:first-child { margin-top: 12px; }
 
 /* 图集：横向滑动（scroll-snap）+ 计数角标 */
 .xuziran_gstrip {
@@ -59,9 +58,9 @@ body {
   width: 22px; height: 22px;
 }
 
-/* 主图 */
+/* 主图（真机：图集高约卡宽的 0.75，351px 卡宽对应 264px） */
 .xuziran_detail_gallery {
-  position: relative; width: 100%; height: 320px; overflow: hidden;
+  position: relative; width: 100%; height: 264px; overflow: hidden;
   background: #eee;
 }
 .xuziran_detail_gallery img {
@@ -175,7 +174,7 @@ body {
   width: 22px; height: 22px;
 }
 .xuziran_action_btn {
-  flex: 1; height: 44px; border-radius: 22px; border: none;
+  flex: 1; height: 45px; border-radius: 22px; border: none;
   font-size: 16px; font-weight: 500; cursor: pointer;
 }
 .xuziran_btn_chat {
