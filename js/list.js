@@ -16,6 +16,7 @@
 
   /* 找工作模式：标题行/搜索行/横幅/chips，隐藏通用搜索与右侧占位 */
   if (isJobCat) {
+    document.getElementById('xuziran_list_page').classList.add('xuziran_jobmode');
     document.getElementById('xuziran_job_navtitle').style.display = 'flex';
     document.getElementById('xuziran_job_searchrow').style.display = 'block';
     document.getElementById('xuziran_job_recruit').style.display = 'flex';

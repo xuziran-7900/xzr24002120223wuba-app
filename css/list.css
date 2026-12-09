@@ -17,20 +17,34 @@
 }
 
 /* ---------- 找工作专属：标题行/搜索行/chips（样式图） ---------- */
+/* 职位模式：头部淡蓝渐变背景（参考真机），向下过渡到列表灰底 */
+#xuziran_list_page.xuziran_jobmode {
+  background: linear-gradient(180deg, #d9e8fa 0, #e6f0fc 150px, #f5f6f7 240px);
+}
+#xuziran_list_page.xuziran_jobmode .xuziran_nav { background: transparent; box-shadow: none; }
 .xuziran_job_navtitle { display: flex; align-items: baseline; gap: 8px; }
-.xuziran_job_navtitle_main { font-size: 20px; font-weight: 800; color: #222; }
-.xuziran_job_navtitle em { font-style: normal; font-size: 12px; font-weight: 600; color: #4d80f0; }
+.xuziran_job_navtitle_main { font-size: 22px; font-weight: 800; color: #1c1c1c; }
+.xuziran_job_navtitle em {
+  font-style: italic; font-size: 12px; font-weight: 700; color: #f04531;
+  font-family: "Kaiti SC", "STKaiti", serif;
+}
 .xuziran_job_recruit {
-  display: flex; flex-direction: column; align-items: center; gap: 1px;
-  font-size: 10px; color: #333; white-space: nowrap;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 10px; color: #333; white-space: nowrap; cursor: pointer;
+}
+.xuziran_jr_circle {
+  width: 32px; height: 32px; border-radius: 50%; background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 1px 4px rgba(30,80,160,.12);
 }
 .xuziran_job_searchrow {
-  display: block; padding: 4px 12px 8px; background: #fff;
+  display: block; padding: 4px 12px 8px;
 }
 .xuziran_job_searchbox {
   display: flex; align-items: center; gap: 6px;
-  border: 1.5px solid #222; border-radius: 20px;
-  background: #fff; height: 40px; padding: 0 4px 0 12px;
+  border: none; border-radius: 20px;
+  background: #fff; height: 40px; padding: 0 4px 0 14px;
+  box-shadow: 0 1px 4px rgba(30,80,160,.08);
 }
 .xuziran_job_city {
   display: flex; align-items: center; gap: 4px;
