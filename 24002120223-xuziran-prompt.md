@@ -431,3 +431,9 @@ AI辅助开发与LLM调用：（1）规范使用AI，提示词记录不少于10�
 （SQL运行Success后）实测三种写场景全部201——RLS未拦截，判断云端残留早期MCP配置的旧宽松策略（名字未知，DROP IF EXISTS 未删到）
 ```
 产出：rls.sql 增加 DO 块前置清空 xzr_houses/xzr_jobs/xzr_secondhand/xzr_users 四表全部旧策略（pg_policies 遍历），再统一重建公开读 + x-admin-token 令牌写策略；用户重跑后再次实测。
+
+**提示词 68**
+```
+（最新 rls.sql 运行 Success 后）复测验证 RLS 收紧生效
+```
+产出：实测 ①匿名写 xzr_jobs → 42501 行级安全拦截；②注册用户 token（x-admin-token）写 → 201 成功；③伪造 token（手机号未注册）写 → 拦截；④匿名 DELETE 返回 204 但数据仍在（RLS 使行不可见，实际未删）；⑤公开读 200 正常；⑥注册匿名插入仍可用；测试数据全部清理。云端"接口层 token 前置拦截 + RLS 行级安全双重防御"生效。
