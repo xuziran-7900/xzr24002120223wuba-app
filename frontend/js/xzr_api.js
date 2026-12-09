@@ -328,7 +328,8 @@
     const table = XZR_TABLES[entity];
     if (!table) return xzrErr(400, '未知实体');
     try {
-      const res = await xzrRequest('POST', table, { body: row, headers: { Prefer: 'return=representation' } });
+      /* 写操作请求头携带登录 token（接口层校验未登录返回401 + 云端RLS校验令牌双重防御） */
+      const res = await xzrRequest('POST', table, { body: row, headers: { Prefer: 'return=representation', Authorization: 'Bearer ' + xzrGetToken() } });
       if (!res.ok) return xzrErr(500, '新增失败');
       cacheClearAll();
       return xzrOk(null, '新增成功');
@@ -343,7 +344,7 @@
     const table = XZR_TABLES[entity];
     if (!table) return xzrErr(400, '未知实体');
     try {
-      const res = await xzrRequest('PATCH', table + '?id=eq.' + encodeURIComponent(id), { body: row });
+      const res = await xzrRequest('PATCH', table + '?id=eq.' + encodeURIComponent(id), { body: row, headers: { Authorization: 'Bearer ' + xzrGetToken() } });
       if (!res.ok) return xzrErr(500, '修改失败');
       cacheClearAll();
       return xzrOk(null, '修改成功');
@@ -358,7 +359,7 @@
     const table = XZR_TABLES[entity];
     if (!table) return xzrErr(400, '未知实体');
     try {
-      const res = await xzrRequest('DELETE', table + '?id=eq.' + encodeURIComponent(id));
+      const res = await xzrRequest('DELETE', table + '?id=eq.' + encodeURIComponent(id), { headers: { Authorization: 'Bearer ' + xzrGetToken() } });
       if (!res.ok) return xzrErr(500, '删除失败');
       cacheClearAll();
       return xzrOk(null, '删除成功');

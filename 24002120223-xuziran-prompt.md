@@ -407,3 +407,9 @@ AI辅助开发与LLM调用：（1）规范使用AI，提示词记录不少于10�
 你这个页面底部排版的话还是不对（附 message.html 截图）
 ```
 产出：对照 design-refs/message.png 修正消息页底部排版：①"打开消息提醒"横幅改 position:fixed 钉在底部导航正上方（bottom:50px，347px宽居中，z-index:5），不再被页脚顶起；②隐藏消息页课程页脚（与找工作页 jobmode 同一处理）；③消息列表去掉 90px 多余 padding-bottom；④tab 顺序按真机调整为"全部/未读"在上、弱化提示在下。浏览器实测：横幅底边与导航顶边 0px 间隙、左右边距 14px、页脚不可见。
+
+**提示词 64**
+```
+（选中"实测发现云端 RLS 对匿名写并没有真正拦截…"的说明）你改啊
+```
+产出：重写 backend/supabase/rls.sql——信息表写策略改为校验请求头登录令牌（Bearer eyJ1aWQ… base64 JSON）并通过 RLS 子查询校验令牌内手机号必须为 xzr_users 已注册用户，未携带/伪造令牌 42501 拒绝；用户表改/删需令牌格式、注册匿名插入保留（避免策略自查询递归）；frontend/js/xzr_api.js 三个后台写接口（adminAdd/adminUpdate/adminDelete）请求头改带 Authorization: Bearer <登录token>；接口文档/数据库文档同步；待 Supabase SQL Editor 执行后生效。

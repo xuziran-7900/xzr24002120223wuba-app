@@ -8,6 +8,8 @@
 > ```
 >
 > 请求头携带 `apikey` 与 `Authorization: Bearer <publishable key>`（匿名公开密钥）。
+> **后台写接口（新增/修改/删除）另需登录令牌**：`Authorization: Bearer <登录token>`（base64 JSON），
+> 云端 RLS 校验令牌内手机号必须是 xzr_users 已注册用户，未登录/伪造令牌返回 42501 权限拒绝。
 
 ## 1. 信息列表
 

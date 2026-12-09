@@ -72,7 +72,7 @@ xzr_users（用户）1 ──▶ 登录 / 注册 / 个人中心
 
 ## 三、RLS 与权限
 
-四张表均开启 **RLS（Row Level Security）**，策略为 anon 角色可读、可写（课程演示需要后台增删改查），并提供表级 GRANT：
+四张表均开启 **RLS（Row Level Security）**：anon 角色可读（前台列表/详情/搜索）；**写操作要求请求头携带登录令牌**（`Authorization: Bearer <token>`，token 为登录时生成的 base64 JSON），信息表策略还会通过 RLS 子查询校验令牌内手机号必须是 xzr_users 已注册用户，未携带/伪造令牌直接 42501 拒绝；用户表注册匿名可写、改删需令牌。策略全文见 [backend/supabase/rls.sql](backend/supabase/rls.sql)，表级 GRANT：
 
 ```sql
 grant insert, update, delete on public.xzr_houses, public.xzr_jobs,
