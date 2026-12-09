@@ -395,3 +395,9 @@ AI辅助开发与LLM调用：（1）规范使用AI，提示词记录不少于10�
 你把前后端的文件夹给我整理一下，好好放，前端整理在一起后端整在一起（澄清后选择：硬分 frontend/backend）
 ```
 产出：12个前台页面+css/js/images/design-refs 整体 git mv 进 frontend/（前端静态站点根）；backend/ 收纳 supabase(schema.sql+rls.sql+functions/ai-proxy) 与数据库导出 24002120223-xuziran.sql；根目录新建跳转 index.html 保证 GitHub Pages 根网址仍可访问；start.command 改为 --directory frontend 使 localhost:8223 网址不变；agents.md/README.md 目录树同步更新；文档 md 与报告仍留根目录。
+
+**提示词 62**
+```
+你整理完文件夹后，你把有bug的地方调整一下
+```
+产出：全量扫描前端静态资源引用，修复两处 Bug：①category.html"卖车避坑君"引用不存在的 images/avatars/avatar-7.jpg → 改为 avatar-6.jpg（服务器日志长期 404）；②common.js 信息流封面 images/post-${p.id}.jpg 在后台新增数据 id>20 时会 404 → 改为 (p.id-1)%20+1 轮换映射到实际存在的 post-1~20.jpg。

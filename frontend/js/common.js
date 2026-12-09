@@ -162,7 +162,7 @@ function xuziranRenderFeedItem(p) {
   return `
     <a class="xuziran_feed_item" href="detail.html?id=${p.id}">
       <div class="xuziran_feed_cover">
-        <img src="images/post-${p.id}.jpg" alt="${p.title}" loading="lazy">
+        <img src="images/post-${(p.id - 1) % 20 + 1}.jpg" alt="${p.title}" loading="lazy">
       </div>
       <div class="xuziran_feed_body">
         <div class="xuziran_feed_title">${p.title}</div>
