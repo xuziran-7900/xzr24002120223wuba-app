@@ -3,25 +3,25 @@
  * 设置页（按58同城真机 1:1 还原：全宽白色分组 + 组间灰缝 + 右值箭头）
  * ============================================ */
 
-/* 页面底色改灰，让分组间的 8px 缝隙显色（仅设置页） */
+/* 页面底色改灰，让分组间的缝隙显色（仅设置页） */
 #xuziran_settings_page { background: #f3f3f5; }
+/* 还原真机：蓝色协议链接就是页面最后内容，隐藏课程页脚 */
+#xuziran_settings_page .xuziran_footer { display: none; }
 
-/* 分组：全宽白底，组间 8px 灰缝 */
+/* 分组：全宽白底，组间 10px 灰缝 */
 .xuziran_set_group {
   background: #fff;
-  margin: 8px 0 0;
+  margin: 10px 0 0;
   overflow: hidden;
 }
 .xuziran_set_group:first-of-type { margin-top: 0; }
 
-/* 行：左标签 + 右值箭头，行高约 62px */
+/* 行：左标签 + 右值箭头（真机行高约 78px，行间无分隔线） */
 .xuziran_set_item {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 16px; height: 62px;
-  border-bottom: 1px solid #f4f4f4; cursor: pointer;
+  padding: 0 16px; height: 78px; cursor: pointer;
 }
-.xuziran_set_item:last-child { border-bottom: none; }
-.xuziran_set_label { font-size: 16px; color: #333; }
+.xuziran_set_label { font-size: 17px; color: #333; }
 .xuziran_set_right {
   display: inline-flex; align-items: center; gap: 8px;
   color: #999; font-size: 14px;
@@ -34,22 +34,20 @@
   transform: rotate(-45deg); margin-left: 4px; flex: none;
 }
 
-/* 切换账号 / 退出登录 双行白底 */
+/* 切换账号 / 退出登录：两个独立白块，中间灰缝（还原真机），行高较列表矮 */
 .xuziran_set_actions { margin-bottom: 0; }
 .xuziran_set_action {
-  height: 62px; display: flex; align-items: center; justify-content: center;
+  height: 60px; display: flex; align-items: center; justify-content: center;
   font-size: 16px; color: #333; cursor: pointer;
-  border-bottom: 1px solid #f4f4f4;
 }
-.xuziran_set_action:last-child { border-bottom: none; }
-.xuziran_set_logout { color: #999; }
+.xuziran_set_logout { color: #a8a8a8; }
 
-/* 底部灰底蓝色链接区 */
+/* 底部灰底蓝色链接区（真机三行紧凑） */
 .xuziran_set_footer {
   background: transparent;
-  padding: 24px 0 44px; text-align: center;
+  padding: 20px 0 44px; text-align: center;
 }
 .xuziran_set_footer a {
-  display: block; margin: 10px 0;
-  font-size: 13px; color: #4e6ef2; text-decoration: none;
+  display: block; margin: 6px 0;
+  font-size: 13px; color: #3c7bfd; text-decoration: none;
 }
