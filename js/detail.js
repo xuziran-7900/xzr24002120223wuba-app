@@ -2,20 +2,11 @@
  * detail.js · 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash
  * 详情页（三级页面）：location.search 解析 uid → 详情接口加载
  * 还原真机：纵向滚动信息流，每条信息一个完整卡片，当前条后接同表推荐
- * 功能：图集滑动计数、收藏(本地存储)、浏览历史、在线聊/打电话
+ * 功能：图集滑动计数、收藏(本地存储)、在线聊/打电话
  * ============================================================ */
 (function () {
   const $ = (s) => document.getElementById(s);
   const uid = new URLSearchParams(location.search).get('id') || 'houses-1';
-
-  /* 浏览历史（本地存储，供 history.html 展示） */
-  function pushHistory(uid, title, image) {
-    let h = [];
-    try { h = JSON.parse(localStorage.getItem('xuziran_browse_hist') || '[]'); } catch (e) {}
-    h = h.filter(x => x.uid !== uid);
-    h.unshift({ uid: uid, title: title, image: image, time: Date.now() });
-    localStorage.setItem('xuziran_browse_hist', JSON.stringify(h.slice(0, 50)));
-  }
 
   /* 伪随机但稳定的辅助字段（同一uid每次一致） */
   function pickByUid(u, arr) {
@@ -211,7 +202,6 @@
       }
       const p = res.data;
       document.title = p.title + ' - 58同城 - 徐子然 24002120223';
-      pushHistory(p.uid, p.title, p.image);
 
       /* 同表更多信息 → 滚动信息流后续卡片 */
       const more = await xzrApi.getPostList({ table: p.table, page: 1, size: 6 });

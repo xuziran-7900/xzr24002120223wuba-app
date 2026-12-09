@@ -11,7 +11,7 @@
 **项目发布地址（GitHub 公开仓库）**：https://github.com/xuziran-7900/xzr24002120223wuba-app
 （发布方式：Git 持续推送，`git clone https://github.com/xuziran-7900/xzr24002120223wuba-app.git` 可完整获取项目）
 
-- 前台页面 **16 个**（≥8 要求）：首页、列表页、详情页、登录页、注册页、个人中心、社区、消息、聊天、发布、AI客服、收藏、浏览历史、钱包、优惠券、设置
+- 前台页面 **12 个**（≥8 要求）：首页、列表页、详情页、登录页、注册页、个人中心、社区、消息、聊天、发布、AI客服、设置
 - 后台管理 **1 套**：仪表盘（自研 Canvas 图表）+ 房产/招聘/二手/用户 4 实体增删改查
 - **不使用任何第三方资源**：无第三方 JS/CSS 库（不用 ECharts）、无图标字体库（不用 iconfont）、无 CDN；所有图标为手写内联 SVG，图表为手写 Canvas 绘制，图片素材全部自有
 
@@ -51,7 +51,7 @@ wuba-app/
 ├── login/register.html   登录/注册：图形验证码、SHA-256密码、token保持
 ├── mine.html             个人中心
 ├── category/message/chat/publish/ai.html  社区/消息/聊天/发布/AI客服
-├── history/settings.html  扩展页
+├── settings.html         扩展页
 ├── admin.html            后台管理：鉴权拦截+4实体CRUD+自研Canvas仪表盘
 ├── css/                  reset.css + xuziran.css（公共）+ 各页样式
 ├── js/                   xzr_config.js + xzr_api.js（接口层）+ common.js + 各页脚本
@@ -69,7 +69,7 @@ wuba-app/
 
 | 评分项 | 情况 |
 |---|---|
-| 页面≥8、viewport、结构完整 | 16个前台页面，全部通过 |
+| 页面≥8、viewport、结构完整 | 12个前台页面，全部通过 |
 | 前后端分离、资源分类、英文命名 | js/css/images/backend 分类，全英文命名 |
 | agents.md、文件头注释（姓名/学号/时间/模型） | 全部具备 |
 | 页面相似度 | 首页/找工作/详情/社区/消息/聊天/发布/我的按 design-refs 原版截图 1:1 还原 |
