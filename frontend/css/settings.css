@@ -3,31 +3,31 @@
  * 设置页（按58同城真机 1:1 还原：全宽白色分组 + 组间灰缝 + 右值箭头）
  * ============================================ */
 
-/* 页面底色改灰，让分组间的缝隙显色（仅设置页） */
-#xuziran_settings_page { background: #f3f3f5; }
+/* 页面底色改灰（真机灰缝色 #eff0f3），分组间 11px 缝隙显色（仅设置页） */
+#xuziran_settings_page { background: #eff0f3; }
 /* 还原真机：蓝色协议链接就是页面最后内容，隐藏课程页脚 */
 #xuziran_settings_page .xuziran_footer { display: none; }
 /* 导航：标题加粗加大、去掉底部细线（原图导航与内容白底连成一体） */
 #xuziran_settings_page .xuziran_nav { border-bottom: none; }
 #xuziran_settings_page .xuziran_nav_title { font-size: 18px; font-weight: 700; }
 
-/* 分组：全宽白底，组间 10px 灰缝 */
+/* 分组：全宽白底，组间 11px 灰缝（真机 36px@3x 换算） */
 .xuziran_set_group {
   background: #fff;
-  margin: 10px 0 0;
+  margin: 11px 0 0;
   overflow: hidden;
 }
 .xuziran_set_group:first-of-type { margin-top: 0; }
 
-/* 行：左标签 + 右值箭头（真机行高约 78px，行间无分隔线） */
+/* 行：左标签 + 右值箭头（真机行高 149px@3x÷3×0.933 ≈ 46px，行间无分隔线） */
 .xuziran_set_item {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 16px; height: 78px; cursor: pointer;
+  padding: 0 16px; height: 46px; cursor: pointer;
 }
-.xuziran_set_label { font-size: 17px; color: #333; }
+.xuziran_set_label { font-size: 16px; color: #333; }
 .xuziran_set_right {
   display: inline-flex; align-items: center; gap: 8px;
-  color: #999; font-size: 14px;
+  color: #999; font-size: 13px;
 }
 
 /* 右侧箭头（手写 CSS 箭头，无第三方资源） */
@@ -37,10 +37,10 @@
   transform: rotate(-45deg); margin-left: 4px; flex: none;
 }
 
-/* 切换账号 / 退出登录：两个独立白块，中间灰缝（还原真机），行高较列表矮 */
+/* 切换账号 / 退出登录：两个独立全宽白块，中间 11px 灰缝（还原真机），行高与列表一致 46px */
 .xuziran_set_actions { margin-bottom: 0; }
 .xuziran_set_action {
-  height: 60px; display: flex; align-items: center; justify-content: center;
+  height: 46px; display: flex; align-items: center; justify-content: center;
   font-size: 16px; color: #333; cursor: pointer;
 }
 .xuziran_set_logout { color: #a8a8a8; }
