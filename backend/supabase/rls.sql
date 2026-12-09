@@ -13,9 +13,12 @@ ALTER TABLE xzr_jobs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE xzr_secondhand ENABLE ROW LEVEL SECURITY;
 ALTER TABLE xzr_users ENABLE ROW LEVEL SECURITY;
 
--- 前台信息表：公开读
+-- 前台信息表：公开读（幂等：先删旧策略再建）
+DROP POLICY IF EXISTS "public_read_houses" ON xzr_houses;
 CREATE POLICY "public_read_houses" ON xzr_houses FOR SELECT USING (true);
+DROP POLICY IF EXISTS "public_read_jobs" ON xzr_jobs;
 CREATE POLICY "public_read_jobs" ON xzr_jobs FOR SELECT USING (true);
+DROP POLICY IF EXISTS "public_read_secondhand" ON xzr_secondhand;
 CREATE POLICY "public_read_secondhand" ON xzr_secondhand FOR SELECT USING (true);
 
 -- 令牌校验函数：自定义头 x-admin-token 格式 "Bearer <base64JSON>"（JS 端 btoa(JSON.stringify({uid,phone,t}))
@@ -50,7 +53,9 @@ CREATE POLICY "admin_write_secondhand" ON xzr_secondhand FOR ALL TO anon
 
 -- 用户表：公开读 + 注册匿名可写；修改/删除要求携带登录令牌
 -- （注：用户表策略内不能再自查询本表，故只校验令牌格式，防自引用递归）
+DROP POLICY IF EXISTS "public_insert_users" ON xzr_users;
 CREATE POLICY "public_insert_users" ON xzr_users FOR INSERT WITH CHECK (true);
+DROP POLICY IF EXISTS "public_read_users" ON xzr_users;
 CREATE POLICY "public_read_users" ON xzr_users FOR SELECT USING (true);
 
 DROP POLICY IF EXISTS "admin_update_users" ON xzr_users;

@@ -419,3 +419,9 @@ AI辅助开发与LLM调用：（1）规范使用AI，提示词记录不少于10�
 （继续RLS收紧）实测发现 Supabase 网关把 Authorization 头按 JWT 强校验（Expected 3 parts in JWT; got 1），自定义 token 被拒 → 改用自定义头 x-admin-token 携带登录令牌
 ```
 产出：rls.sql 的 xzr_token_ok() 与用户表策略改读 x-admin-token 头；frontend/js/xzr_api.js 三个后台写接口请求头改 x-admin-token: Bearer <token>（Authorization 保持匿名密钥）；接口文档同步；待用户在 Supabase SQL Editor 运行最新 rls.sql 后实测验证。
+
+**提示词 66**
+```
+（附 Supabase SQL Editor 报错截图）运行 rls.sql 报 Error: 42710 policy "public_read_houses" already exists
+```
+产出：rls.sql 全部策略补齐 DROP POLICY IF EXISTS（公开读/插入策略也先删后建），整份脚本幂等可重复执行；用户重新运行后实测验证。
