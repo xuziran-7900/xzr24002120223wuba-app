@@ -425,3 +425,9 @@ AI辅助开发与LLM调用：（1）规范使用AI，提示词记录不少于10�
 （附 Supabase SQL Editor 报错截图）运行 rls.sql 报 Error: 42710 policy "public_read_houses" already exists
 ```
 产出：rls.sql 全部策略补齐 DROP POLICY IF EXISTS（公开读/插入策略也先删后建），整份脚本幂等可重复执行；用户重新运行后实测验证。
+
+**提示词 67**
+```
+（SQL运行Success后）实测三种写场景全部201——RLS未拦截，判断云端残留早期MCP配置的旧宽松策略（名字未知，DROP IF EXISTS 未删到）
+```
+产出：rls.sql 增加 DO 块前置清空 xzr_houses/xzr_jobs/xzr_secondhand/xzr_users 四表全部旧策略（pg_policies 遍历），再统一重建公开读 + x-admin-token 令牌写策略；用户重跑后再次实测。

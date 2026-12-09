@@ -13,6 +13,18 @@ ALTER TABLE xzr_jobs ENABLE ROW LEVEL SECURITY;
 ALTER TABLE xzr_secondhand ENABLE ROW LEVEL SECURITY;
 ALTER TABLE xzr_users ENABLE ROW LEVEL SECURITY;
 
+-- 第一步：清空四张表上的全部旧策略（早期 MCP 配置的宽松策略名字未知，全部删除重建）
+DO $$
+DECLARE r record;
+BEGIN
+  FOR r IN SELECT policyname, tablename FROM pg_policies
+           WHERE schemaname = 'public'
+             AND tablename IN ('xzr_houses', 'xzr_jobs', 'xzr_secondhand', 'xzr_users')
+  LOOP
+    EXECUTE format('DROP POLICY IF EXISTS %I ON public.%I', r.policyname, r.tablename);
+  END LOOP;
+END $$;
+
 -- 前台信息表：公开读（幂等：先删旧策略再建）
 DROP POLICY IF EXISTS "public_read_houses" ON xzr_houses;
 CREATE POLICY "public_read_houses" ON xzr_houses FOR SELECT USING (true);
