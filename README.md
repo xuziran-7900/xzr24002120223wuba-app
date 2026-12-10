@@ -11,7 +11,7 @@
 **项目发布地址（GitHub 公开仓库）**：https://github.com/xuziran-7900/xzr24002120223wuba-app
 （发布方式：Git 持续推送，`git clone https://github.com/xuziran-7900/xzr24002120223wuba-app.git` 可完整获取项目）
 
-- 前台页面 **11 个**（≥8 要求）：首页、列表页、详情页、登录页、注册页、个人中心、社区、消息、聊天、AI客服、设置
+- 前台页面 **10 个**（≥8 要求）：首页、列表页、详情页、登录及注册（一页两模式）、个人中心、社区、消息、聊天、AI客服、设置
 - 后台管理 **1 套**：仪表盘（自研 Canvas 图表）+ 房产/招聘/二手/用户 4 实体增删改查
 - **不使用任何第三方资源**：无第三方 JS/CSS 库（不用 ECharts）、无图标字体库（不用 iconfont）、无 CDN；所有图标为手写内联 SVG，图表为手写 Canvas 绘制，图片素材全部自有
 
@@ -50,7 +50,7 @@ wuba-app/
 │   ├── index.html        首页（一级）：金刚区15宫格、双列信息流
 │   ├── list.html         列表页（二级）：分类筛选、卡片列表、分页加载
 │   ├── detail.html       详情页（三级）：URL传参id、统计三栏、相关推荐
-│   ├── login/register.html 登录/注册：图形验证码、SHA-256密码、token保持
+│   ├── login.html     登录及注册（一页两模式）：图形验证码、SHA-256密码、token保持
 │   ├── mine.html         个人中心
 │   ├── category/message/chat/ai.html  社区/消息/聊天/AI客服
 │   ├── settings.html     扩展页

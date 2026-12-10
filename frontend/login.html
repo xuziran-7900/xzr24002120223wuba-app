@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<!-- 徐子然 24002120223 · 2026-12-10 · GLM-5.3-Flash · 登录页（按 IMG_2364 真机 1:1 还原：极简下划线输入 + 协议勾选 + 三方登录圆标） -->
+<!-- 徐子然 24002120223 · 2026-12-10 · GLM-5.3-Flash · 登录及注册（一页两模式，按 IMG_2364 真机 1:1 还原：极简下划线输入 + 协议勾选 + 三方登录圆标 + 注册模式图形验证码） -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -51,7 +51,43 @@
         <i></i>
         <a id="xuziran_lg_sms" href="javascript:;">手机号登录</a>
         <i></i>
-        <a href="register.html">验证码登录</a>
+        <a id="xuziran_lg_toreg" href="javascript:;">验证码登录</a>
+      </div>
+    </form>
+
+    <!-- 注册模式（同一页切换：真机设计语言，图形验证码在注册模式中） -->
+    <form id="xuziran_reg_form" class="xuziran_reg_form" novalidate style="display:none">
+      <div class="xuziran_lg_field">
+        <input type="text" id="xuziran_reg_nick" placeholder="给自己起个昵称" maxlength="12">
+      </div>
+      <div class="xuziran_lg_field">
+        <input type="tel" id="xuziran_reg_phone" placeholder="请输入手机号" maxlength="11">
+      </div>
+      <div class="xuziran_lg_field">
+        <input type="password" id="xuziran_reg_pwd" placeholder="设置密码（至少6位）">
+        <button type="button" class="xuziran_lg_eye" id="xuziran_reg_eye" aria-label="显示密码">
+          <svg class="xuziran_lg_eye_open" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#b8b8b8" stroke-width="1.7" stroke-linecap="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
+          <svg class="xuziran_lg_eye_off" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#b8b8b8" stroke-width="1.7" stroke-linecap="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 4l16 16"/></svg>
+        </button>
+      </div>
+      <div class="xuziran_lg_field">
+        <input type="password" id="xuziran_reg_pwd2" placeholder="确认密码">
+      </div>
+      <div class="xuziran_lg_field xuziran_lg_captcha">
+        <input type="text" id="xuziran_reg_captcha" placeholder="图形验证码" maxlength="4" autocomplete="off">
+        <canvas id="xuziran_captcha" class="xuziran_captcha" width="100" height="44" title="点击刷新验证码"></canvas>
+      </div>
+
+      <label class="xuziran_lg_agree">
+        <input type="checkbox" id="xuziran_reg_ok" checked>
+        <span class="xuziran_lg_dot"></span>
+        <span class="xuziran_lg_agreetext">已阅并同意<b>《隐私政策》</b>&amp;<b>《使用协议》</b></span>
+      </label>
+      <div id="xuziran_reg_error" class="xuziran_form_error"></div>
+
+      <button type="submit" class="xuziran_lg_btn">注 册</button>
+      <div class="xuziran_lg_links">
+        <a id="xuziran_lg_tologin" href="javascript:;">已有账号？直接登录</a>
       </div>
     </form>
 
