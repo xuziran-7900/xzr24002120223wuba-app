@@ -131,7 +131,7 @@ body {
 }
 .xuziran_feed_desc { font-size: 12px; color: var(--xuziran-muted); flex: 1; }
 .xuziran_feed_price { color: var(--xuziran-orange); font-weight: 700; font-size: 15px; }
-.xuziran_feed_price::before { content: '¥'; font-size: 12px; margin-right: 1px; }
+.xuziran_feed_price { font-weight: 700; }
 .xuziran_feed_meta { font-size: 11px; color: var(--xuziran-muted); margin-top: 4px; display: flex; gap: 8px; }
 
 /* ---------- 按钮 ---------- */
