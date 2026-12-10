@@ -140,15 +140,20 @@
 
   const listEl = document.getElementById('xuziran_list');
 
-  /* ---------- 搜索模式：职位卡（按 IMG_2370 真机 1:1 还原） ---------- */
+  /* ---------- 搜索模式：职位卡（按 IMG_2370 真机 1:1 还原：薪资无/月、热标隔张出现、徽章在公司行、文字Logo头像变体、福利标签 4/2/1 递减） ---------- */
   function sJobCard(p, i) {
     const hrName = (p.contact || '招聘者').split(/\s+/)[0] || '招聘者';
     const catName = (p.tags && p.tags[0]) || p.catName || '职位';
     const company = (p.tags && p.tags[1]) || catName;
-    const welfares = ['饭补', '加班补助', '交通补助', '包吃', '周末双休', '五险'];
-    const tags = welfares.slice(0, 2 + (i % 3));
-    const avatar = 'images/avatars/avatar-' + ((i % 8) + 1) + '.jpg';
+    const salary = String(p.price).replace('/月', '');
+    const welfares = ['保', '饭补', '加班补助', '交通补助', '包吃', '五险'];
+    const tags = welfares.slice(0, [4, 2, 1][i % 3]);
+    const hot = i % 2 === 0 ? '<span class="xuziran_sj_tag_hot"><i>今</i>五险一金</span>' : '';
+    const avatar = i % 3 === 1
+      ? '<span class="xuziran_sj_avatar xuziran_sj_textava">' + (company || '58').slice(0, 2) + '</span>'
+      : '<img class="xuziran_sj_avatar" src="images/avatars/avatar-' + ((i % 8) + 1) + '.jpg" alt="">';
     const badge = i % 2 === 0 ? '<em class="xuziran_sj_badge member">会员</em>' : '<em class="xuziran_sj_badge verify">验真</em>';
+    const years = i % 2 === 1 ? '<em class="xuziran_sj_years">入驻6年</em>' : '';
     const low = i % 3 === 0 ? '<div class="xuziran_sj_low"><i>符</i>低门槛职位，不要错过</div>' : '';
     return `
       <a class="xuziran_sj_card" href="detail.html?id=${p.uid}">
@@ -156,16 +161,16 @@
           <div class="xuziran_sj_title">${p.title}</div>
           <div class="xuziran_sj_loc">${p.location}</div>
         </div>
-        <div class="xuziran_sj_salary">${p.price}<span>· ${catName}</span></div>
+        <div class="xuziran_sj_salary">${salary}<span>· ${catName}</span></div>
         <div class="xuziran_sj_tags">
-          <span class="xuziran_sj_tag_hot"><i>今</i>五险一金</span>
+          ${hot}
           ${tags.map(t => `<span>${t}</span>`).join('')}
         </div>
         <div class="xuziran_sj_foot">
-          <img class="xuziran_sj_avatar" src="${avatar}" alt="">
+          ${avatar}
           <div class="xuziran_sj_hrinfo">
-            <div class="xuziran_sj_hrname">${hrName} ${badge}</div>
-            <div class="xuziran_sj_company">${company} ${i % 2 === 1 ? '<em class="xuziran_sj_badge verify2">验真</em> <em class="xuziran_sj_years">入驻6年</em>' : ''}</div>
+            <div class="xuziran_sj_hrname">${hrName}</div>
+            <div class="xuziran_sj_company">${company} ${badge} ${years}</div>
           </div>
           <button class="xuziran_sj_apply" type="button">申请</button>
         </div>
@@ -181,7 +186,7 @@
         <img class="xuziran_sh_img" src="${p.image}" alt="${p.title}" loading="lazy">
         <div class="xuziran_sh_body">
           <div class="xuziran_sh_title">${p.title}</div>
-          <div class="xuziran_sh_meta">${meta}·${p.location}</div>
+          <div class="xuziran_sh_meta">${meta}</div>
           <div class="xuziran_sh_price">${p.price}</div>
         </div>
       </a>`;

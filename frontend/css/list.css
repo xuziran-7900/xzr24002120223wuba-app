@@ -240,6 +240,13 @@
   width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
   background: #d6e4fb; flex: none;
 }
+/* 文字Logo头像变体（参考图第2卡：蓝色圆底公司简称） */
+.xuziran_sj_textava {
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, #5b9df0, #3a78d8);
+  color: #fff; font-size: 11px; font-weight: 600;
+  overflow: hidden; letter-spacing: -1px;
+}
 .xuziran_sj_hrinfo { flex: 1; min-width: 0; }
 .xuziran_sj_hrname { font-size: 14px; color: #333; font-weight: 600; display: flex; align-items: center; gap: 5px; }
 .xuziran_sj_company {
