@@ -142,20 +142,28 @@
 
   const listEl = document.getElementById('xuziran_list');
 
-  /* ---------- 搜索模式：职位卡（按 IMG_2370 真机 1:1 还原：薪资无/月、热标隔张出现、徽章在公司行、文字Logo头像变体、福利标签 4/2/1 递减） ---------- */
+  /* ---------- 搜索模式：职位卡（按 IMG_2370 真机 1:1 还原：文案/热标/头像/徽章/标签组逐项对齐） ---------- */
   function sJobCard(p, i) {
     const hrName = (p.contact || '招聘者').split(/\s+/)[0] || '招聘者';
     const catName = (p.tags && p.tags[0]) || p.catName || '职位';
     const company = (p.tags && p.tags[1]) || catName;
     const salary = String(p.price).replace('/月', '');
-    const welfares = ['保', '饭补', '加班补助', '交通补助', '包吃', '五险'];
-    const tags = welfares.slice(0, [4, 2, 1][i % 3]);
-    const hot = i % 2 === 0 ? '<span class="xuziran_sj_tag_hot"><i>今</i>五险一金</span>' : '';
-    const avatar = i % 3 === 1
-      ? '<span class="xuziran_sj_avatar xuziran_sj_textava">' + (company || '58').slice(0, 2) + '</span>'
-      : '<img class="xuziran_sj_avatar" src="images/avatars/avatar-' + ((i % 8) + 1) + '.jpg" alt="">';
-    const badge = i % 2 === 0 ? '<em class="xuziran_sj_badge member">会员</em>' : '<em class="xuziran_sj_badge verify">验真</em>';
-    const years = i % 2 === 1 ? '<em class="xuziran_sj_years">入驻6年</em>' : '';
+    /* 参考图标签组：卡1 今五险一金+4项、卡2 2项、卡3 周末双休 */
+    const tagSets = [
+      ['饭补', '加班补助', '交通补助', '包吃'],
+      ['饭补', '交通补助'],
+      ['周末双休']
+    ];
+    const tags = tagSets[i % 3];
+    const hot = i % 3 === 0 ? '<span class="xuziran_sj_tag_hot">今五险一金</span>' : '';
+    /* 头像三变体：卡1 灰底默认人形、卡2 蓝底公司简称文字Logo、卡3 真人照片 */
+    const avatar = i % 3 === 0
+      ? '<span class="xuziran_sj_avatar xuziran_sj_defava"><svg viewBox="0 0 24 24" width="24" height="24" fill="#c9cdd4"><circle cx="12" cy="8.2" r="4.2"/><path d="M4 20.5c0-4 3.6-6.3 8-6.3s8 2.3 8 6.3v.5H4z"/></svg></span>'
+      : i % 3 === 1
+        ? '<span class="xuziran_sj_avatar xuziran_sj_textava">' + (company || '58').replace(/^大连/, '').slice(0, 3) + '</span>'
+        : '<img class="xuziran_sj_avatar" src="images/avatars/avatar-' + ((i % 8) + 1) + '.jpg" alt="">';
+    const badge = i % 3 === 0 ? '<em class="xuziran_sj_badge member">会员</em>' : '<em class="xuziran_sj_badge verify">验真</em>';
+    const years = i % 3 !== 0 ? '<em class="xuziran_sj_years">入驻6年</em>' : '';
     const low = i % 3 === 0 ? '<div class="xuziran_sj_low"><i>符</i>低门槛职位，不要错过</div>' : '';
     return `
       <a class="xuziran_sj_card" href="detail.html?id=${p.uid}">
@@ -206,11 +214,12 @@
       </div>`;
   }
 
-  /* ---------- 搜索模式渲染：按 tab 过滤 + 分组（全部=职位卡→二手房→二手闲置） ---------- */
+  /* ---------- 搜索模式渲染：按 tab 过滤 + 分组（全部=职位卡→二手房→二手闲置；按 id 升序，顺序与参考图一致） ---------- */
   function renderSearch() {
-    const jobs = sorted(allPosts.filter(p => String(p.uid).indexOf('jobs') === 0));
-    const houses = sorted(allPosts.filter(p => String(p.uid).indexOf('houses') === 0));
-    const goods = sorted(allPosts.filter(p => String(p.uid).indexOf('secondhand') === 0));
+    const byId = (a, b) => (a.id - b.id);
+    const jobs = allPosts.filter(p => String(p.uid).indexOf('jobs') === 0).sort(byId);
+    const houses = allPosts.filter(p => String(p.uid).indexOf('houses') === 0).sort(byId);
+    const goods = allPosts.filter(p => String(p.uid).indexOf('secondhand') === 0).sort(byId);
     let html = '';
     if (sTab === 'all' || sTab === 'job') html += jobs.map(sJobCard).join('');
     if (sTab === 'house') {

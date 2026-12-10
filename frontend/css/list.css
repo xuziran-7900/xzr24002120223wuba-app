@@ -247,6 +247,11 @@
   color: #fff; font-size: 11px; font-weight: 600;
   overflow: hidden; letter-spacing: -1px;
 }
+/* 默认人形头像（参考图卡1：灰色占位） */
+.xuziran_sj_defava {
+  display: flex; align-items: center; justify-content: center;
+  background: #f2f3f5;
+}
 .xuziran_sj_hrinfo { flex: 1; min-width: 0; }
 .xuziran_sj_hrname { font-size: 14px; color: #333; font-weight: 600; display: flex; align-items: center; gap: 5px; }
 .xuziran_sj_company {
@@ -258,7 +263,7 @@
   font-style: normal; font-size: 10px; line-height: 1;
   padding: 2px 4px; border-radius: 3px; font-weight: 400;
 }
-.xuziran_sj_badge.member { color: #b8862d; background: #f7f1e3; }
+.xuziran_sj_badge.member { color: #a6a9b0; background: #f4f5f6; }
 .xuziran_sj_badge.verify { color: #1faa5c; background: #e8f6ee; }
 .xuziran_sj_badge.verify2 { color: #1faa5c; background: #e8f6ee; }
 .xuziran_sj_years { font-style: normal; font-size: 10px; color: #999; }

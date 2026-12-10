@@ -105,13 +105,13 @@
     const uid = table + '-' + r.id;
     if (table === 'houses') {
       const priceText = r.rent_month == null ? '面议'
-        : (r.rent_month >= 10000 ? (r.rent_month / 10000).toString().replace(/\.0$/, '') + '万/月' : r.rent_month + '元/月');
+        : (r.rent_month >= 10000 ? (r.rent_month / 10000).toString().replace(/\.0$/, '') + '万' : r.rent_month + '元/月');
       return {
         uid: uid, id: r.id, table: table, cat: 'transfer', catName: '商铺',
         title: r.title, price: priceText,
-        location: '大连·' + (r.district || ''), contact: r.contact || '',
+        location: r.district || '', contact: r.contact || '',
         desc: (r.layout || '') + ' ' + (r.district || ''),
-        tags: [r.layout, r.area_sqm ? r.area_sqm + '㎡' : ''].filter(Boolean),
+        tags: [r.layout, r.area_sqm ? Number(r.area_sqm).toFixed(1) + '㎡' : ''].filter(Boolean),
         image: xzrImageOf(table, r.id), time: r.created_at
       };
     }
@@ -119,7 +119,7 @@
       return {
         uid: uid, id: r.id, table: table, cat: 'job', catName: '找工作',
         title: r.title, price: r.salary || '面议',
-        location: '大连·' + (r.district || ''), contact: r.contact || '',
+        location: r.district || '', contact: r.contact || '',
         desc: (r.company || '') + ' · ' + (r.job_type || ''),
         tags: [r.job_type, r.company].filter(Boolean),
         image: xzrImageOf(table, r.id), time: r.created_at
