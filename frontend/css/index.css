@@ -45,7 +45,7 @@
 .xuziran_search_container {
   flex: 1; display: flex; align-items: center;
   border: 1.5px solid #ff6600; border-radius: 16px;
-  background: #fff; overflow: hidden; height: 32px;
+  background: #fff; overflow: hidden; height: 33px;
   padding-right: 3px;
 }
 .xuziran_home_searchbox {
@@ -53,30 +53,30 @@
   padding: 0 8px 0 12px; height: 100%;
 }
 .xuziran_home_searchbox input {
-  flex: 1; border: none; outline: none; font-size: 14px;
+  flex: 1; border: none; outline: none; font-size: 15px;
   color: #333;
 }
 .xuziran_search_btn {
   background: #ff6600; color: #fff; border: none;
-  padding: 0 15px; font-size: 14px;
-  font-weight: 500; cursor: pointer; height: 27px;
-  border-radius: 13px;
+  padding: 0 13px; font-size: 14px;
+  font-weight: 500; cursor: pointer; height: 28px;
+  border-radius: 14px;
 }
 
-/* 金刚区（真机实测：三行图标等大 44pt≈41px，行高约 75px，标签 12px） */
+/* 金刚区（真机实测：图标 48pt≈45px、图标-标签距 10.7pt≈10px、顶部留白 25.7pt≈25px、行距约 84px、标签 13px） */
 .xuziran_kk_grid {
   display: grid; grid-template-columns: repeat(5, 1fr);
-  gap: 10px 0; padding: 14px 4px 8px;
+  gap: 12px 0; padding: 25px 4px 10px;
   background: #fff; margin: 0;
 }
 .xuziran_kk_item {
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  text-decoration: none; color: #333; font-size: 12px;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  text-decoration: none; color: #333; font-size: 13px;
   white-space: nowrap; cursor: default;
 }
 .xuziran_kk_item[href] { cursor: pointer; }
 .xuziran_kk_icon {
-  width: 43px; height: 43px;
+  width: 45px; height: 45px;
   display: flex; align-items: center; justify-content: center;
   overflow: hidden;
 }
@@ -84,10 +84,10 @@
   width: 100%; height: 100%; object-fit: contain;
 }
 .xuziran_kk_row1 .xuziran_kk_icon {
-  width: 43px; height: 43px;
+  width: 45px; height: 45px;
 }
 .xuziran_kk_grid > .xuziran_kk_item:not(.xuziran_kk_row1) .xuziran_kk_icon {
-  width: 43px; height: 43px;
+  width: 45px; height: 45px;
 }
 
 /* 金刚区角标（如 家政保洁·提额） */
