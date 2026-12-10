@@ -14,6 +14,8 @@
   let allPosts = [];
 
   const isJobCat = ['job', 'part', 'store', 'food'].includes(cat);
+  /* 普通分类列表页已下线（仅保留找工作与搜索两种形态）：非职位类目直接回首页 */
+  if (cat && !isJobCat) { location.replace('index.html'); return; }
   /* 搜索结果模式：带 kw 且非职位类目（首页搜索进来就是这个形态） */
   const isSearchMode = !!kw && !isJobCat;
   let sTab = 'all'; /* 全部 all / 找工作 job / 二手房 house */
