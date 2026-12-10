@@ -14,7 +14,7 @@
 /* 顶部header */
 .xuziran_home_header {
   background: linear-gradient(180deg, #fff1d8 0%, #f5f6f8 100%);
-  padding: 10px 14px 10px;
+  padding: 10px 10px 10px;
 }
 .xuziran_city_tabs {
   display: flex; align-items: center; gap: 16px;
@@ -38,14 +38,14 @@
   font-size: 16px; color: #333; font-weight: 500;
 }
 
-/* 搜索框 */
+/* 搜索框（真机实测：高 34pt≈32px，左右边距约 10px） */
 .xuziran_home_search {
   display: flex; align-items: center;
 }
 .xuziran_search_container {
   flex: 1; display: flex; align-items: center;
-  border: 1.5px solid #ff6600; border-radius: 17px;
-  background: #fff; overflow: hidden; height: 34px;
+  border: 1.5px solid #ff6600; border-radius: 16px;
+  background: #fff; overflow: hidden; height: 32px;
   padding-right: 3px;
 }
 .xuziran_home_searchbox {
@@ -63,19 +63,20 @@
   border-radius: 13px;
 }
 
-/* 金刚区 */
+/* 金刚区（真机实测：三行图标等大 44pt≈41px，行高约 75px，标签 12px） */
 .xuziran_kk_grid {
   display: grid; grid-template-columns: repeat(5, 1fr);
-  gap: 10px 0; padding: 12px 4px 6px;
+  gap: 10px 0; padding: 14px 4px 8px;
   background: #fff; margin: 0;
 }
 .xuziran_kk_item {
-  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
   text-decoration: none; color: #333; font-size: 12px;
-  white-space: nowrap;
+  white-space: nowrap; cursor: default;
 }
+.xuziran_kk_item[href] { cursor: pointer; }
 .xuziran_kk_icon {
-  width: 56px; height: 56px;
+  width: 42px; height: 42px;
   display: flex; align-items: center; justify-content: center;
   overflow: hidden;
 }
@@ -83,10 +84,10 @@
   width: 100%; height: 100%; object-fit: contain;
 }
 .xuziran_kk_row1 .xuziran_kk_icon {
-  width: 50px; height: 50px;
+  width: 42px; height: 42px;
 }
 .xuziran_kk_grid > .xuziran_kk_item:not(.xuziran_kk_row1) .xuziran_kk_icon {
-  width: 40px; height: 40px;
+  width: 42px; height: 42px;
 }
 
 /* 金刚区角标（如 家政保洁·提额） */
@@ -106,17 +107,17 @@
   width: 7px; height: 7px; background: #ff6600; border-radius: 50%;
 }
 
-/* 双列卡片 */
+/* 双列卡片（真机实测：图片高 186pt≈174px 近正方形，列间/外边距 10pt≈9px） */
 .xuziran_feed_grid {
   display: grid; grid-template-columns: 1fr 1fr;
-  gap: 8px; padding: 8px;
+  gap: 9px; padding: 9px;
 }
 .xuziran_feed_card {
   background: #fff; border-radius: 10px; overflow: hidden;
   text-decoration: none; color: #222;
 }
 .xuziran_feed_cover {
-  position: relative; width: 100%; height: 170px; overflow: hidden;
+  position: relative; width: 100%; height: 174px; overflow: hidden;
 }
 .xuziran_feed_cover img {
   width: 100%; height: 100%; object-fit: cover;
@@ -130,12 +131,12 @@
   padding: 8px;
 }
 .xuziran_feed_title {
-  font-size: 14px; font-weight: 600; line-height: 1.4;
+  font-size: 13px; font-weight: 700; line-height: 1.4;
   margin-bottom: 6px; display: -webkit-box;
   -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .xuziran_feed_sub {
-  font-size: 11px; color: #999; margin-bottom: 6px;
+  font-size: 10px; color: #999; margin-bottom: 6px;
 }
 .xuziran_feed_tags {
   display: flex; gap: 5px; margin-bottom: 8px;
@@ -148,7 +149,7 @@
   display: flex; align-items: baseline; gap: 5px;
 }
 .xuziran_feed_price {
-  font-size: 16px; font-weight: 700; color: #ff6600;
+  font-size: 15px; font-weight: 700; color: #ff6600;
 }
 .xuziran_feed_area {
   font-size: 11px; color: #999;
