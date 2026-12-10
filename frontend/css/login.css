@@ -22,29 +22,29 @@ body:has(#xuziran_register_page) .xuziran_page {
 .xuziran_lg_back { display: flex; align-items: center; text-decoration: none; }
 .xuziran_lg_more { font-size: 15px; color: #333; cursor: pointer; }
 
-/* ---------- 58同城 彩色 Logo ---------- */
+/* ---------- 58同城 彩色 Logo（真机实测：高约 39pt ≈ 36px） ---------- */
 .xuziran_lg_logo {
   text-align: center;
-  margin-top: 62px;
-  font-size: 46px; font-weight: 800; letter-spacing: 1px;
+  margin-top: 36px;
+  font-size: 36px; font-weight: 800; letter-spacing: 1px;
   flex: none;
 }
 .xuziran_lg_logo i { font-style: normal; }
 .xuziran_lg_d5 { color: #ef8f39; }
 .xuziran_lg_d8 { color: #3e8cce; margin-left: 2px; }
-.xuziran_lg_logo em { font-style: normal; color: #585858; margin-left: 6px; letter-spacing: 2px; }
+.xuziran_lg_logo em { font-style: normal; color: #585858; margin-left: 5px; letter-spacing: 1px; }
 
 /* ---------- 表单：极简下划线输入（真机无边框只有分隔线） ---------- */
 .xuziran_login_form, .xuziran_reg_form { flex: none; }
 .xuziran_lg_field {
   position: relative;
-  margin: 0 24px;
+  margin: 0 34px;
   border-bottom: 1px solid #f0f0f0;
 }
-.xuziran_lg_field:first-of-type { margin-top: 56px; }
+.xuziran_lg_field:first-of-type { margin-top: 50px; }
 .xuziran_lg_field input {
   width: 100%; height: 58px; border: none; background: transparent;
-  font-size: 16px; color: #333; padding: 0 36px 0 2px;
+  font-size: 15px; color: #333; padding: 0 36px 0 2px;
   transition: border-color .2s ease;
 }
 .xuziran_lg_field input::placeholder { color: #bfbfc4; }
@@ -62,15 +62,15 @@ body:has(#xuziran_register_page) .xuziran_page {
 .xuziran_lg_eye.xuziran_show .xuziran_lg_eye_off { opacity: 1; }
 .xuziran_lg_eye.xuziran_show .xuziran_lg_eye_open { opacity: 0; }
 
-/* ---------- 协议勾选：灰圆圈，选中变橙；条款为深色书名号 ---------- */
+/* ---------- 协议勾选：真机一行排布（12px，34px 边距），灰圆圈选中变橙 ---------- */
 .xuziran_lg_agree {
-  display: flex; align-items: center; gap: 9px;
-  margin: 22px 24px 0;
-  cursor: pointer;
+  display: flex; align-items: center; gap: 7px;
+  margin: 18px 28px 0;
+  cursor: pointer; white-space: nowrap;
 }
 .xuziran_lg_agree input { display: none; }
 .xuziran_lg_dot {
-  width: 16px; height: 16px; border-radius: 50%;
+  width: 15px; height: 15px; border-radius: 50%;
   border: 1px solid #ccc; background: #fff;
   position: relative; flex: none;
   transition: all .2s ease;
@@ -80,19 +80,19 @@ body:has(#xuziran_register_page) .xuziran_page {
 }
 .xuziran_lg_agree input:checked + .xuziran_lg_dot::after {
   content: ''; position: absolute; left: 5px; top: 5px;
-  width: 4px; height: 4px; border-radius: 50%; background: #fff;
+  width: 3px; height: 3px; border-radius: 50%; background: #fff;
 }
-.xuziran_lg_agreetext { font-size: 13px; color: #999; line-height: 1.4; }
+.xuziran_lg_agreetext { font-size: 12px; color: #999; line-height: 1.4; }
 .xuziran_lg_agreetext b { color: #333; font-weight: 600; }
 
-.xuziran_form_error { color: #e64340; font-size: 12px; min-height: 16px; margin: 8px 24px 0; }
+.xuziran_form_error { color: #e64340; font-size: 12px; min-height: 14px; margin: 6px 34px 0; }
 
-/* ---------- 登录按钮（真机 #ec613e 大圆角块） ---------- */
+/* ---------- 登录按钮（真机实测：左右 34px 边距、高 40pt ≈ 40px、小圆角） ---------- */
 .xuziran_lg_btn {
-  display: block; margin: 14px 16px 0; width: calc(100% - 32px);
-  height: 46px; border: none; border-radius: 8px;
+  display: block; margin: 6px 34px 0; width: calc(100% - 68px);
+  height: 40px; border: none; border-radius: 6px;
   background: #ec613e; color: #fff;
-  font-size: 17px; font-weight: 500; letter-spacing: 6px;
+  font-size: 16px; font-weight: 500; letter-spacing: 4px;
   cursor: pointer; transition: opacity .2s ease, transform .1s ease;
 }
 .xuziran_lg_btn:active { opacity: .88; transform: scale(.995); }
@@ -100,12 +100,12 @@ body:has(#xuziran_register_page) .xuziran_page {
 /* ---------- 忘记密码 ｜ 手机号登录 ｜ 验证码登录 ---------- */
 .xuziran_lg_links {
   display: flex; align-items: center; justify-content: center;
-  margin-top: 28px; font-size: 15px;
+  margin-top: 32px; font-size: 15px;
 }
 .xuziran_lg_links a, .xuziran_lg_bottom a { color: #666; text-decoration: none; cursor: pointer; }
 .xuziran_lg_links a:active, .xuziran_lg_bottom a:active { opacity: .6; }
 .xuziran_lg_links i, .xuziran_lg_bottom i {
-  width: 1px; height: 13px; background: #ddd; margin: 0 18px;
+  width: 1px; height: 13px; background: #ddd; margin: 0 16px;
 }
 
 /* ---------- 三方登录（底部：提示语 + 三圆标） ---------- */
@@ -116,11 +116,11 @@ body:has(#xuziran_register_page) .xuziran_page {
 }
 .xuziran_lg_thirdtip i { width: 32px; height: 1px; background: #e0e0e0; }
 .xuziran_lg_icons {
-  display: flex; justify-content: center; gap: 30px;
-  margin-top: 20px;
+  display: flex; justify-content: center; gap: 26px;
+  margin-top: 14px;
 }
 .xuziran_lg_cicon {
-  width: 52px; height: 52px; border-radius: 50%;
+  width: 42px; height: 42px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   position: relative; cursor: pointer;
   transition: transform .2s ease;
@@ -129,14 +129,14 @@ body:has(#xuziran_register_page) .xuziran_page {
 .xuziran_lg_apple { background: #f0f0f0; }
 .xuziran_lg_wechat { background: #ecf8ed; }
 .xuziran_lg_rec {
-  position: absolute; top: -7px; right: -16px;
+  position: absolute; top: -7px; right: -14px;
   background: #ff6a00; color: #fff;
-  font-size: 10px; font-weight: 500; line-height: 1;
-  padding: 3px 6px; border-radius: 8px 8px 8px 2px;
+  font-size: 9px; font-weight: 500; line-height: 1;
+  padding: 3px 5px; border-radius: 8px 8px 8px 2px;
 }
 .xuziran_lg_auth {
   background: #ca3e36; color: #fff;
-  font-size: 12px; font-weight: 600; line-height: 1.25; text-align: center;
+  font-size: 11px; font-weight: 600; line-height: 1.2; text-align: center;
 }
 
 /* ---------- 底部：登录遇到问题 ｜ 快捷登录 ---------- */
