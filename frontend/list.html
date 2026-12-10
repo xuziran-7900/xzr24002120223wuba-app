@@ -36,6 +36,22 @@
       <span style="width:32px" id="xuziran_nav_spacer"></span>
     </header>
 
+    <!-- 搜索结果模式头：弯箭头返回 + 橙框搜索框（按 IMG_2370 真机 1:1 还原） -->
+    <div class="xuziran_s_navrow" id="xuziran_s_navrow" style="display:none">
+      <a class="xuziran_s_back" href="javascript:history.back()" aria-label="返回">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 9.5 4.5 13.5l5 4"/><path d="M4.5 13.5h9.5a5.5 5.5 0 0 0 5.5-5.5V5.5"/></svg>
+      </a>
+      <div class="xuziran_s_searchbox">
+        <input type="text" id="xuziran_s_kw" placeholder="搜索">
+      </div>
+    </div>
+    <!-- 搜索结果 tab：全部 / 找工作 / 二手房（激活橙色下划线） -->
+    <div class="xuziran_s_tabs" id="xuziran_s_tabs" style="display:none">
+      <span class="xuziran_s_tab xuziran_active" data-tab="all">全部</span>
+      <span class="xuziran_s_tab" data-tab="job">找工作</span>
+      <span class="xuziran_s_tab" data-tab="house">二手房</span>
+    </div>
+
     <!-- 找工作搜索行：大连 | 输入 | 黑色搜索按钮（框内右侧，样式图） -->
     <div class="xuziran_job_searchrow" id="xuziran_job_searchrow" style="display:none">
       <div class="xuziran_job_searchbox">

@@ -172,6 +172,145 @@
   display: flex; align-items: center; justify-content: center; flex: none;
 }
 .xuziran_jc_hrimg svg { width: 20px; height: 20px; }
+
+/* ============================================================
+ * 搜索结果模式（按 IMG_2370 真机 1:1 还原）
+ * ============================================================ */
+/* 顶部：弯箭头返回 + 橙色描边圆角搜索框 */
+.xuziran_s_navrow {
+  display: flex; align-items: center; gap: 12px;
+  background: #fff; padding: 8px 14px 10px;
+}
+.xuziran_s_back { display: flex; align-items: center; cursor: pointer; }
+.xuziran_s_searchbox { flex: 1; }
+.xuziran_s_searchbox input {
+  width: 100%; height: 38px; border: 1.5px solid #ff552e; border-radius: 19px;
+  background: #fff; font-size: 15px; color: #222; padding: 0 16px;
+  transition: box-shadow .2s ease;
+}
+.xuziran_s_searchbox input:focus { outline: none; box-shadow: 0 0 0 2px rgba(255,85,46,.12); }
+
+/* 三个 tab：全部 / 找工作 / 二手房（激活橙色加粗+圆角下划线） */
+.xuziran_s_tabs {
+  display: flex; align-items: center; gap: 26px;
+  background: #fff; padding: 0 14px; margin-top: 2px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.xuziran_s_tab {
+  position: relative; padding: 11px 0 9px;
+  font-size: 16px; color: #222; cursor: pointer;
+}
+.xuziran_s_tab.xuziran_active { color: #ff552e; font-weight: 700; }
+.xuziran_s_tab.xuziran_active::after {
+  content: ''; position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: 4px; width: 22px; height: 3px; border-radius: 2px; background: #ff552e;
+}
+
+/* 结果列表 */
+.xuziran_s_result { padding: 10px 10px 20px; }
+
+/* ---------- 搜索职位卡 ---------- */
+.xuziran_sj_card {
+  display: block; background: #fff; border-radius: 12px;
+  padding: 14px 12px 12px; margin-bottom: 10px;
+  text-decoration: none; color: #222;
+  transition: transform .2s ease;
+}
+.xuziran_sj_card:active { transform: scale(.985); }
+.xuziran_sj_top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.xuziran_sj_title {
+  font-size: 17px; font-weight: 700; color: #1c1c1c; line-height: 1.35;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.xuziran_sj_loc { font-size: 12px; color: #999; white-space: nowrap; padding-top: 3px; }
+.xuziran_sj_salary { font-size: 17px; font-weight: 700; color: #ff552e; margin-top: 8px; }
+.xuziran_sj_salary span { font-size: 13px; color: #999; font-weight: 400; margin-left: 6px; }
+.xuziran_sj_tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; font-size: 11px; color: #666; }
+.xuziran_sj_tags span { background: #f5f6f8; border-radius: 4px; padding: 3px 8px; white-space: nowrap; }
+.xuziran_sj_tag_hot {
+  color: #ff552e; background: #fff !important;
+  border: 1px solid #ff9a7a; display: inline-flex; align-items: center;
+}
+.xuziran_sj_tag_hot i {
+  font-style: normal; background: #ff552e; color: #fff;
+  font-size: 10px; line-height: 1; padding: 2px 3px; border-radius: 2px; margin-right: 4px;
+}
+.xuziran_sj_foot { display: flex; align-items: center; gap: 9px; margin-top: 11px; }
+.xuziran_sj_avatar {
+  width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+  background: #d6e4fb; flex: none;
+}
+.xuziran_sj_hrinfo { flex: 1; min-width: 0; }
+.xuziran_sj_hrname { font-size: 14px; color: #333; font-weight: 600; display: flex; align-items: center; gap: 5px; }
+.xuziran_sj_company {
+  font-size: 12px; color: #999; margin-top: 3px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  display: flex; align-items: center; gap: 4px;
+}
+.xuziran_sj_badge {
+  font-style: normal; font-size: 10px; line-height: 1;
+  padding: 2px 4px; border-radius: 3px; font-weight: 400;
+}
+.xuziran_sj_badge.member { color: #b8862d; background: #f7f1e3; }
+.xuziran_sj_badge.verify { color: #1faa5c; background: #e8f6ee; }
+.xuziran_sj_badge.verify2 { color: #1faa5c; background: #e8f6ee; }
+.xuziran_sj_years { font-style: normal; font-size: 10px; color: #999; }
+.xuziran_sj_apply {
+  background: #ff552e; color: #fff; border: none;
+  height: 32px; padding: 0 18px; border-radius: 5px;
+  font-size: 14px; font-weight: 600; cursor: pointer; flex: none;
+}
+.xuziran_sj_apply:active { opacity: .85; }
+.xuziran_sj_low {
+  margin: 10px -12px -12px; padding: 7px 12px;
+  border-top: 1px solid #f7f7f8; background: #fafafb;
+  font-size: 12px; color: #b0b3b8;
+  border-radius: 0 0 12px 12px;
+}
+.xuziran_sj_low i {
+  font-style: normal; font-size: 10px; color: #c9ccd2;
+  border: 1px solid #dcdfe4; border-radius: 3px;
+  padding: 1px 3px; margin-right: 6px;
+}
+
+/* ---------- 二手房/闲置分组头（暖色渐变条 + 蓝图标 + 更多白胶囊） ---------- */
+.xuziran_sh_head {
+  display: flex; align-items: center; gap: 8px;
+  margin: 4px 0 10px; padding: 10px 12px;
+  background: linear-gradient(90deg, #fdf6e5 0%, #fbe9cf 100%);
+  border-radius: 10px;
+}
+.xuziran_sh_ico {
+  width: 26px; height: 26px; border-radius: 7px;
+  background: linear-gradient(160deg, #4d94f5, #2f6fe0);
+  display: flex; align-items: center; justify-content: center;
+}
+.xuziran_sh_head b { font-size: 16px; font-weight: 700; color: #222; }
+.xuziran_sh_more {
+  margin-left: auto; background: #fff; border-radius: 14px;
+  font-size: 12px; color: #666; padding: 5px 13px;
+  box-shadow: 0 1px 3px rgba(180,120,40,.12);
+}
+
+/* ---------- 二手房/闲置房源行卡（左图右文） ---------- */
+.xuziran_sh_row {
+  display: flex; gap: 11px; background: #fff;
+  border-radius: 12px; padding: 12px; margin-bottom: 10px;
+  text-decoration: none; color: #222;
+  transition: transform .2s ease;
+}
+.xuziran_sh_row:active { transform: scale(.985); }
+.xuziran_sh_img {
+  width: 118px; height: 88px; border-radius: 8px; object-fit: cover;
+  background: #eee; flex: none;
+}
+.xuziran_sh_body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.xuziran_sh_title {
+  font-size: 16px; font-weight: 700; color: #1c1c1c; line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.xuziran_sh_meta { font-size: 12px; color: #999; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xuziran_sh_price { font-size: 18px; font-weight: 700; color: #ff552e; margin-top: auto; padding-top: 6px; }
 .xuziran_jc_hrname { font-size: 13px; color: #333; font-weight: 500; }
 .xuziran_jc_hract { font-size: 11px; color: #1faa5c; }
 .xuziran_jc_dist { font-size: 12px; color: #999; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
