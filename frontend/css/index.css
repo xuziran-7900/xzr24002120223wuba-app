@@ -22,7 +22,7 @@
 }
 .xuziran_city_active {
   display: flex; align-items: center; gap: 5px;
-  font-size: 22px; font-weight: 700; color: #222;
+  font-size: 24px; font-weight: 700; color: #222;
   position: relative; padding-bottom: 3px;
 }
 .xuziran_city_active::after {
@@ -98,19 +98,26 @@
   padding: 3px 6px; border-radius: 8px 8px 8px 2px;
 }
 
-/* 分页点 */
+/* 分页点（真机：激活为橙色胶囊，非激活为灰点） */
 .xuziran_kk_dots {
-  display: flex; justify-content: center; gap: 5px;
+  display: flex; justify-content: center; align-items: center; gap: 5px;
   padding: 2px 0 12px; background: #fff; margin: 0;
 }
 .xuziran_dot_active {
-  width: 7px; height: 7px; background: #ff6600; border-radius: 50%;
+  width: 16px; height: 5px; background: #ff6600; border-radius: 3px;
+}
+.xuziran_dot {
+  width: 5px; height: 5px; background: #d8d8d8; border-radius: 50%;
 }
 
-/* 双列卡片（真机实测：图片高 186pt≈174px 近正方形，列间/外边距 10pt≈9px） */
+/* 双列卡片流：瀑布流两列（左右列独立流动，卡片高度参差，与参考图一致） */
 .xuziran_feed_grid {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 9px; padding: 9px;
+  display: flex; gap: 9px; padding: 9px;
+  align-items: flex-start;
+}
+.xuziran_feed_col {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column; gap: 9px;
 }
 .xuziran_feed_card {
   background: #fff; border-radius: 10px; overflow: hidden;
@@ -119,6 +126,8 @@
 .xuziran_feed_cover {
   position: relative; width: 100%; height: 174px; overflow: hidden;
 }
+.xuziran_feed_cover.xzr_h_tall { height: 232px; }
+.xuziran_feed_cover.xzr_h_short { height: 130px; }
 .xuziran_feed_cover img {
   width: 100%; height: 100%; object-fit: cover;
 }

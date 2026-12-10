@@ -104,14 +104,17 @@
   function xzrRowToPost(table, r) {
     const uid = table + '-' + r.id;
     if (table === 'houses') {
+      /* 价格格式（对齐参考图）：租≥1万 → X万/月；≥100万 → X万（出售型）；否则 X元/月 */
       const priceText = r.rent_month == null ? '面议'
-        : (r.rent_month >= 10000 ? (r.rent_month / 10000).toString().replace(/\.0$/, '') + '万' : r.rent_month + '元/月');
+        : (r.rent_month >= 1000000 ? (r.rent_month / 10000).toString().replace(/\.0$/, '') + '万'
+          : r.rent_month >= 10000 ? (r.rent_month / 10000).toString().replace(/\.0$/, '') + '万/月'
+          : r.rent_month + '元/月');
       return {
         uid: uid, id: r.id, table: table, cat: 'transfer', catName: '商铺',
         title: r.title, price: priceText,
         location: r.district || '', contact: r.contact || '',
         desc: (r.layout || '') + ' ' + (r.district || ''),
-        tags: [r.layout, r.area_sqm ? Number(r.area_sqm).toFixed(1) + '㎡' : ''].filter(Boolean),
+        tags: [r.layout, r.area_sqm ? Number(r.area_sqm).toFixed(1).replace(/\.0$/, '') + '㎡' : ''].filter(Boolean),
         image: xzrImageOf(table, r.id), time: r.created_at
       };
     }
