@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<!-- 徐子然 24002120223 · 2026-11-30 · GLM-5.3-Flash · 登录页（图形验证码 + token 登录态保持） -->
+<!-- 徐子然 24002120223 · 2026-12-10 · GLM-5.3-Flash · 登录页（按 IMG_2364 真机 1:1 还原：极简下划线输入 + 协议勾选 + 三方登录圆标） -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -11,32 +11,78 @@
 </head>
 <body class="xuziran_no_tabbar">
   <div class="xuziran_page" id="xuziran_login_page">
-    <div class="xuziran_login_logo">58</div>
-    <div class="xuziran_login_slogan">本地生活信息平台</div>
 
-    <form id="xuziran_login_form" class="xuziran_login_form" novalidate>
-      <input type="tel" id="xuziran_login_phone" placeholder="请输入手机号" maxlength="11">
-      <input type="password" id="xuziran_login_pwd" placeholder="请输入密码（至少6位）" minlength="6">
-      <div class="xuziran_login_code">
-        <input type="text" id="xuziran_login_captcha" placeholder="图形验证码" maxlength="4" autocomplete="off">
-        <canvas id="xuziran_captcha" class="xuziran_captcha" width="100" height="44" title="点击刷新验证码"></canvas>
+    <!-- 顶部导航：返回 + 更多（真机白底细字） -->
+    <header class="xuziran_lg_nav">
+      <a class="xuziran_lg_back" href="index.html" aria-label="返回">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg>
+      </a>
+      <span class="xuziran_lg_more">更多</span>
+    </header>
+
+    <!-- 58同城 彩色 Logo（HTML+CSS 文字实现） -->
+    <div class="xuziran_lg_logo"><i class="xuziran_lg_d5">5</i><i class="xuziran_lg_d8">8</i><em>同城</em></div>
+
+    <!-- 登录表单：极简下划线输入框 -->
+    <form id="xuziran_login_form" novalidate>
+      <div class="xuziran_lg_field">
+        <input type="tel" id="xuziran_login_phone" placeholder="手机号/用户名/邮箱" maxlength="11" autocomplete="username">
       </div>
+      <div class="xuziran_lg_field">
+        <input type="password" id="xuziran_login_pwd" placeholder="请输入密码" autocomplete="current-password">
+        <button type="button" class="xuziran_lg_eye" id="xuziran_login_eye" aria-label="显示密码">
+          <svg class="xuziran_lg_eye_open" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#b8b8b8" stroke-width="1.7" stroke-linecap="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
+          <svg class="xuziran_lg_eye_off" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#b8b8b8" stroke-width="1.7" stroke-linecap="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 4l16 16"/></svg>
+        </button>
+      </div>
+
+      <!-- 协议勾选（真机：灰字+黑色书名号条款） -->
+      <label class="xuziran_lg_agree">
+        <input type="checkbox" id="xuziran_login_ok">
+        <span class="xuziran_lg_dot"></span>
+        <span class="xuziran_lg_agreetext">已阅并同意<b>《隐私政策》</b>&amp;<b>《使用协议》</b>&amp;<b>《登录政策》</b></span>
+      </label>
       <div id="xuziran_login_error" class="xuziran_form_error"></div>
-      <button type="submit" class="xuziran_btn xuziran_btn_orange xuziran_btn_block" style="height:44px;border-radius:22px;margin-top:16px">登 录</button>
+
+      <button type="submit" class="xuziran_lg_btn">登 录</button>
+
+      <div class="xuziran_lg_links">
+        <a id="xuziran_lg_forget" href="javascript:;">忘记密码</a>
+        <i></i>
+        <a id="xuziran_lg_sms" href="javascript:;">手机号登录</a>
+        <i></i>
+        <a href="register.html">验证码登录</a>
+      </div>
     </form>
 
-    <div class="xuziran_login_links">
-      <a href="register.html">新用户注册</a>
-      <span>|</span>
-      <a href="index.html">先逛逛</a>
+    <!-- 三方登录（真机：提示语 + 三圆标，微信带"推荐"角标） -->
+    <div class="xuziran_lg_third">
+      <div class="xuziran_lg_thirdtip"><i></i><span>使用三方登录的新用户需要绑定手机号</span><i></i></div>
+      <div class="xuziran_lg_icons">
+        <span class="xuziran_lg_cicon xuziran_lg_apple" title="Apple 登录">
+          <svg viewBox="0 0 384 512" width="24" height="24" fill="#757575"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.6-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+        </span>
+        <span class="xuziran_lg_cicon xuziran_lg_wechat" title="微信登录">
+          <svg viewBox="0 0 32 32" width="27" height="27" fill="#6fc871"><ellipse cx="13" cy="12.5" rx="10" ry="8.6"/><path d="M13 3.9c-6 0-10.9 3.9-10.9 8.7 0 2.8 1.6 5.2 4.1 6.8l-1 3.2 3.7-1.9c1.3.4 2.6.6 4.1.6h.6a7.7 7.7 0 0 1-.3-2.2c0-4.5 4.3-8.1 9.6-8.1h.6C22.6 7 18.2 3.9 13 3.9zm-3.6 4.6a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zm7.2 0a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z" fill="#fff" fill-opacity="0"/><ellipse cx="10.2" cy="10.2" rx="1.3" ry="1.4" fill="#fff"/><ellipse cx="15.8" cy="10.2" rx="1.3" ry="1.4" fill="#fff"/><ellipse cx="22.5" cy="15.5" rx="8" ry="7"/><path d="M22.5 8.5c-4.9 0-8.9 3.2-8.9 7.1 0 3.9 4 7.1 8.9 7.1 1 0 2-.1 2.9-.4l3 1.6-.8-2.6c2.2-1.3 3.7-3.4 3.7-5.7 0-3.9-4-7.1-8.8-7.1z" fill="#6fc871"/><ellipse cx="19.8" cy="14.4" rx="1.1" ry="1.2" fill="#fff"/><ellipse cx="25.2" cy="14.4" rx="1.1" ry="1.2" fill="#fff"/></svg>
+          <b class="xuziran_lg_rec">推荐</b>
+        </span>
+        <span class="xuziran_lg_cicon xuziran_lg_auth" title="身份认证">身份<br>认证</span>
+      </div>
     </div>
-    <div class="xuziran_login_tip">演示账号：13800001234 / 123456</div>
-    <div class="xuziran_login_agreement">登录即表示同意《用户协议》与《隐私政策》</div>
+
+    <!-- 底部链接（真机：登录遇到问题 ｜ 快捷登录） -->
+    <div class="xuziran_lg_bottom">
+      <a id="xuziran_lg_help" href="javascript:;">登录遇到问题</a>
+      <i></i>
+      <a id="xuziran_lg_quick" href="javascript:;">快捷登录</a>
+    </div>
+    <div class="xuziran_lg_demo">演示账号：13800001234 / 123456</div>
+
   </div>
 
   <script src="js/xzr_config.js?v=20261204c"></script>
   <script src="js/xzr_api.js?v=20261204c"></script>
   <script src="js/common.js?v=20261204c"></script>
-  <script src="js/login.js?v=20261204c"></script>
+  <script src="js/login.js?v=20261210a"></script>
 </body>
 </html>
