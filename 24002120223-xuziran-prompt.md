@@ -557,3 +557,9 @@ AI辅助开发与LLM调用：（1）规范使用AI，提示词记录不少于10�
 （无新提示词，自查修复）
 ```
 产出：自查发现 mask 内联变量 url 基准被浏览器解析为样式表目录（/css/images/... 404，图标会成实心灰方块）——改为 CSS 文件内按 ../images/tabbar/ 相对路径写 mask-image 三条规则；版本 20261211c。
+
+**提示词 89**
+```
+（附home.png截图两轮）这图标根本就没显示出来/不对——file:// 下 CSS mask 引用外部 SVG 不渲染
+```
+产出：定位根因——Chromium 在 file:// 协议下 CSS mask-image 引用外部 SVG 文件不渲染（http:// 下正常，故服务器实测通过而用户直开失败）；放弃 mask 方案，将 4 个自制图标 SVG 路径直接内联进 common.js ICONS（~22KB），单色 fill=currentColor 支持激活变橙、home 橙色多色原样内联，http/file 全兼容；删除 .xuziran_tab_mask 相关 CSS；原始 SVG 文件仍存档 images/tabbar/ 备报告引用；版本 20261211d。

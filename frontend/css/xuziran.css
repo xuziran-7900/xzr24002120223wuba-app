@@ -79,7 +79,6 @@ body {
 }
 .xuziran_tabbar_item .xuziran_tabbar_icon svg { width: 24px; height: 24px; }
 .xuziran_tabbar_item .xuziran_tabbar_icon img { width: 24px; height: 24px; object-fit: contain; }
-.xuziran_tabbar_item .xuziran_tabbar_icon .xuziran_tab_mask { width: 24px; height: 24px; }
 
 /* 未读徽标呼吸动画（CSS3 animation） */
 .xuziran_tabbar_badge { animation: xzrBadgeBreath 1.5s ease-in-out infinite; }
@@ -98,17 +97,6 @@ body {
   display: flex; align-items: center; justify-content: center;
 }
 .xuziran_tab_icon img { width: 100%; height: 100%; object-fit: contain; }
-
-.xuziran_tab_mask {
-  display: block; width: 24px; height: 24px;
-  background: currentColor;
-  -webkit-mask: center / contain no-repeat;
-  mask: center / contain no-repeat;
-}
-/* mask 图按样式表相对路径（../images/），本地与 GitHub Pages 均正确；不用内联变量（url 基准会被解析到 css/ 目录导致 404） */
-.xuziran_tab_mask.community { -webkit-mask-image: url("../images/tabbar/community.svg"); mask-image: url("../images/tabbar/community.svg"); }
-.xuziran_tab_mask.message { -webkit-mask-image: url("../images/tabbar/message.svg"); mask-image: url("../images/tabbar/message.svg"); }
-.xuziran_tab_mask.mine { -webkit-mask-image: url("../images/tabbar/mine.svg"); mask-image: url("../images/tabbar/mine.svg"); }
 
 .xuziran_tabbar_badge {
   position: absolute; top: 2px; left: calc(50% + 10px);
