@@ -102,9 +102,13 @@ body {
 .xuziran_tab_mask {
   display: block; width: 24px; height: 24px;
   background: currentColor;
-  -webkit-mask: var(--xzrmask) center / contain no-repeat;
-  mask: var(--xzrmask) center / contain no-repeat;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
 }
+/* mask 图按样式表相对路径（../images/），本地与 GitHub Pages 均正确；不用内联变量（url 基准会被解析到 css/ 目录导致 404） */
+.xuziran_tab_mask.community { -webkit-mask-image: url("../images/tabbar/community.svg"); mask-image: url("../images/tabbar/community.svg"); }
+.xuziran_tab_mask.message { -webkit-mask-image: url("../images/tabbar/message.svg"); mask-image: url("../images/tabbar/message.svg"); }
+.xuziran_tab_mask.mine { -webkit-mask-image: url("../images/tabbar/mine.svg"); mask-image: url("../images/tabbar/mine.svg"); }
 
 .xuziran_tabbar_badge {
   position: absolute; top: 2px; left: calc(50% + 10px);

@@ -551,3 +551,9 @@ AI辅助开发与LLM调用：（1）规范使用AI，提示词记录不少于10�
 （Downloads/icon_du7xzyvcl5，含5个AI自制SVG图标）
 ```
 产出：用户 iconfont AI 生成图标（504373604=橙红包袋/504362920=笑脸气泡/504362921=圆角脸/504362922=土星球/504362923=钱包）入库 frontend/images/tabbar/（home/message/mine/community/wallet.svg）；黑色图标 fill 改 currentColor 支持激活变橙，橙包袋保留原色；底部导航改用自制素材（home 用 img 多色、其余 CSS mask+currentColor）；xuziran.css/common.js 版本 20261211b。符合"禁止 iconfont 字体文件"规范（SVG 属自制素材）。
+
+**提示词 88**
+```
+（无新提示词，自查修复）
+```
+产出：自查发现 mask 内联变量 url 基准被浏览器解析为样式表目录（/css/images/... 404，图标会成实心灰方块）——改为 CSS 文件内按 ../images/tabbar/ 相对路径写 mask-image 三条规则；版本 20261211c。

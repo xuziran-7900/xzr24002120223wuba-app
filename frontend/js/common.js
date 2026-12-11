@@ -85,9 +85,9 @@ function xuziranRenderTabbar(active, messageUnread) {
      激活态随 tabbar 文字一起变橙（ref：社区=土星球、消息=笑脸气泡、我的=圆角脸、钱包备用） */
   const ICONS = {
     home: '<img src="images/tabbar/home.svg?v=20261211b" alt="推荐">',
-    community: '<span class="xuziran_tab_mask" style="--xzrmask:url(images/tabbar/community.svg?v=20261211b)"></span>',
-    message: '<span class="xuziran_tab_mask" style="--xzrmask:url(images/tabbar/message.svg?v=20261211b)"></span>',
-    mine: '<span class="xuziran_tab_mask" style="--xzrmask:url(images/tabbar/mine.svg?v=20261211b)"></span>'
+    community: '<span class="xuziran_tab_mask community"></span>',
+    message: '<span class="xuziran_tab_mask message"></span>',
+    mine: '<span class="xuziran_tab_mask mine"></span>'
   };
   const items = [
     { key: 'index',    label: '推荐',   icon: ICONS.home,      href: 'index.html' },
