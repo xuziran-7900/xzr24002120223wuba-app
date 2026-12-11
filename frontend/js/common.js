@@ -80,12 +80,14 @@ function xuziranToggleFav(id) {
 
 /* ---------- 底部 TabBar（图标全部为本文件内手写的内联 SVG，无任何第三方字体/图标库） ---------- */
 function xuziranRenderTabbar(active, messageUnread) {
-  /* 底部导航图标（对齐真机）：推荐=橙红包袋+黄钉，社区=土星环星球，消息=笑脸气泡(红点)，我的=波浪圆角脸 */
+  /* 底部导航图标：本人 AI 自制素材（iconfont 导出 SVG，images/tabbar/）。
+     home=橙红包袋（多色，用 <img>）；其余单色图标用 CSS mask + background:currentColor，
+     激活态随 tabbar 文字一起变橙（ref：社区=土星球、消息=笑脸气泡、我的=圆角脸、钱包备用） */
   const ICONS = {
-    home: '<svg viewBox="0 0 24 24" fill="none"><path d="M5 9.8 12 4l7 5.8V19a1.2 1.2 0 0 1-1.2 1.2H6.2A1.2 1.2 0 0 1 5 19z" fill="#ff552e"/><path d="M9.5 9V6.8A2.5 2.5 0 0 1 12 4.3h1" stroke="#ff552e" stroke-width="1.6" stroke-linecap="round"/><circle cx="17.2" cy="6.2" r="2.6" fill="#ffb400" stroke="#fff" stroke-width="1.2"/></svg>',
-    community: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><ellipse cx="12" cy="12" rx="9.6" ry="3.4" transform="rotate(-20 12 12)"/><circle cx="9.8" cy="10.2" r=".9" fill="currentColor" stroke="none"/><circle cx="13.6" cy="13.8" r=".7" fill="currentColor" stroke="none"/></svg>',
-    message: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3.6a8.4 8.4 0 1 1-7.3 12.6L3.6 20l3.9-.7A8.4 8.4 0 0 1 12 3.6z"/><path d="M8.6 11.3c.9 1.5 2 2.3 3.4 2.3s2.5-.8 3.4-2.3"/></svg>',
-    mine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8c3 0 6.8-.3 7.8 1.2 1.1 1.7.9 4.3.9 7s.2 5.3-.9 7c-1 1.5-4.8 1.2-7.8 1.2s-6.8.3-7.8-1.2c-1.1-1.7-.9-4.3-.9-7s-.2-5.3.9-7C5.2 3.5 9 3.8 12 3.8z"/><circle cx="9.2" cy="10.6" r="1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="10.6" r="1" fill="currentColor" stroke="none"/></svg>'
+    home: '<img src="images/tabbar/home.svg?v=20261211b" alt="推荐">',
+    community: '<span class="xuziran_tab_mask" style="--xzrmask:url(images/tabbar/community.svg?v=20261211b)"></span>',
+    message: '<span class="xuziran_tab_mask" style="--xzrmask:url(images/tabbar/message.svg?v=20261211b)"></span>',
+    mine: '<span class="xuziran_tab_mask" style="--xzrmask:url(images/tabbar/mine.svg?v=20261211b)"></span>'
   };
   const items = [
     { key: 'index',    label: '推荐',   icon: ICONS.home,      href: 'index.html' },

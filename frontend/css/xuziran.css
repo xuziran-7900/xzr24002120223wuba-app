@@ -78,6 +78,8 @@ body {
   color: #333; transition: color .2s ease;
 }
 .xuziran_tabbar_item .xuziran_tabbar_icon svg { width: 24px; height: 24px; }
+.xuziran_tabbar_item .xuziran_tabbar_icon img { width: 24px; height: 24px; object-fit: contain; }
+.xuziran_tabbar_item .xuziran_tabbar_icon .xuziran_tab_mask { width: 24px; height: 24px; }
 
 /* 未读徽标呼吸动画（CSS3 animation） */
 .xuziran_tabbar_badge { animation: xzrBadgeBreath 1.5s ease-in-out infinite; }
@@ -90,6 +92,20 @@ body {
 }
 .xuziran_tabbar_item.xuziran_active .xuziran_tabbar_icon { color: #ff6600; }
 .xuziran_tabbar_item.xuziran_active .xuziran_tabbar_label { color: #ff6600; font-weight: 600; }
+/* tabbar 图标容器：内联 img 或 mask 罩层统一 24px */
+.xuziran_tab_icon {
+  width: 24px; height: 24px;
+  display: flex; align-items: center; justify-content: center;
+}
+.xuziran_tab_icon img { width: 100%; height: 100%; object-fit: contain; }
+
+.xuziran_tab_mask {
+  display: block; width: 24px; height: 24px;
+  background: currentColor;
+  -webkit-mask: var(--xzrmask) center / contain no-repeat;
+  mask: var(--xzrmask) center / contain no-repeat;
+}
+
 .xuziran_tabbar_badge {
   position: absolute; top: 2px; left: calc(50% + 10px);
   width: 8px; height: 8px; min-width: 0; padding: 0;

@@ -545,3 +545,9 @@ AI辅助开发与LLM调用：（1）规范使用AI，提示词记录不少于10�
 （附home.png）你这个底部的图标咋给我换了呢？图标应该是这样设的呀，原先是对的呀
 ```
 产出：核对 home.png 底部导航真实图标——推荐=橙红包袋+黄钉、社区=土星环星球、消息=笑脸气泡+红点、我的=波浪圆角脸，此前误改为🪐🐵🐼emoji 属于改错；已重画 SVG 线性图标（stroke 继承 currentColor、激活变橙），全站 common.js 版本升级 20261211a。
+
+**提示词 87**
+```
+（Downloads/icon_du7xzyvcl5，含5个AI自制SVG图标）
+```
+产出：用户 iconfont AI 生成图标（504373604=橙红包袋/504362920=笑脸气泡/504362921=圆角脸/504362922=土星球/504362923=钱包）入库 frontend/images/tabbar/（home/message/mine/community/wallet.svg）；黑色图标 fill 改 currentColor 支持激活变橙，橙包袋保留原色；底部导航改用自制素材（home 用 img 多色、其余 CSS mask+currentColor）；xuziran.css/common.js 版本 20261211b。符合"禁止 iconfont 字体文件"规范（SVG 属自制素材）。
