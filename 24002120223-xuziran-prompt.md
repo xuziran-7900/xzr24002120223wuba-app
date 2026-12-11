@@ -563,3 +563,9 @@ AI辅助开发与LLM调用：（1）规范使用AI，提示词记录不少于10�
 （附home.png截图两轮）这图标根本就没显示出来/不对——file:// 下 CSS mask 引用外部 SVG 不渲染
 ```
 产出：定位根因——Chromium 在 file:// 协议下 CSS mask-image 引用外部 SVG 文件不渲染（http:// 下正常，故服务器实测通过而用户直开失败）；放弃 mask 方案，将 4 个自制图标 SVG 路径直接内联进 common.js ICONS（~22KB），单色 fill=currentColor 支持激活变橙、home 橙色多色原样内联，http/file 全兼容；删除 .xuziran_tab_mask 相关 CSS；原始 SVG 文件仍存档 images/tabbar/ 备报告引用；版本 20261211d。
+
+**提示词 90**
+```
+你推荐用的图标不对 / 推荐是这个（wallet.svg 即 504362923）
+```
+产出：指正首页 tabbar"推荐"图标误用了 504373604（实为"发布"橙色圆标）——正确素材是 504362923 包袋图标；将原 home.svg 改名 publish.svg 存档，wallet.svg 的 fill 改 #e0620d 后作为 home.svg 入库，并重做 common.js ICONS.home 内联（绝对路径替换修复上次 FileNotFoundError）；504362923 单色橙色原样内联（fill=#e0620d 不随激活变色），其余四个 tab（社区=土星球/消息=笑脸气泡+红点/发布=橙圆标/我的=圆角脸）保持本人 AI 自制素材；10 个 html common.js 版本 20261211e。
